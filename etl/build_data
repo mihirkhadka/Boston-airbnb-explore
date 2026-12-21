@@ -1,0 +1,208 @@
+"""
+Build the small data files the Streamlit app reads.
+
+Run once from the repo root:
+    python etl/build_data.py --listings raw/boston_listings.csv \
+                             --property raw/fy2026-property-assessment-data_12_23_2025.csv
+
+Outputs (committed to the repo, a few hundred KB total):
+    data/listings.csv            one row per Airbnb listing (cleaned)
+    data/property_summary.csv    home values by neighborhood x property type x bedrooms
+    data/neighborhoods.csv       one row per neighborhood, used by the explorer map
+
+Fixes compared to the original course-project ETL
+-------------------------------------------------
+1. Neighborhoods come from each listing's own `neighbourhood_cleansed`, not from
+   a zipcode lookup that kept only the first neighborhood seen per zipcode. The
+   old lookup mislabeled ~26% of listings and dropped South End, Chinatown and
+   Bay Village entirely.
+2. Every statistic is computed straight from rows at the neighborhood level
+   (no averaging of zipcode averages).
+3. Medians are the headline numbers; both datasets have heavy outliers.
+4. Missing cleaning fees stay missing instead of being filled with the city median.
+5. Home values exclude parking spaces, land parcels and whole apartment
+   buildings (APT 4-6 / 7-30 units are valued per building, not per home).
+"""
+import argparse
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+OUT = Path(__file__).resolve().parent.parent / "data"
+
+# Property CITY values that name a neighborhood directly
+CITY_TO_NBHD = {
+    "DORCHESTER": "Dorchester", "SOUTH BOSTON": "South Boston", "BRIGHTON": "Brighton",
+    "JAMAICA PLAIN": "Jamaica Plain", "WEST ROXBURY": "West Roxbury",
+    "EAST BOSTON": "East Boston", "ROSLINDALE": "Roslindale", "HYDE PARK": "Hyde Park",
+    "CHARLESTOWN": "Charlestown", "ROXBURY": "Roxbury", "MATTAPAN": "Mattapan",
+    "ALLSTON": "Allston", "ROXBURY CROSSING": "Mission Hill",
+}
+# Central neighborhoods: assessor CITY is just "BOSTON", so they're matched by zipcode
+CENTRAL = {"Downtown", "Back Bay", "Beacon Hill", "North End", "West End", "South End",
+           "Fenway", "Chinatown", "Bay Village", "Leather District", "Longwood Medical Area"}
+
+HOME_TYPES = {
+    "RESIDENTIAL CONDO": "Condo",
+    "SINGLE FAM DWELLING": "Single-family",
+    "TWO-FAM DWELLING": "Two-family",
+    "THREE-FAM DWELLING": "Three-family",
+}
+
+# Inside Airbnb's "San Francisco model" for estimating booked nights from reviews
+REVIEW_RATE = 0.5      # share of stays that leave a review
+AVG_STAY_NIGHTS = 3    # average length of stay
+MAX_OCCUPANCY = 0.70   # cap, so a busy listing isn't assumed to be booked every night
+
+
+def zip5(z):
+    m = re.search(r"\d{4,5}", str(z))
+    return m.group().zfill(5) if m else None
+
+
+def money(s):
+    return pd.to_numeric(s.astype(str).str.replace(r"[\$,]", "", regex=True), errors="coerce")
+
+
+def weighted_quantile(values, weights, q):
+    order = np.argsort(values)
+    v, w = np.asarray(values)[order], np.asarray(weights)[order]
+    cw = np.cumsum(w)
+    return float(np.interp(q * cw[-1], cw - w / 2, v))
+
+
+def build_listings(path):
+    a = pd.read_csv(path)
+    a = a.drop_duplicates(subset="id")
+    out = pd.DataFrame({
+        "listing_id": a["id"],
+        "neighborhood": a["neighbourhood_cleansed"].str.strip(),
+        "zipcode": a["zipcode"].map(zip5),
+        "lat": a["latitude"], "lon": a["longitude"],
+        "room_type": a["room_type"].str.strip(),
+        "property_type": a["property_type"].str.strip(),
+        "bedrooms": a["bedrooms"], "bathrooms": a["bathrooms"],
+        "accommodates": a["accommodates"],
+        "price": money(a["price"]),
+        "cleaning_fee": money(a["cleaning_fee"]),
+        "number_of_reviews": a["number_of_reviews"],
+        "reviews_per_month": a["reviews_per_month"],
+        "review_scores_rating": a["review_scores_rating"],
+    })
+    out = out[out["price"] > 0]
+    nights = out["reviews_per_month"] * 12 / REVIEW_RATE * AVG_STAY_NIGHTS
+    out["est_occupancy"] = (nights / 365).clip(upper=MAX_OCCUPANCY)
+    return out.reset_index(drop=True)
+
+
+def build_properties(path, listings):
+    p = pd.read_csv(path, low_memory=False)
+    p.columns = p.columns.str.strip()
+    p = p[p["LU_DESC"].isin(HOME_TYPES)].copy()
+    p["value"] = money(p["TOTAL_VALUE"])
+    p["tax"] = money(p["GROSS_TAX"])
+    p["living_area"] = money(p["LIVING_AREA"])
+    p["bedrooms"] = pd.to_numeric(p["BED_RMS"], errors="coerce")
+    p["zipcode"] = p["ZIP_CODE"].map(zip5)
+    p["home_type"] = p["LU_DESC"].map(HOME_TYPES)
+    p = p[(p["value"] > 0) & (p["living_area"] > 0)]
+
+    # 1) neighborhoods the assessor names directly (Seaport zip 02210 is its own)
+    p["neighborhood"] = p["CITY"].map(CITY_TO_NBHD)
+    p.loc[p["zipcode"] == "02210", "neighborhood"] = "South Boston Waterfront"
+    p["weight"] = 1.0
+    direct = p[p["neighborhood"].notna()]
+
+    # 2) central neighborhoods: each one's homes = the homes in the zipcodes where
+    #    its listings are, weighted by the share of its listings in each zipcode
+    central_homes = p[(p["CITY"] == "BOSTON") & (p["zipcode"] != "02210")]
+    zip_share = (listings[listings["neighborhood"].isin(CENTRAL)]
+                 .groupby(["neighborhood", "zipcode"]).size()
+                 .groupby(level=0).transform(lambda s: s / s.sum())
+                 .rename("share").reset_index())
+    zip_count = central_homes.groupby("zipcode").size().rename("n_zip")
+    mix = central_homes.drop(columns=["neighborhood", "weight"]).merge(zip_share, on="zipcode")
+    mix = mix.merge(zip_count, on="zipcode")
+    mix["weight"] = mix["share"] / mix["n_zip"]
+    homes = pd.concat([direct.assign(method="assessor neighborhood"),
+                       mix.assign(method="matched by zipcode")], ignore_index=True)
+    return homes
+
+
+def summarize_properties(homes):
+    rows = []
+    homes = homes.assign(bed_bucket=homes["bedrooms"].clip(upper=4).astype("Int64").astype(str)
+                         .replace({"4": "4+", "<NA>": "unknown"}))
+    groups = [(["neighborhood", "home_type", "bed_bucket"], None),
+              (["neighborhood", "home_type"], "all"),
+              (["neighborhood"], "all")]
+    for keys, fill in groups:
+        for k, g in homes.groupby(keys):
+            k = k if isinstance(k, tuple) else (k,)
+            rec = dict(zip(keys, k))
+            rec.setdefault("home_type", "All homes")
+            rec.setdefault("bed_bucket", "all")
+            w = g["weight"].to_numpy()
+            rec.update({
+                "n_homes": len(g),
+                "method": g["method"].iloc[0],
+                "median_value": weighted_quantile(g["value"], w, 0.5),
+                "p25_value": weighted_quantile(g["value"], w, 0.25),
+                "p75_value": weighted_quantile(g["value"], w, 0.75),
+                "median_sqft": weighted_quantile(g["living_area"], w, 0.5),
+                "median_value_per_sqft": weighted_quantile(g["value"] / g["living_area"], w, 0.5),
+                "median_annual_tax": weighted_quantile(g["tax"].fillna(0), w, 0.5),
+            })
+            rows.append(rec)
+    s = pd.DataFrame(rows)
+    num = [c for c in s.columns if c.startswith(("median", "p25", "p75"))]
+    s[num] = s[num].round(0)
+    return s[s["bed_bucket"] != "unknown"]
+
+
+def summarize_neighborhoods(listings, prop):
+    g = listings.groupby("neighborhood")
+    nb = pd.DataFrame({
+        "n_listings": g.size(),
+        "lat": g["lat"].median(), "lon": g["lon"].median(),
+        "median_price": g["price"].median(),
+        "median_price_entire_home": listings[listings.room_type == "Entire home/apt"]
+            .groupby("neighborhood")["price"].median(),
+        "median_cleaning_fee": g["cleaning_fee"].median(),
+        "avg_rating": g["review_scores_rating"].mean().round(1),
+        "pct_entire_home": (g["room_type"].apply(lambda s: (s == "Entire home/apt").mean()) * 100).round(0),
+        "median_est_occupancy": g["est_occupancy"].median().round(3),
+    })
+    allh = prop[(prop.home_type == "All homes")].set_index("neighborhood")
+    condo = prop[(prop.home_type == "Condo") & (prop.bed_bucket == "all")].set_index("neighborhood")
+    nb["median_home_value"] = allh["median_value"]
+    nb["median_value_per_sqft"] = allh["median_value_per_sqft"]
+    nb["median_condo_value"] = condo["median_value"]
+    nb["n_homes"] = allh["n_homes"]
+    nb["property_match"] = allh["method"]
+    nb["break_even_nights"] = (nb["median_condo_value"] / nb["median_price_entire_home"]).round(0)
+    return nb.reset_index()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--listings", required=True)
+    ap.add_argument("--property", required=True)
+    args = ap.parse_args()
+    OUT.mkdir(exist_ok=True)
+
+    listings = build_listings(args.listings)
+    homes = build_properties(args.property, listings)
+    prop = summarize_properties(homes)
+    nb = summarize_neighborhoods(listings, prop)
+
+    listings.to_csv(OUT / "listings.csv", index=False)
+    prop.to_csv(OUT / "property_summary.csv", index=False)
+    nb.to_csv(OUT / "neighborhoods.csv", index=False)
+    print(f"listings: {len(listings):,}  homes used: {len(homes):,}  neighborhoods: {len(nb)}")
+
+
+if __name__ == "__main__":
+    main()
