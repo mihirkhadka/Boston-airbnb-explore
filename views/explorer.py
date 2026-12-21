@@ -5,7 +5,7 @@ import pydeck as pdk
 import streamlit as st
 
 from common import (BLUE, BLUE_RAMP, HIGHLIGHT, MUTED, BED_BUCKETS, BED_LABELS,
-                    chart_layout, load, pct, usd)
+                    chart_layout, load, pct, show_sql, usd)
 
 listings, prop, nb = load()
 
@@ -130,6 +130,8 @@ with right:
 if row["property_match"] == "matched by zipcode":
     st.caption("Home values for this neighborhood are matched by zipcode, because the assessor "
                "records central Boston addresses only as \"BOSTON\". See About the data.")
+
+show_sql("neighborhood_stats", "View the SQL that builds these neighborhood numbers")
 
 with st.expander("Table view: all neighborhoods"):
     t = nb.drop(columns=["lat", "lon"]).sort_values("n_listings", ascending=False)
