@@ -18,6 +18,8 @@ An interactive Streamlit app that combines **3,842 Boston Airbnb listings** with
   then estimates revenue, net operating income, cap rate, and the occupancy needed to hit
   your target return. Every input can be changed. It also compares all neighborhoods under
   the same costs.
+- **SQL Explorer**: the project's business questions as SQL queries that run live, with the
+  query and results side by side, plus a read-only box for writing your own SQL.
 - **About the data**: sources, method, findings and limitations.
 
 ## Key findings
@@ -25,6 +27,8 @@ An interactive Streamlit app that combines **3,842 Boston Airbnb listings** with
 - **Value per square foot predicts nightly price far better than total home value**
   (r = 0.80 vs 0.54 across neighborhoods). Location drives Airbnb pricing more than house size.
 - **Expensive neighborhoods don't earn better reviews** (r = −0.62 between home value and rating).
+- **The best gross yields are outside the priciest areas.** Fenway, the North End and Allston
+  bring in the most Airbnb revenue per dollar of condo value (6–8% before costs).
 - **Boston condos are expensive relative to Airbnb rates.** Under the default assumptions, a
   one-bedroom condo comes in under a 5% cap rate in all 25 neighborhoods. The best are Allston
   (4.9%) and the North End (4.7%); the priciest areas, like Back Bay, are near 1%.
@@ -43,17 +47,44 @@ and Tableau. While building the app I revisited the pipeline and fixed several i
 | Parking spaces and land counted as homes | Only condos and 1–3 family homes |
 | Missing cleaning fees filled with the city median | Left missing |
 
+## How it works
+
+```
+raw CSVs ──► etl/build_data.py ──► data/listings.csv, data/homes.parquet
+             (Python: clean rows,     (row-level, ~2 MB)
+              label neighborhoods)            │
+                                              ▼  loaded into DuckDB at startup
+                                   sql/app_views.sql
+                                   (SQL: weighted medians, rankings, joins)
+                                              │
+                         ┌────────────────────┼──────────────────────┐
+                         ▼                    ▼                      ▼
+                 Explorer + Calculator   SQL Explorer page      About page
+                                       (sql/business_questions.sql)
+```
+
+Python only cleans and labels rows; **every statistic in the app is computed in SQL**.
+Highlights in the SQL: a weighted median built from `UNPIVOT`, running-sum window functions and
+`PIVOT`-style `FILTER` aggregates; `RANK()` and `CORR() ... FILTER ... OVER ()` window functions;
+and CTEs that aggregate each dataset before joining to avoid a cartesian product.
+
+The SQL Explorer runs visitors' queries on a read-only DuckDB connection with file access
+disabled, so they can't change the data or read files on the server.
+
 ## Project structure
 
 ```
-app.py                  entry point and navigation
-common.py               data loading, formatting, colors
-views/explorer.py       Neighborhood Explorer page
-views/calculator.py     Is It Worth It? page
-views/about.py          About the data page
-etl/build_data.py       turns the raw CSVs into the small files in data/
-sql/warehouse.sql       the original PostgreSQL warehouse: SCD loads and the 5 analytical queries
-data/                   prebuilt data the app reads (~500 KB)
+app.py                       entry point and navigation
+common.py                    builds the DuckDB database, runs queries, formatting, colors
+views/explorer.py            Neighborhood Explorer page
+views/calculator.py          Is It Worth It? page
+views/sql_explorer.py        SQL Explorer page
+views/about.py               About the data page
+etl/build_data.py            cleans the raw CSVs into the files in data/
+sql/app_views.sql            DuckDB SQL that builds every table the app uses
+sql/business_questions.sql   the project's business questions (run live in the app)
+sql/warehouse.sql            the original PostgreSQL warehouse: SCD loads and analytical queries
+data/                        cleaned row-level data (~2 MB)
 ```
 
 ## Run it locally
@@ -67,7 +98,7 @@ streamlit run app.py
 
 ## Rebuild the data (optional)
 
-The `data/` folder is already built. To rebuild it from the raw sources, download them into
+The `data/` folder is already built and the SQL runs automatically when the app starts. To rebuild it from the raw sources, download them into
 `raw/` (which is git-ignored, because the assessment file is ~80 MB):
 
 - Airbnb listings: https://www.kaggle.com/datasets/katerynaosadchuk/boston-airbnb-listings
@@ -97,4 +128,4 @@ so the calculator is for exploring the data, not an investment recommendation.
 
 ## Tools
 
-Python · pandas · NumPy · Streamlit · Plotly · pydeck
+Python · SQL (DuckDB, PostgreSQL) · pandas · Streamlit · Plotly · pydeck
