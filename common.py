@@ -1,10 +1,26 @@
-"""Shared data loading, formatting and colors for every page."""
+"""Shared database, SQL loading, formatting and colors for every page.
+
+Data flow
+---------
+data/listings.csv + data/homes.parquet  (cleaned rows from etl/build_data.py)
+        │  loaded into DuckDB
+        ▼
+sql/app_views.sql          builds listings_v, homes_v, property_summary, neighborhood_stats
+        │
+        ▼
+every page queries those tables; sql/business_questions.sql runs on the SQL Explorer page
+"""
+import re
+import tempfile
 from pathlib import Path
 
+import duckdb
 import pandas as pd
 import streamlit as st
 
-DATA = Path(__file__).resolve().parent / "data"
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+SQL = ROOT / "sql"
 
 # Reference palette: one blue ramp for magnitude, orange to highlight a selection
 BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
@@ -17,14 +33,66 @@ BED_BUCKETS = ["0", "1", "2", "3", "4+"]
 BED_LABELS = {"0": "Studio", "1": "1 bedroom", "2": "2 bedrooms", "3": "3 bedrooms", "4+": "4+ bedrooms"}
 
 
+def parse_sql_file(path):
+    """Split a .sql file into blocks marked '-- name: x'.
+    Returns {name: {"title", "description", "sql"}}."""
+    blocks = {}
+    parts = re.split(r"^-- name:\s*(\S+)\s*$", path.read_text(), flags=re.M)
+    for name, body in zip(parts[1::2], parts[2::2]):
+        lines = body.strip("\n").splitlines()
+        title, desc, i = "", [], 0
+        while i < len(lines) and lines[i].startswith("--"):
+            text = lines[i][2:].strip()
+            if text.startswith("title:"):
+                title = text[len("title:"):].strip()
+            elif text:
+                desc.append(text)
+            i += 1
+        sql = "\n".join(lines[i:]).strip()
+        sql = re.split(r"\n\s*\n-- =+", sql)[0].strip()   # drop any trailing section banner
+        blocks[name] = {"title": title, "description": " ".join(desc), "sql": sql}
+    return blocks
+
+
+@st.cache_resource
+def db():
+    """Build the database once per server, then hand out a locked-down connection:
+    read_only               nothing typed into the SQL Explorer can change or drop tables
+    enable_external_access  queries can't read files on the server (e.g. read_csv('/etc/...'))
+    lock_configuration      queries can't switch those settings back on"""
+    path = Path(tempfile.gettempdir()) / "boston_airbnb.duckdb"
+    path.unlink(missing_ok=True)
+    build = duckdb.connect(str(path))
+    build.execute("CREATE TABLE listings AS SELECT * FROM read_csv_auto(?)", [str(DATA / "listings.csv")])
+    build.execute("CREATE TABLE homes AS SELECT * FROM read_parquet(?)", [str(DATA / "homes.parquet")])
+    for block in parse_sql_file(SQL / "app_views.sql").values():
+        build.execute(block["sql"])
+    build.close()
+    return duckdb.connect(str(path), read_only=True,
+                          config={"memory_limit": "512MB", "threads": 2,
+                                  "enable_external_access": False,
+                                  "lock_configuration": True})
+
+
+def query(sql, params=None):
+    """Run SQL on its own cursor (safe across Streamlit sessions) and return a DataFrame."""
+    return db().cursor().execute(sql, params or []).df()
+
+
 @st.cache_data
 def load():
-    listings = pd.read_csv(DATA / "listings.csv", dtype={"zipcode": str})
-    listings["bed_bucket"] = (listings["bedrooms"].clip(upper=4).astype("Int64").astype(str)
-                              .replace({"4": "4+", "<NA>": "unknown"}))
-    prop = pd.read_csv(DATA / "property_summary.csv", dtype={"bed_bucket": str})
-    nb = pd.read_csv(DATA / "neighborhoods.csv")
+    listings = query("SELECT * FROM listings_v")
+    prop = query("SELECT * FROM property_summary")
+    nb = query("SELECT * FROM neighborhood_stats")
     return listings, prop, nb
+
+
+def show_sql(block_name, label="View the SQL behind this page"):
+    """Expander that shows one named block from sql/app_views.sql."""
+    block = parse_sql_file(SQL / "app_views.sql")[block_name]
+    with st.expander(label):
+        st.caption(block["description"])
+        st.code(block["sql"], language="sql")
 
 
 def usd(x, decimals=0):
