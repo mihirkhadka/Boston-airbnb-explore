@@ -1,0 +1,476 @@
+neighborhood,home_type,bed_bucket,n_homes,method,median_value,p25_value,p75_value,median_sqft,median_value_per_sqft,median_annual_tax
+Allston,Condo,0,72,assessor neighborhood,256950.0,233050.0,278600.0,399.0,634.0,3186.0
+Allston,Condo,1,744,assessor neighborhood,368100.0,327450.0,437350.0,620.0,619.0,4571.0
+Allston,Condo,2,1066,assessor neighborhood,511800.0,434900.0,631000.0,894.0,585.0,6355.0
+Allston,Condo,3,243,assessor neighborhood,643200.0,543100.0,853125.0,1391.0,515.0,7976.0
+Allston,Condo,4+,36,assessor neighborhood,737500.0,638800.0,922300.0,1727.0,477.0,9145.0
+Allston,Single-family,1,2,assessor neighborhood,758050.0,615400.0,900700.0,1217.0,661.0,9400.0
+Allston,Single-family,2,28,assessor neighborhood,691100.0,475050.0,773000.0,1402.0,548.0,8570.0
+Allston,Single-family,3,114,assessor neighborhood,777900.0,684400.0,913400.0,1470.0,529.0,9646.0
+Allston,Single-family,4+,212,assessor neighborhood,915650.0,832200.0,1026550.0,1954.0,473.0,11354.0
+Allston,Three-family,4+,300,assessor neighborhood,1543000.0,1360550.0,1794550.0,3621.0,430.0,19133.0
+Allston,Two-family,2,7,assessor neighborhood,1012500.0,788175.0,1051600.0,1966.0,500.0,12555.0
+Allston,Two-family,3,37,assessor neighborhood,1013700.0,969700.0,1048275.0,1896.0,524.0,12570.0
+Allston,Two-family,4+,507,assessor neighborhood,1238300.0,1100500.0,1394850.0,2666.0,455.0,15355.0
+Back Bay,Condo,0,1830,matched by zipcode,447273.0,344663.0,575593.0,395.0,1139.0,5575.0
+Back Bay,Condo,1,9599,matched by zipcode,664700.0,527802.0,829291.0,633.0,1089.0,8246.0
+Back Bay,Condo,2,9242,matched by zipcode,1194100.0,839797.0,1807249.0,1138.0,1086.0,14807.0
+Back Bay,Condo,3,2299,matched by zipcode,2871449.0,1957678.0,4487624.0,2097.0,1347.0,35606.0
+Back Bay,Condo,4+,342,matched by zipcode,4730968.0,2698425.0,8667438.0,2984.0,1509.0,58664.0
+Back Bay,Single-family,0,1,matched by zipcode,1092900.0,1092900.0,1092900.0,1272.0,859.0,13552.0
+Back Bay,Single-family,1,6,matched by zipcode,1996612.0,1582547.0,2271629.0,1597.0,1133.0,24758.0
+Back Bay,Single-family,2,78,matched by zipcode,2298792.0,1868781.0,2517412.0,1878.0,1184.0,28505.0
+Back Bay,Single-family,3,248,matched by zipcode,2737721.0,2262344.0,3857334.0,2275.0,1150.0,33948.0
+Back Bay,Single-family,4+,508,matched by zipcode,4390648.0,3240944.0,7098830.0,3729.0,1256.0,54444.0
+Back Bay,Three-family,1,2,matched by zipcode,1446931.0,1445900.0,1498631.0,1816.0,798.0,17942.0
+Back Bay,Three-family,2,2,matched by zipcode,2186200.0,1785700.0,2586700.0,2149.0,1017.0,27109.0
+Back Bay,Three-family,3,25,matched by zipcode,2128277.0,1885617.0,2600286.0,2448.0,938.0,26391.0
+Back Bay,Three-family,4+,216,matched by zipcode,2034618.0,1536143.0,2884810.0,3350.0,608.0,25229.0
+Back Bay,Two-family,2,3,matched by zipcode,2264800.0,2177637.0,2323108.0,2259.0,1006.0,28084.0
+Back Bay,Two-family,3,29,matched by zipcode,2525241.0,2160117.0,3252880.0,2748.0,970.0,31313.0
+Back Bay,Two-family,4+,177,matched by zipcode,2990178.0,1918343.0,3767601.0,3168.0,978.0,37078.0
+Bay Village,Condo,0,430,matched by zipcode,570600.0,470000.0,657000.0,461.0,1263.0,7088.0
+Bay Village,Condo,1,2709,matched by zipcode,742500.0,616075.0,926100.0,664.0,1147.0,9207.0
+Bay Village,Condo,2,2686,matched by zipcode,1422600.0,1061200.0,2034200.0,1260.0,1154.0,17640.0
+Bay Village,Condo,3,849,matched by zipcode,2829100.0,2084850.0,4173025.0,2119.0,1323.0,35081.0
+Bay Village,Condo,4+,158,matched by zipcode,4949300.0,3105400.0,7905300.0,3023.0,1585.0,61371.0
+Bay Village,Single-family,1,3,matched by zipcode,1602800.0,1561850.0,2120525.0,1428.0,1200.0,19875.0
+Bay Village,Single-family,2,35,matched by zipcode,2228700.0,1752225.0,2424400.0,1813.0,1175.0,27636.0
+Bay Village,Single-family,3,89,matched by zipcode,2709900.0,2262925.0,3268550.0,2242.0,1188.0,33603.0
+Bay Village,Single-family,4+,191,matched by zipcode,4957600.0,3290475.0,7798975.0,3855.0,1364.0,61474.0
+Bay Village,Three-family,1,1,matched by zipcode,1445900.0,1445900.0,1445900.0,1806.0,801.0,17929.0
+Bay Village,Three-family,2,2,matched by zipcode,2186200.0,1785700.0,2586700.0,2149.0,1017.0,27109.0
+Bay Village,Three-family,3,8,matched by zipcode,2133650.0,1972300.0,2570850.0,2274.0,954.0,26457.0
+Bay Village,Three-family,4+,68,matched by zipcode,2713750.0,2135350.0,3738550.0,3192.0,966.0,33650.0
+Bay Village,Two-family,2,2,matched by zipcode,2250300.0,2177200.0,2323400.0,2262.0,1005.0,27904.0
+Bay Village,Two-family,3,12,matched by zipcode,2436100.0,2188850.0,2880700.0,2533.0,962.0,30208.0
+Bay Village,Two-family,4+,69,matched by zipcode,3230600.0,2604600.0,3964925.0,3301.0,1022.0,40059.0
+Beacon Hill,Condo,0,527,matched by zipcode,392840.0,378129.0,494036.0,545.0,751.0,4883.0
+Beacon Hill,Condo,1,1884,matched by zipcode,570300.0,491200.0,719713.0,660.0,1038.0,7085.0
+Beacon Hill,Condo,2,1531,matched by zipcode,930524.0,718875.0,1352508.0,1147.0,1019.0,11538.0
+Beacon Hill,Condo,3,330,matched by zipcode,2125856.0,1407132.0,3702854.0,1824.0,1206.0,26361.0
+Beacon Hill,Condo,4+,74,matched by zipcode,5263250.0,2918257.0,6416944.0,2834.0,1632.0,65264.0
+Beacon Hill,Single-family,1,9,matched by zipcode,2889728.0,1535521.0,5008376.0,1458.0,1736.0,35833.0
+Beacon Hill,Single-family,2,37,matched by zipcode,2226849.0,1920396.0,2842000.0,1894.0,1262.0,27613.0
+Beacon Hill,Single-family,3,129,matched by zipcode,2647666.0,2052205.0,3879834.0,1985.0,1241.0,32831.0
+Beacon Hill,Single-family,4+,260,matched by zipcode,4580101.0,3256246.0,6119644.0,3519.0,1308.0,56793.0
+Beacon Hill,Three-family,2,2,matched by zipcode,2464050.0,2209900.0,2718200.0,2615.0,972.0,30554.0
+Beacon Hill,Three-family,3,5,matched by zipcode,2326780.0,1803276.0,2608439.0,2386.0,1030.0,28852.0
+Beacon Hill,Three-family,4+,27,matched by zipcode,3538054.0,2396615.0,4600426.0,3378.0,1062.0,43872.0
+Beacon Hill,Two-family,3,14,matched by zipcode,2977650.0,2222700.0,3335216.0,2521.0,1155.0,36923.0
+Beacon Hill,Two-family,4+,35,matched by zipcode,3562346.0,2723275.0,4827156.0,3215.0,1106.0,44173.0
+Brighton,Condo,0,330,assessor neighborhood,262000.0,246400.0,284000.0,386.0,705.0,3255.0
+Brighton,Condo,1,2756,assessor neighborhood,365450.0,329600.0,412400.0,600.0,638.0,4538.0
+Brighton,Condo,2,2695,assessor neighborhood,464800.0,415725.0,566150.0,850.0,558.0,5772.0
+Brighton,Condo,3,666,assessor neighborhood,585600.0,518700.0,773800.0,1132.0,499.0,7266.0
+Brighton,Condo,4+,113,assessor neighborhood,839700.0,659500.0,997150.0,1882.0,450.0,10412.0
+Brighton,Single-family,1,1,assessor neighborhood,540800.0,540800.0,540800.0,465.0,1164.0,6706.0
+Brighton,Single-family,2,111,assessor neighborhood,698200.0,632650.0,841725.0,1199.0,609.0,8658.0
+Brighton,Single-family,3,606,assessor neighborhood,831250.0,737200.0,940900.0,1509.0,552.0,10308.0
+Brighton,Single-family,4+,474,assessor neighborhood,987400.0,861300.0,1142600.0,1975.0,496.0,12244.0
+Brighton,Three-family,3,13,assessor neighborhood,1086800.0,966075.0,1211775.0,2646.0,397.0,13476.0
+Brighton,Three-family,4+,551,assessor neighborhood,1408200.0,1267175.0,1639175.0,3612.0,401.0,17462.0
+Brighton,Two-family,2,8,assessor neighborhood,767150.0,737500.0,922950.0,1656.0,512.0,9513.0
+Brighton,Two-family,3,44,assessor neighborhood,957850.0,883900.0,1008150.0,2043.0,455.0,11877.0
+Brighton,Two-family,4+,1856,assessor neighborhood,1109000.0,998850.0,1253100.0,2695.0,410.0,13752.0
+Charlestown,Condo,0,28,assessor neighborhood,426250.0,390600.0,452450.0,500.0,895.0,5286.0
+Charlestown,Condo,1,1196,assessor neighborhood,565700.0,496850.0,655800.0,707.0,793.0,7022.0
+Charlestown,Condo,2,1927,assessor neighborhood,823800.0,677375.0,995775.0,1080.0,769.0,10215.0
+Charlestown,Condo,3,531,assessor neighborhood,1171400.0,959050.0,1454775.0,1597.0,748.0,14525.0
+Charlestown,Condo,4+,49,assessor neighborhood,1468300.0,1193950.0,2177600.0,2120.0,738.0,18207.0
+Charlestown,Single-family,1,9,assessor neighborhood,831700.0,696775.0,920000.0,1034.0,798.0,10313.0
+Charlestown,Single-family,2,219,assessor neighborhood,1022400.0,872575.0,1219300.0,1200.0,846.0,12678.0
+Charlestown,Single-family,3,468,assessor neighborhood,1390250.0,1098300.0,1729350.0,1711.0,817.0,17239.0
+Charlestown,Single-family,4+,382,assessor neighborhood,1630850.0,1202000.0,2174900.0,2233.0,769.0,20223.0
+Charlestown,Three-family,3,20,assessor neighborhood,1254100.0,1114650.0,1515100.0,2494.0,527.0,15551.0
+Charlestown,Three-family,4+,168,assessor neighborhood,1622200.0,1334650.0,1857850.0,3062.0,525.0,20115.0
+Charlestown,Two-family,2,9,assessor neighborhood,1049900.0,844875.0,1222375.0,1836.0,565.0,13019.0
+Charlestown,Two-family,3,69,assessor neighborhood,1169700.0,1049800.0,1375350.0,2170.0,581.0,14504.0
+Charlestown,Two-family,4+,202,assessor neighborhood,1366950.0,1158900.0,1629300.0,2504.0,542.0,16950.0
+Chinatown,Condo,0,566,matched by zipcode,642200.0,534503.0,690776.0,590.0,1024.0,7963.0
+Chinatown,Condo,1,4499,matched by zipcode,706262.0,623503.0,826565.0,799.0,914.0,8758.0
+Chinatown,Condo,2,4210,matched by zipcode,1140311.0,909651.0,1431298.0,1228.0,963.0,14140.0
+Chinatown,Condo,3,1263,matched by zipcode,2104430.0,1678310.0,3146438.0,1975.0,1102.0,26095.0
+Chinatown,Condo,4+,180,matched by zipcode,5619345.0,3457162.0,6554910.0,3738.0,1410.0,69680.0
+Chinatown,Single-family,1,4,matched by zipcode,715919.0,650000.0,1186992.0,1468.0,492.0,8877.0
+Chinatown,Single-family,2,37,matched by zipcode,1154643.0,1017522.0,1644349.0,1987.0,506.0,14318.0
+Chinatown,Single-family,3,90,matched by zipcode,2351440.0,1157476.0,2986021.0,2000.0,1085.0,29158.0
+Chinatown,Single-family,4+,191,matched by zipcode,4957600.0,3290475.0,7798975.0,3855.0,1364.0,61474.0
+Chinatown,Three-family,1,1,matched by zipcode,1445900.0,1445900.0,1445900.0,1806.0,801.0,17929.0
+Chinatown,Three-family,2,2,matched by zipcode,2186200.0,1785700.0,2586700.0,2149.0,1017.0,27109.0
+Chinatown,Three-family,3,11,matched by zipcode,1013688.0,856434.0,1034332.0,2422.0,432.0,12570.0
+Chinatown,Three-family,4+,75,matched by zipcode,1142781.0,850969.0,1213935.0,1853.0,539.0,14170.0
+Chinatown,Two-family,2,2,matched by zipcode,2250300.0,2177200.0,2323400.0,2262.0,1005.0,27904.0
+Chinatown,Two-family,3,12,matched by zipcode,2436100.0,2188850.0,2880700.0,2533.0,962.0,30208.0
+Chinatown,Two-family,4+,75,matched by zipcode,1058283.0,818912.0,1668233.0,1311.0,777.0,13123.0
+Dorchester,Condo,0,97,assessor neighborhood,356500.0,210625.0,535850.0,764.0,493.0,4421.0
+Dorchester,Condo,1,597,assessor neighborhood,353100.0,278950.0,465925.0,686.0,506.0,4393.0
+Dorchester,Condo,2,3495,assessor neighborhood,496600.0,390650.0,605875.0,1014.0,482.0,6202.0
+Dorchester,Condo,3,1954,assessor neighborhood,532800.0,429600.0,636900.0,1246.0,423.0,6640.0
+Dorchester,Condo,4+,304,assessor neighborhood,622800.0,494950.0,783650.0,1816.0,355.0,7747.0
+Dorchester,Single-family,1,9,assessor neighborhood,542000.0,369775.0,616850.0,876.0,513.0,6721.0
+Dorchester,Single-family,2,366,assessor neighborhood,552900.0,443600.0,653000.0,1248.0,457.0,6860.0
+Dorchester,Single-family,3,2076,assessor neighborhood,600650.0,474750.0,705050.0,1511.0,395.0,7452.0
+Dorchester,Single-family,4+,2657,assessor neighborhood,664000.0,552200.0,821350.0,2136.0,323.0,8234.0
+Dorchester,Three-family,2,1,assessor neighborhood,922500.0,922500.0,922500.0,3438.0,268.0,11439.0
+Dorchester,Three-family,3,38,assessor neighborhood,816400.0,715700.0,926700.0,2338.0,353.0,10123.0
+Dorchester,Three-family,4+,5430,assessor neighborhood,1015500.0,898100.0,1164000.0,3696.0,276.0,12592.0
+Dorchester,Two-family,2,32,assessor neighborhood,639100.0,590200.0,707550.0,2255.0,302.0,7925.0
+Dorchester,Two-family,3,143,assessor neighborhood,711000.0,606925.0,868800.0,2327.0,320.0,8816.0
+Dorchester,Two-family,4+,4712,assessor neighborhood,798500.0,703450.0,901750.0,2891.0,280.0,9901.0
+Downtown,Condo,0,1119,matched by zipcode,554943.0,434848.0,657306.0,541.0,1094.0,6901.0
+Downtown,Condo,1,6861,matched by zipcode,707200.0,584370.0,874169.0,740.0,1033.0,8769.0
+Downtown,Condo,2,6420,matched by zipcode,1262976.0,926162.0,1786734.0,1244.0,1057.0,15661.0
+Downtown,Condo,3,1673,matched by zipcode,2686408.0,1838943.0,3888752.0,2096.0,1258.0,33311.0
+Downtown,Condo,4+,269,matched by zipcode,4860295.0,2942609.0,7430486.0,3227.0,1462.0,60268.0
+Downtown,Single-family,1,13,matched by zipcode,2944797.0,1695837.0,5032269.0,1506.0,1749.0,36515.0
+Downtown,Single-family,2,75,matched by zipcode,2218193.0,1871102.0,2549250.0,1820.0,1257.0,27506.0
+Downtown,Single-family,3,222,matched by zipcode,3063557.0,2362817.0,4422916.0,2299.0,1341.0,37988.0
+Downtown,Single-family,4+,452,matched by zipcode,5551538.0,3937039.0,7476899.0,4123.0,1382.0,68839.0
+Downtown,Three-family,1,1,matched by zipcode,1445900.0,1445900.0,1445900.0,1806.0,801.0,17929.0
+Downtown,Three-family,2,5,matched by zipcode,2218497.0,1605431.0,2631679.0,2102.0,877.0,27509.0
+Downtown,Three-family,3,22,matched by zipcode,1344621.0,1028983.0,2099737.0,2275.0,625.0,16673.0
+Downtown,Three-family,4+,113,matched by zipcode,2314492.0,1527311.0,3711695.0,2933.0,901.0,28700.0
+Downtown,Two-family,2,2,matched by zipcode,2250300.0,2177200.0,2323400.0,2262.0,1005.0,27904.0
+Downtown,Two-family,3,27,matched by zipcode,2600511.0,2157099.0,3274631.0,2311.0,1066.0,32246.0
+Downtown,Two-family,4+,111,matched by zipcode,3474587.0,2334839.0,4812697.0,3325.0,1030.0,43085.0
+East Boston,Condo,0,96,assessor neighborhood,422800.0,302950.0,478300.0,519.0,794.0,5243.0
+East Boston,Condo,1,976,assessor neighborhood,486950.0,384600.0,578100.0,741.0,652.0,6082.0
+East Boston,Condo,2,2180,assessor neighborhood,572150.0,464550.0,670900.0,972.0,603.0,7131.0
+East Boston,Condo,3,551,assessor neighborhood,666900.0,562250.0,773150.0,1265.0,537.0,8293.0
+East Boston,Condo,4+,57,assessor neighborhood,663000.0,577700.0,789225.0,1430.0,481.0,8248.0
+East Boston,Single-family,1,13,assessor neighborhood,526700.0,455875.0,573975.0,939.0,498.0,6531.0
+East Boston,Single-family,2,200,assessor neighborhood,584650.0,498300.0,690000.0,1232.0,476.0,7250.0
+East Boston,Single-family,3,458,assessor neighborhood,651200.0,550400.0,773900.0,1506.0,441.0,8075.0
+East Boston,Single-family,4+,235,assessor neighborhood,731000.0,617875.0,886450.0,1844.0,395.0,9064.0
+East Boston,Three-family,2,2,assessor neighborhood,1072950.0,817300.0,1328600.0,2404.0,443.0,13305.0
+East Boston,Three-family,3,144,assessor neighborhood,821700.0,755700.0,922050.0,2204.0,372.0,10189.0
+East Boston,Three-family,4+,1728,assessor neighborhood,1024950.0,906650.0,1163650.0,2970.0,350.0,12709.0
+East Boston,Two-family,2,45,assessor neighborhood,653400.0,566925.0,763225.0,1868.0,348.0,8102.0
+East Boston,Two-family,3,138,assessor neighborhood,720650.0,644400.0,826700.0,1934.0,367.0,8936.0
+East Boston,Two-family,4+,936,assessor neighborhood,820150.0,727850.0,951050.0,2351.0,352.0,10170.0
+Fenway,Condo,0,671,matched by zipcode,372063.0,347666.0,402598.0,361.0,1027.0,4614.0
+Fenway,Condo,1,2542,matched by zipcode,509000.0,445900.0,634001.0,576.0,908.0,6313.0
+Fenway,Condo,2,2131,matched by zipcode,854840.0,684363.0,1088258.0,980.0,910.0,10600.0
+Fenway,Condo,3,337,matched by zipcode,1412949.0,797019.0,2779537.0,1629.0,986.0,17521.0
+Fenway,Condo,4+,72,matched by zipcode,6316887.0,1370842.0,7420758.0,3659.0,1553.0,78329.0
+Fenway,Single-family,1,1,matched by zipcode,2251200.0,2251200.0,2251200.0,3286.0,685.0,27915.0
+Fenway,Single-family,2,3,matched by zipcode,2932932.0,2805200.0,3480165.0,3368.0,878.0,36368.0
+Fenway,Single-family,3,12,matched by zipcode,3077620.0,1902200.0,3848775.0,3985.0,816.0,38162.0
+Fenway,Single-family,4+,62,matched by zipcode,2875216.0,2436283.0,4831750.0,4001.0,883.0,35653.0
+Fenway,Three-family,3,4,matched by zipcode,2116214.0,2014779.0,2562950.0,3926.0,528.0,26241.0
+Fenway,Three-family,4+,59,matched by zipcode,2177517.0,1782424.0,3716665.0,4158.0,567.0,27001.0
+Fenway,Two-family,3,3,matched by zipcode,3278600.0,2212175.0,3598775.0,3202.0,1002.0,40655.0
+Fenway,Two-family,4+,25,matched by zipcode,2713578.0,1734059.0,3059673.0,4104.0,596.0,33648.0
+Hyde Park,Condo,0,48,assessor neighborhood,281750.0,266600.0,289450.0,1031.0,260.0,3494.0
+Hyde Park,Condo,1,157,assessor neighborhood,221400.0,200300.0,263450.0,670.0,326.0,2748.0
+Hyde Park,Condo,2,310,assessor neighborhood,315000.0,251800.0,385000.0,958.0,320.0,3913.0
+Hyde Park,Condo,3,264,assessor neighborhood,492400.0,428400.0,563000.0,1486.0,324.0,6116.0
+Hyde Park,Condo,4+,120,assessor neighborhood,446200.0,385600.0,630950.0,1793.0,246.0,5531.0
+Hyde Park,Single-family,1,25,assessor neighborhood,481200.0,431425.0,512325.0,1010.0,499.0,5967.0
+Hyde Park,Single-family,2,580,assessor neighborhood,502150.0,458000.0,560950.0,1118.0,451.0,6235.0
+Hyde Park,Single-family,3,2778,assessor neighborhood,549950.0,502700.0,611900.0,1377.0,402.0,6829.0
+Hyde Park,Single-family,4+,1321,assessor neighborhood,612900.0,544525.0,724825.0,1773.0,359.0,7600.0
+Hyde Park,Three-family,3,8,assessor neighborhood,651400.0,633300.0,736900.0,2408.0,287.0,8077.0
+Hyde Park,Three-family,4+,276,assessor neighborhood,880900.0,792900.0,975100.0,3510.0,255.0,10923.0
+Hyde Park,Two-family,2,21,assessor neighborhood,604300.0,498825.0,633350.0,1823.0,306.0,7493.0
+Hyde Park,Two-family,3,73,assessor neighborhood,642100.0,603175.0,683050.0,2070.0,313.0,7962.0
+Hyde Park,Two-family,4+,1428,assessor neighborhood,721300.0,666050.0,789300.0,2375.0,304.0,8944.0
+Jamaica Plain,Condo,0,65,assessor neighborhood,430890.0,291425.0,489150.0,623.0,648.0,5477.0
+Jamaica Plain,Condo,1,746,assessor neighborhood,414950.0,360800.0,512000.0,730.0,596.0,5157.0
+Jamaica Plain,Condo,2,2804,assessor neighborhood,582150.0,502250.0,686250.0,1014.0,576.0,7252.0
+Jamaica Plain,Condo,3,1601,assessor neighborhood,788000.0,645300.0,961125.0,1367.0,559.0,9771.0
+Jamaica Plain,Condo,4+,280,assessor neighborhood,1037750.0,834550.0,1228250.0,2114.0,496.0,12868.0
+Jamaica Plain,Single-family,1,9,assessor neighborhood,909600.0,645125.0,969125.0,1126.0,669.0,11279.0
+Jamaica Plain,Single-family,2,180,assessor neighborhood,780350.0,671800.0,961500.0,1321.0,625.0,9676.0
+Jamaica Plain,Single-family,3,862,assessor neighborhood,1029250.0,845600.0,1223800.0,1688.0,599.0,12763.0
+Jamaica Plain,Single-family,4+,861,assessor neighborhood,1334100.0,1025600.0,1672350.0,2336.0,563.0,16543.0
+Jamaica Plain,Three-family,2,1,assessor neighborhood,981400.0,981400.0,981400.0,2706.0,363.0,12169.0
+Jamaica Plain,Three-family,3,12,assessor neighborhood,1075500.0,983350.0,1298400.0,2610.0,407.0,13336.0
+Jamaica Plain,Three-family,4+,891,assessor neighborhood,1325100.0,1190925.0,1503725.0,3556.0,383.0,16431.0
+Jamaica Plain,Two-family,2,10,assessor neighborhood,889000.0,788400.0,942500.0,2026.0,441.0,11024.0
+Jamaica Plain,Two-family,3,52,assessor neighborhood,991600.0,844950.0,1121850.0,2056.0,459.0,12296.0
+Jamaica Plain,Two-family,4+,798,assessor neighborhood,1138700.0,971200.0,1407600.0,2834.0,410.0,14120.0
+Leather District,Condo,0,104,matched by zipcode,642800.0,574650.0,691100.0,590.0,1009.0,7971.0
+Leather District,Condo,1,863,matched by zipcode,701900.0,623200.0,821875.0,800.0,865.0,8704.0
+Leather District,Condo,2,685,matched by zipcode,1131300.0,879250.0,1381775.0,1228.0,947.0,14028.0
+Leather District,Condo,3,201,matched by zipcode,2016400.0,1622325.0,3088125.0,1908.0,1091.0,25003.0
+Leather District,Condo,4+,13,matched by zipcode,5627100.0,3733650.0,6238850.0,3770.0,1386.0,69776.0
+Leather District,Single-family,1,1,matched by zipcode,650000.0,650000.0,650000.0,1469.0,443.0,8060.0
+Leather District,Single-family,2,2,matched by zipcode,1071000.0,975700.0,1166300.0,2208.0,488.0,13280.0
+Leather District,Single-family,3,1,matched by zipcode,877000.0,877000.0,877000.0,1776.0,494.0,10875.0
+Leather District,Three-family,3,3,matched by zipcode,1011100.0,845350.0,1030450.0,2430.0,427.0,12538.0
+Leather District,Three-family,4+,7,matched by zipcode,988800.0,794825.0,1182675.0,1790.0,525.0,12261.0
+Leather District,Two-family,4+,6,matched by zipcode,1004550.0,708000.0,1081900.0,1285.0,645.0,12456.0
+Longwood Medical Area,Condo,0,671,matched by zipcode,368347.0,342400.0,410300.0,356.0,1031.0,4568.0
+Longwood Medical Area,Condo,1,2542,matched by zipcode,529985.0,449952.0,674715.0,590.0,938.0,6577.0
+Longwood Medical Area,Condo,2,2131,matched by zipcode,872818.0,700691.0,1176100.0,983.0,947.0,10823.0
+Longwood Medical Area,Condo,3,337,matched by zipcode,2083693.0,1033266.0,3620711.0,1757.0,1162.0,25838.0
+Longwood Medical Area,Condo,4+,72,matched by zipcode,3740730.0,1243738.0,8546785.0,2789.0,1294.0,46385.0
+Longwood Medical Area,Single-family,1,1,matched by zipcode,2251200.0,2251200.0,2251200.0,3286.0,685.0,27915.0
+Longwood Medical Area,Single-family,2,3,matched by zipcode,3552147.0,2850110.0,4928324.0,3368.0,1096.0,44047.0
+Longwood Medical Area,Single-family,3,12,matched by zipcode,3885730.0,1902200.0,4556499.0,3734.0,1067.0,48183.0
+Longwood Medical Area,Single-family,4+,62,matched by zipcode,3833787.0,2771041.0,5191435.0,3800.0,1014.0,47539.0
+Longwood Medical Area,Three-family,3,4,matched by zipcode,2061990.0,1897249.0,2562950.0,3127.0,599.0,25569.0
+Longwood Medical Area,Three-family,4+,59,matched by zipcode,1899000.0,1543002.0,2203414.0,3503.0,542.0,23548.0
+Longwood Medical Area,Two-family,3,3,matched by zipcode,3278600.0,2212175.0,3598775.0,3202.0,1002.0,40655.0
+Longwood Medical Area,Two-family,4+,25,matched by zipcode,1732910.0,1258466.0,3372705.0,2911.0,596.0,21488.0
+Mattapan,Condo,0,1,assessor neighborhood,126000.0,126000.0,126000.0,458.0,275.0,1562.0
+Mattapan,Condo,1,29,assessor neighborhood,212000.0,191650.0,232050.0,664.0,308.0,2719.0
+Mattapan,Condo,2,180,assessor neighborhood,275600.0,242100.0,394350.0,954.0,330.0,3471.0
+Mattapan,Condo,3,152,assessor neighborhood,410550.0,308500.0,545500.0,1316.0,339.0,5241.0
+Mattapan,Condo,4+,24,assessor neighborhood,456600.0,399100.0,554750.0,1596.0,257.0,5662.0
+Mattapan,Single-family,1,2,assessor neighborhood,470750.0,427800.0,513700.0,1284.0,367.0,5837.0
+Mattapan,Single-family,2,176,assessor neighborhood,480450.0,439750.0,513900.0,1135.0,413.0,5958.0
+Mattapan,Single-family,3,963,assessor neighborhood,511500.0,461600.0,584900.0,1372.0,381.0,6362.0
+Mattapan,Single-family,4+,533,assessor neighborhood,559800.0,511375.0,643175.0,1705.0,338.0,6950.0
+Mattapan,Three-family,4+,536,assessor neighborhood,915000.0,814800.0,1028650.0,3880.0,231.0,11346.0
+Mattapan,Two-family,2,1,assessor neighborhood,695100.0,695100.0,695100.0,2481.0,280.0,8619.0
+Mattapan,Two-family,3,25,assessor neighborhood,627100.0,563850.0,668050.0,2047.0,313.0,7776.0
+Mattapan,Two-family,4+,1174,assessor neighborhood,716700.0,657000.0,788700.0,2533.0,286.0,8887.0
+Mission Hill,Condo,0,1,assessor neighborhood,263800.0,263800.0,263800.0,1001.0,264.0,3271.0
+Mission Hill,Condo,1,53,assessor neighborhood,345700.0,292875.0,399975.0,719.0,436.0,4287.0
+Mission Hill,Condo,2,243,assessor neighborhood,491800.0,392275.0,632525.0,1119.0,484.0,6100.0
+Mission Hill,Condo,3,142,assessor neighborhood,483850.0,423700.0,632700.0,1399.0,348.0,6000.0
+Mission Hill,Condo,4+,29,assessor neighborhood,631200.0,468575.0,931975.0,1687.0,434.0,7827.0
+Mission Hill,Single-family,1,3,assessor neighborhood,579800.0,521525.0,594350.0,908.0,607.0,7190.0
+Mission Hill,Single-family,2,41,assessor neighborhood,594200.0,531075.0,708225.0,1164.0,563.0,7368.0
+Mission Hill,Single-family,3,58,assessor neighborhood,538000.0,430100.0,786500.0,1311.0,484.0,6671.0
+Mission Hill,Single-family,4+,55,assessor neighborhood,865500.0,758275.0,1066525.0,2016.0,479.0,10732.0
+Mission Hill,Three-family,3,9,assessor neighborhood,714700.0,663975.0,947925.0,1800.0,441.0,8862.0
+Mission Hill,Three-family,4+,350,assessor neighborhood,1889250.0,1594900.0,2122100.0,3816.0,486.0,23427.0
+Mission Hill,Two-family,2,3,assessor neighborhood,1004800.0,679000.0,1005250.0,1584.0,433.0,12460.0
+Mission Hill,Two-family,3,4,assessor neighborhood,1071150.0,784750.0,1285450.0,2599.0,441.0,13282.0
+Mission Hill,Two-family,4+,154,assessor neighborhood,1448200.0,1200900.0,1700400.0,2658.0,533.0,17958.0
+North End,Condo,0,696,matched by zipcode,241600.0,202000.0,379120.0,597.0,351.0,2996.0
+North End,Condo,1,3896,matched by zipcode,506600.0,434791.0,643111.0,606.0,909.0,6299.0
+North End,Condo,2,3573,matched by zipcode,761682.0,586993.0,1106514.0,931.0,873.0,9445.0
+North End,Condo,3,698,matched by zipcode,1267201.0,766870.0,2223115.0,1474.0,863.0,15713.0
+North End,Condo,4+,104,matched by zipcode,1197306.0,855115.0,2765387.0,1591.0,858.0,14847.0
+North End,Single-family,1,10,matched by zipcode,891509.0,837400.0,1160413.0,495.0,1991.0,11055.0
+North End,Single-family,2,46,matched by zipcode,1017975.0,820657.0,1451367.0,1269.0,875.0,12623.0
+North End,Single-family,3,145,matched by zipcode,1692213.0,1415352.0,2371656.0,1864.0,896.0,20983.0
+North End,Single-family,4+,267,matched by zipcode,1818313.0,1154822.0,3692377.0,1915.0,899.0,22547.0
+North End,Three-family,2,3,matched by zipcode,1281916.0,1191400.0,1813795.0,1417.0,877.0,15896.0
+North End,Three-family,3,25,matched by zipcode,1324808.0,1207354.0,1516573.0,1979.0,687.0,16428.0
+North End,Three-family,4+,97,matched by zipcode,1653974.0,1489327.0,1828991.0,2639.0,650.0,20509.0
+North End,Two-family,2,3,matched by zipcode,1270500.0,1212525.0,1359450.0,1792.0,666.0,15754.0
+North End,Two-family,3,22,matched by zipcode,1220622.0,1096360.0,1297042.0,1910.0,665.0,15136.0
+North End,Two-family,4+,47,matched by zipcode,1349172.0,1107866.0,1485613.0,1936.0,628.0,16730.0
+Roslindale,Condo,0,6,assessor neighborhood,131750.0,117900.0,158100.0,446.0,275.0,1634.0
+Roslindale,Condo,1,174,assessor neighborhood,354900.0,220200.0,435600.0,682.0,472.0,4409.0
+Roslindale,Condo,2,1206,assessor neighborhood,489950.0,414500.0,562600.0,1023.0,481.0,6093.0
+Roslindale,Condo,3,722,assessor neighborhood,601350.0,507900.0,746200.0,1470.0,434.0,7480.0
+Roslindale,Condo,4+,127,assessor neighborhood,798100.0,677025.0,910025.0,2018.0,387.0,9896.0
+Roslindale,Single-family,1,20,assessor neighborhood,533450.0,499900.0,583300.0,883.0,598.0,6615.0
+Roslindale,Single-family,2,427,assessor neighborhood,586300.0,521650.0,658525.0,1104.0,512.0,7273.0
+Roslindale,Single-family,3,1681,assessor neighborhood,671700.0,599525.0,771100.0,1452.0,468.0,8332.0
+Roslindale,Single-family,4+,1228,assessor neighborhood,775400.0,674500.0,908550.0,1830.0,428.0,9615.0
+Roslindale,Three-family,3,15,assessor neighborhood,784400.0,725925.0,910650.0,2608.0,325.0,9727.0
+Roslindale,Three-family,4+,507,assessor neighborhood,1002700.0,919900.0,1090725.0,3402.0,297.0,12433.0
+Roslindale,Two-family,2,25,assessor neighborhood,699800.0,632900.0,741100.0,1662.0,408.0,8678.0
+Roslindale,Two-family,3,65,assessor neighborhood,764800.0,698050.0,842700.0,2065.0,375.0,9484.0
+Roslindale,Two-family,4+,1402,assessor neighborhood,836950.0,774400.0,920300.0,2438.0,339.0,10378.0
+Roxbury,Condo,0,18,assessor neighborhood,227250.0,173000.0,319300.0,608.0,370.0,2883.0
+Roxbury,Condo,1,223,assessor neighborhood,362400.0,271200.0,456150.0,678.0,506.0,4563.0
+Roxbury,Condo,2,567,assessor neighborhood,443900.0,356700.0,547450.0,1081.0,432.0,5535.0
+Roxbury,Condo,3,490,assessor neighborhood,551700.0,437500.0,701200.0,1444.0,386.0,6845.0
+Roxbury,Condo,4+,71,assessor neighborhood,578800.0,458825.0,676900.0,1845.0,317.0,7177.0
+Roxbury,Single-family,1,6,assessor neighborhood,473350.0,430500.0,515100.0,1106.0,413.0,5870.0
+Roxbury,Single-family,2,64,assessor neighborhood,468950.0,418650.0,544300.0,1377.0,378.0,5976.0
+Roxbury,Single-family,3,342,assessor neighborhood,463250.0,374800.0,616100.0,1591.0,281.0,5760.0
+Roxbury,Single-family,4+,379,assessor neighborhood,569400.0,467950.0,737150.0,2276.0,254.0,7061.0
+Roxbury,Three-family,3,38,assessor neighborhood,655300.0,589400.0,757900.0,2400.0,276.0,8126.0
+Roxbury,Three-family,4+,664,assessor neighborhood,907200.0,781650.0,1043550.0,3516.0,263.0,11249.0
+Roxbury,Two-family,2,9,assessor neighborhood,637800.0,506250.0,695975.0,2160.0,333.0,7909.0
+Roxbury,Two-family,3,50,assessor neighborhood,688900.0,584500.0,802300.0,2117.0,311.0,8542.0
+Roxbury,Two-family,4+,649,assessor neighborhood,771300.0,660200.0,895625.0,2622.0,299.0,9564.0
+South Boston,Condo,0,97,assessor neighborhood,547000.0,358825.0,625675.0,533.0,818.0,6783.0
+South Boston,Condo,1,1699,assessor neighborhood,515300.0,440700.0,629125.0,665.0,795.0,6432.0
+South Boston,Condo,2,4933,assessor neighborhood,758800.0,622400.0,907975.0,1045.0,737.0,9409.0
+South Boston,Condo,3,1172,assessor neighborhood,985150.0,790600.0,1237700.0,1502.0,685.0,12216.0
+South Boston,Condo,4+,100,assessor neighborhood,1084550.0,904600.0,1412700.0,1946.0,618.0,13448.0
+South Boston,Single-family,1,19,assessor neighborhood,663400.0,594900.0,799800.0,864.0,786.0,8226.0
+South Boston,Single-family,2,299,assessor neighborhood,808300.0,718825.0,945900.0,1152.0,706.0,10023.0
+South Boston,Single-family,3,567,assessor neighborhood,969900.0,832700.0,1170550.0,1497.0,643.0,12027.0
+South Boston,Single-family,4+,451,assessor neighborhood,1105900.0,921400.0,1320125.0,1890.0,584.0,13713.0
+South Boston,Three-family,0,1,assessor neighborhood,2401300.0,2401300.0,2401300.0,3234.0,743.0,29776.0
+South Boston,Three-family,1,2,assessor neighborhood,1360200.0,1326000.0,1394400.0,2224.0,626.0,16866.0
+South Boston,Three-family,2,5,assessor neighborhood,1233000.0,1195150.0,1385675.0,1878.0,641.0,15289.0
+South Boston,Three-family,3,96,assessor neighborhood,1199400.0,1069100.0,1330700.0,1992.0,591.0,14873.0
+South Boston,Three-family,4+,902,assessor neighborhood,1727800.0,1460100.0,2046300.0,3225.0,557.0,21425.0
+South Boston,Two-family,2,26,assessor neighborhood,1013250.0,923200.0,1202600.0,1586.0,617.0,12564.0
+South Boston,Two-family,3,127,assessor neighborhood,1148200.0,1036250.0,1319800.0,1938.0,587.0,14238.0
+South Boston,Two-family,4+,677,assessor neighborhood,1363100.0,1177150.0,1593400.0,2288.0,593.0,16902.0
+South Boston Waterfront,Condo,0,255,assessor neighborhood,803200.0,654725.0,935175.0,887.0,850.0,9960.0
+South Boston Waterfront,Condo,1,464,assessor neighborhood,1147350.0,984600.0,1338250.0,857.0,1438.0,14227.0
+South Boston Waterfront,Condo,2,588,assessor neighborhood,2053950.0,1639450.0,3126500.0,1498.0,1575.0,25469.0
+South Boston Waterfront,Condo,3,107,assessor neighborhood,4060600.0,3034250.0,7032725.0,2499.0,1832.0,50351.0
+South Boston Waterfront,Condo,4+,12,assessor neighborhood,8238650.0,6759400.0,9710350.0,3292.0,2502.0,102159.0
+South End,Condo,0,1126,matched by zipcode,570545.0,430900.0,711511.0,564.0,1010.0,7087.0
+South End,Condo,1,6114,matched by zipcode,707545.0,589042.0,848400.0,718.0,1025.0,8774.0
+South End,Condo,2,6234,matched by zipcode,1063882.0,813794.0,1469195.0,1100.0,1017.0,13192.0
+South End,Condo,3,1726,matched by zipcode,2130449.0,1532678.0,2763500.0,1869.0,1122.0,26418.0
+South End,Condo,4+,260,matched by zipcode,3128801.0,2372555.0,4788001.0,2605.0,1250.0,38797.0
+South End,Single-family,0,1,matched by zipcode,1092900.0,1092900.0,1092900.0,1272.0,859.0,13552.0
+South End,Single-family,1,5,matched by zipcode,1600970.0,1559105.0,2108957.0,1427.0,1200.0,19852.0
+South End,Single-family,2,75,matched by zipcode,2057312.0,1719731.0,2651775.0,1872.0,1122.0,25511.0
+South End,Single-family,3,236,matched by zipcode,2703459.0,2263593.0,4000438.0,2369.0,1203.0,33523.0
+South End,Single-family,4+,446,matched by zipcode,4069616.0,3088045.0,5255576.0,3310.0,1253.0,50463.0
+South End,Three-family,1,2,matched by zipcode,1526613.0,1474913.0,1549300.0,2547.0,615.0,18930.0
+South End,Three-family,2,2,matched by zipcode,2186200.0,1785700.0,2586700.0,2149.0,1017.0,27109.0
+South End,Three-family,3,21,matched by zipcode,2118693.0,1447928.0,2372081.0,2472.0,847.0,26272.0
+South End,Three-family,4+,153,matched by zipcode,2669900.0,2298495.0,3463314.0,3338.0,895.0,33107.0
+South End,Two-family,2,3,matched by zipcode,2264800.0,2211390.0,2300529.0,1905.0,1172.0,28084.0
+South End,Two-family,3,26,matched by zipcode,2973021.0,2454238.0,3430388.0,2954.0,1005.0,36865.0
+South End,Two-family,4+,152,matched by zipcode,3284016.0,2687268.0,3947535.0,3464.0,983.0,40722.0
+West End,Condo,0,473,matched by zipcode,389600.0,376350.0,476725.0,545.0,739.0,4845.0
+West End,Condo,1,1425,matched by zipcode,554500.0,487150.0,680025.0,686.0,999.0,6893.0
+West End,Condo,2,1093,matched by zipcode,827800.0,698875.0,1198975.0,1143.0,984.0,10265.0
+West End,Condo,3,185,matched by zipcode,1855600.0,1106550.0,3101400.0,1642.0,1140.0,23009.0
+West End,Condo,4+,28,matched by zipcode,5263250.0,2332500.0,5480800.0,2766.0,1726.0,65264.0
+West End,Single-family,1,2,matched by zipcode,1416850.0,1323900.0,1509800.0,1251.0,1161.0,17569.0
+West End,Single-family,2,23,matched by zipcode,2190000.0,1589375.0,2758875.0,1945.0,1142.0,27156.0
+West End,Single-family,3,73,matched by zipcode,2263000.0,1940850.0,2925200.0,1914.0,1159.0,28061.0
+West End,Single-family,4+,109,matched by zipcode,3670900.0,2885750.0,4572025.0,2960.0,1195.0,45519.0
+West End,Three-family,3,4,matched by zipcode,2139150.0,1797200.0,2539250.0,2133.0,1045.0,26525.0
+West End,Three-family,4+,20,matched by zipcode,2643650.0,2335950.0,3856600.0,3222.0,1025.0,32781.0
+West End,Two-family,3,8,matched by zipcode,2977650.0,2400400.0,3297400.0,2707.0,1124.0,36923.0
+West End,Two-family,4+,20,matched by zipcode,3005350.0,2685500.0,3590750.0,2945.0,1027.0,37266.0
+West Roxbury,Condo,0,13,assessor neighborhood,183500.0,161800.0,205250.0,374.0,489.0,2417.0
+West Roxbury,Condo,1,242,assessor neighborhood,249400.0,229600.0,297900.0,622.0,417.0,3096.0
+West Roxbury,Condo,2,919,assessor neighborhood,426300.0,316950.0,549575.0,1055.0,410.0,5300.0
+West Roxbury,Condo,3,195,assessor neighborhood,656400.0,546700.0,810000.0,1661.0,394.0,8139.0
+West Roxbury,Condo,4+,41,assessor neighborhood,706400.0,644950.0,828150.0,2078.0,364.0,8759.0
+West Roxbury,Single-family,0,1,assessor neighborhood,342700.0,342700.0,342700.0,856.0,400.0,4249.0
+West Roxbury,Single-family,1,23,assessor neighborhood,522400.0,391400.0,574450.0,853.0,596.0,6478.0
+West Roxbury,Single-family,2,749,assessor neighborhood,607200.0,545325.0,681075.0,1121.0,535.0,7529.0
+West Roxbury,Single-family,3,3479,assessor neighborhood,721100.0,631300.0,826300.0,1495.0,484.0,8942.0
+West Roxbury,Single-family,4+,2301,assessor neighborhood,918500.0,760500.0,1118325.0,2043.0,450.0,11389.0
+West Roxbury,Three-family,3,3,assessor neighborhood,692600.0,655550.0,858500.0,2174.0,335.0,8588.0
+West Roxbury,Three-family,4+,79,assessor neighborhood,960700.0,888925.0,1093625.0,3180.0,296.0,11913.0
+West Roxbury,Two-family,2,5,assessor neighborhood,736000.0,653600.0,760525.0,1872.0,390.0,9126.0
+West Roxbury,Two-family,3,23,assessor neighborhood,774800.0,700800.0,887275.0,1950.0,382.0,9608.0
+West Roxbury,Two-family,4+,859,assessor neighborhood,887400.0,817125.0,967175.0,2504.0,352.0,11004.0
+Allston,Condo,all,2161,assessor neighborhood,462100.0,375875.0,604850.0,797.0,588.0,5733.0
+Allston,Single-family,all,356,assessor neighborhood,857550.0,752250.0,977600.0,1785.0,492.0,10634.0
+Allston,Three-family,all,300,assessor neighborhood,1543000.0,1360550.0,1794550.0,3621.0,430.0,19133.0
+Allston,Two-family,all,551,assessor neighborhood,1215500.0,1072850.0,1373375.0,2598.0,460.0,15072.0
+Back Bay,Condo,all,23312,matched by zipcode,864864.0,607900.0,1553403.0,881.0,1112.0,10724.0
+Back Bay,Single-family,all,841,matched by zipcode,3678811.0,2521841.0,5763124.0,3069.0,1219.0,45617.0
+Back Bay,Three-family,all,245,matched by zipcode,2041959.0,1547023.0,2835234.0,3228.0,692.0,25320.0
+Back Bay,Two-family,all,209,matched by zipcode,2939682.0,2017895.0,3675935.0,3045.0,978.0,36452.0
+Bay Village,Condo,all,6832,matched by zipcode,1078500.0,722350.0,1896900.0,1000.0,1177.0,13373.0
+Bay Village,Single-family,all,318,matched by zipcode,3417050.0,2467700.0,6163500.0,2611.0,1268.0,42371.0
+Bay Village,Three-family,all,79,matched by zipcode,2554100.0,2107200.0,3498100.0,3009.0,963.0,31671.0
+Bay Village,Two-family,all,83,matched by zipcode,3083900.0,2367925.0,3735625.0,3256.0,1006.0,38240.0
+Beacon Hill,Condo,all,4346,matched by zipcode,687685.0,513900.0,1022695.0,789.0,1026.0,8527.0
+Beacon Hill,Single-family,all,435,matched by zipcode,3715844.0,2493020.0,5148885.0,2912.0,1273.0,46076.0
+Beacon Hill,Three-family,all,34,matched by zipcode,2719117.0,2329385.0,4131345.0,3152.0,1050.0,33717.0
+Beacon Hill,Two-family,all,49,matched by zipcode,3231914.0,2719565.0,4398130.0,3008.0,1122.0,40076.0
+Brighton,Condo,all,6560,assessor neighborhood,421700.0,350000.0,533600.0,738.0,589.0,5253.0
+Brighton,Single-family,all,1192,assessor neighborhood,872800.0,756650.0,1024850.0,1614.0,533.0,10823.0
+Brighton,Three-family,all,564,assessor neighborhood,1401900.0,1263800.0,1630500.0,3612.0,401.0,17384.0
+Brighton,Two-family,all,1908,assessor neighborhood,1104200.0,992550.0,1248750.0,2683.0,411.0,13692.0
+Charlestown,Condo,all,3731,assessor neighborhood,754500.0,592600.0,998175.0,1008.0,770.0,9356.0
+Charlestown,Single-family,all,1078,assessor neighborhood,1348650.0,1044900.0,1803500.0,1734.0,809.0,16723.0
+Charlestown,Three-family,all,188,assessor neighborhood,1548400.0,1284050.0,1821950.0,3035.0,525.0,19200.0
+Charlestown,Two-family,all,280,assessor neighborhood,1301100.0,1091850.0,1530250.0,2412.0,553.0,16134.0
+Chinatown,Condo,all,10718,matched by zipcode,865920.0,676922.0,1310645.0,1085.0,964.0,10737.0
+Chinatown,Single-family,all,322,matched by zipcode,2467266.0,1069780.0,4339425.0,2371.0,1102.0,30594.0
+Chinatown,Three-family,all,89,matched by zipcode,1023756.0,841360.0,1196184.0,1915.0,496.0,12695.0
+Chinatown,Two-family,all,89,matched by zipcode,1064813.0,841416.0,1910997.0,1337.0,788.0,13204.0
+Dorchester,Condo,all,6447,assessor neighborhood,499600.0,385100.0,612600.0,1085.0,465.0,6230.0
+Dorchester,Single-family,all,5108,assessor neighborhood,627900.0,515900.0,761700.0,1769.0,358.0,7787.0
+Dorchester,Three-family,all,5469,assessor neighborhood,1014800.0,896075.0,1163050.0,3690.0,277.0,12584.0
+Dorchester,Two-family,all,4887,assessor neighborhood,797200.0,699700.0,899800.0,2878.0,281.0,9885.0
+Downtown,Condo,all,16342,matched by zipcode,945208.0,674100.0,1592950.0,1032.0,1071.0,11721.0
+Downtown,Single-family,all,762,matched by zipcode,4424971.0,2805053.0,6505459.0,3243.0,1363.0,54870.0
+Downtown,Three-family,all,141,matched by zipcode,2130918.0,1368789.0,3142338.0,2611.0,853.0,26423.0
+Downtown,Two-family,all,140,matched by zipcode,3154250.0,2226990.0,4597688.0,3197.0,1045.0,39113.0
+East Boston,Condo,all,3860,assessor neighborhood,554250.0,448950.0,665500.0,942.0,601.0,6931.0
+East Boston,Single-family,all,906,assessor neighborhood,651400.0,546800.0,776200.0,1512.0,437.0,8077.0
+East Boston,Three-family,all,1874,assessor neighborhood,1006250.0,888400.0,1149400.0,2915.0,351.0,12478.0
+East Boston,Two-family,all,1119,assessor neighborhood,805300.0,707325.0,932150.0,2290.0,354.0,9986.0
+Fenway,Condo,all,5753,matched by zipcode,559725.0,436402.0,816093.0,651.0,938.0,6960.0
+Fenway,Single-family,all,78,matched by zipcode,2852468.0,2439752.0,4800334.0,3985.0,847.0,35371.0
+Fenway,Three-family,all,63,matched by zipcode,2141840.0,1877337.0,3642879.0,4129.0,555.0,26559.0
+Fenway,Two-family,all,28,matched by zipcode,2725241.0,1805300.0,3082942.0,4100.0,631.0,33793.0
+Hyde Park,Condo,all,899,assessor neighborhood,381000.0,265100.0,482850.0,1155.0,314.0,4738.0
+Hyde Park,Single-family,all,4704,assessor neighborhood,558200.0,503000.0,632200.0,1428.0,397.0,6928.0
+Hyde Park,Three-family,all,284,assessor neighborhood,873100.0,783950.0,972300.0,3508.0,256.0,10826.0
+Hyde Park,Two-family,all,1522,assessor neighborhood,715600.0,661600.0,785000.0,2348.0,305.0,8873.0
+Jamaica Plain,Condo,all,5496,assessor neighborhood,614950.0,502650.0,785050.0,1078.0,570.0,7646.0
+Jamaica Plain,Single-family,all,1912,assessor neighborhood,1107400.0,875000.0,1394650.0,1890.0,583.0,13732.0
+Jamaica Plain,Three-family,all,904,assessor neighborhood,1323200.0,1187000.0,1501050.0,3548.0,383.0,16408.0
+Jamaica Plain,Two-family,all,860,assessor neighborhood,1121850.0,957350.0,1373800.0,2768.0,413.0,13911.0
+Leather District,Condo,all,1866,matched by zipcode,852000.0,675300.0,1262400.0,1087.0,941.0,10565.0
+Leather District,Single-family,all,4,matched by zipcode,926350.0,763500.0,1071000.0,1848.0,481.0,11487.0
+Leather District,Three-family,all,10,matched by zipcode,999950.0,790100.0,1169400.0,1837.0,488.0,12399.0
+Leather District,Two-family,all,6,matched by zipcode,1004550.0,708000.0,1081900.0,1285.0,645.0,12456.0
+Longwood Medical Area,Condo,all,5753,matched by zipcode,626983.0,454800.0,914011.0,700.0,966.0,7785.0
+Longwood Medical Area,Single-family,all,78,matched by zipcode,3834977.0,2778875.0,4919784.0,3719.0,1040.0,47554.0
+Longwood Medical Area,Three-family,all,63,matched by zipcode,1919988.0,1547077.0,2200015.0,3483.0,546.0,23808.0
+Longwood Medical Area,Two-family,all,28,matched by zipcode,1872841.0,1262891.0,3419957.0,2963.0,635.0,23223.0
+Mattapan,Condo,all,386,assessor neighborhood,312700.0,248600.0,458700.0,1100.0,331.0,4021.0
+Mattapan,Single-family,all,1674,assessor neighborhood,522450.0,469100.0,598400.0,1440.0,372.0,6490.0
+Mattapan,Three-family,all,536,assessor neighborhood,915000.0,814800.0,1028650.0,3880.0,231.0,11346.0
+Mattapan,Two-family,all,1200,assessor neighborhood,714500.0,653750.0,786750.0,2521.0,286.0,8860.0
+Mission Hill,Condo,all,468,assessor neighborhood,473150.0,377600.0,623200.0,1218.0,434.0,5868.0
+Mission Hill,Single-family,all,157,assessor neighborhood,668200.0,530375.0,869975.0,1424.0,492.0,8286.0
+Mission Hill,Three-family,all,359,assessor neighborhood,1875700.0,1571425.0,2115550.0,3789.0,485.0,23259.0
+Mission Hill,Two-family,all,161,assessor neighborhood,1434200.0,1168750.0,1697950.0,2624.0,530.0,17784.0
+North End,Condo,all,8967,matched by zipcode,606482.0,472602.0,864300.0,740.0,882.0,7534.0
+North End,Single-family,all,468,matched by zipcode,1495035.0,1017524.0,2373870.0,1700.0,893.0,18538.0
+North End,Three-family,all,125,matched by zipcode,1611353.0,1392956.0,1801686.0,2552.0,651.0,19981.0
+North End,Two-family,all,72,matched by zipcode,1259742.0,1128818.0,1398116.0,1920.0,655.0,15621.0
+Roslindale,Condo,all,2235,assessor neighborhood,519900.0,432750.0,630475.0,1100.0,456.0,6474.0
+Roslindale,Single-family,all,3356,assessor neighborhood,694050.0,605100.0,810900.0,1534.0,458.0,8607.0
+Roslindale,Three-family,all,522,assessor neighborhood,998750.0,909600.0,1084600.0,3390.0,298.0,12384.0
+Roslindale,Two-family,all,1492,assessor neighborhood,832200.0,767950.0,915800.0,2412.0,340.0,10319.0
+Roxbury,Condo,all,1369,assessor neighborhood,464000.0,363275.0,596750.0,1178.0,411.0,5787.0
+Roxbury,Single-family,all,791,assessor neighborhood,523700.0,414575.0,677475.0,1848.0,275.0,6508.0
+Roxbury,Three-family,all,702,assessor neighborhood,894050.0,768700.0,1035600.0,3480.0,264.0,11086.0
+Roxbury,Two-family,all,708,assessor neighborhood,766800.0,653600.0,884950.0,2573.0,301.0,9508.0
+South Boston,Condo,all,8001,assessor neighborhood,732300.0,571675.0,913900.0,1018.0,739.0,9081.0
+South Boston,Single-family,all,1336,assessor neighborhood,964700.0,813400.0,1172900.0,1552.0,641.0,11962.0
+South Boston,Three-family,all,1006,assessor neighborhood,1676150.0,1393500.0,2001300.0,3092.0,560.0,20784.0
+South Boston,Two-family,all,830,assessor neighborhood,1316400.0,1125900.0,1550000.0,2208.0,592.0,16323.0
+South Boston Waterfront,Condo,all,1426,assessor neighborhood,1435500.0,1002000.0,2298100.0,1224.0,1475.0,17800.0
+South End,Condo,all,15460,matched by zipcode,909841.0,681512.0,1413019.0,945.0,1033.0,11282.0
+South End,Single-family,all,763,matched by zipcode,3437879.0,2464260.0,4799136.0,2894.0,1212.0,42630.0
+South End,Three-family,all,178,matched by zipcode,2587289.0,2131721.0,3343066.0,3215.0,892.0,32082.0
+South End,Two-family,all,181,matched by zipcode,3243514.0,2641685.0,3863344.0,3348.0,993.0,40220.0
+West End,Condo,all,3204,matched by zipcode,650700.0,497250.0,876650.0,755.0,982.0,8069.0
+West End,Single-family,all,207,matched by zipcode,2897300.0,2175625.0,4003275.0,2554.0,1170.0,35927.0
+West End,Three-family,all,24,matched by zipcode,2540300.0,2156100.0,3794250.0,2819.0,1027.0,31500.0
+West End,Two-family,all,28,matched by zipcode,3002000.0,2685500.0,3417900.0,2883.0,1072.0,37225.0
+West Roxbury,Condo,all,1410,assessor neighborhood,429950.0,295300.0,581600.0,1055.0,409.0,5367.0
+West Roxbury,Single-family,all,6553,assessor neighborhood,752700.0,640425.0,913400.0,1596.0,476.0,9333.0
+West Roxbury,Three-family,all,82,assessor neighborhood,958750.0,879800.0,1093400.0,3156.0,297.0,11888.0
+West Roxbury,Two-family,all,887,assessor neighborhood,884700.0,814625.0,965300.0,2494.0,352.0,10970.0
+Allston,All homes,all,3368,assessor neighborhood,615900.0,424600.0,1015400.0,1046.0,540.0,7639.0
+Back Bay,All homes,all,24607,matched by zipcode,912800.0,620195.0,1740369.0,919.0,1110.0,11319.0
+Bay Village,All homes,all,7312,matched by zipcode,1155450.0,740200.0,2143150.0,1045.0,1175.0,14328.0
+Beacon Hill,All homes,all,4864,matched by zipcode,728400.0,530100.0,1303787.0,833.0,1047.0,9032.0
+Brighton,All homes,all,10224,assessor neighborhood,556500.0,388100.0,976400.0,1000.0,534.0,6920.0
+Charlestown,All homes,all,5277,assessor neighborhood,900600.0,642875.0,1270575.0,1198.0,764.0,11167.0
+Chinatown,All homes,all,11218,matched by zipcode,867900.0,680466.0,1319561.0,1094.0,963.0,10763.0
+Dorchester,All homes,all,21911,assessor neighborhood,723600.0,536900.0,923050.0,2269.0,330.0,8973.0
+Downtown,All homes,all,17385,matched by zipcode,998000.0,685638.0,1780503.0,1078.0,1078.0,12375.0
+East Boston,All homes,all,7759,assessor neighborhood,691400.0,530100.0,905900.0,1370.0,457.0,8576.0
+Fenway,All homes,all,5922,matched by zipcode,568900.0,437100.0,830809.0,655.0,935.0,7082.0
+Hyde Park,All homes,all,7409,assessor neighborhood,581000.0,500800.0,695725.0,1584.0,358.0,7212.0
+Jamaica Plain,All homes,all,9172,assessor neighborhood,798050.0,575950.0,1146300.0,1433.0,546.0,9896.0
+Leather District,All homes,all,1886,matched by zipcode,852900.0,675900.0,1250500.0,1095.0,939.0,10576.0
+Longwood Medical Area,All homes,all,5922,matched by zipcode,636500.0,458307.0,944733.0,712.0,963.0,7903.0
+Mattapan,All homes,all,3796,assessor neighborhood,623800.0,493850.0,753900.0,1863.0,316.0,7741.0
+Mission Hill,All homes,all,1145,assessor neighborhood,821300.0,497950.0,1672000.0,1806.0,484.0,10184.0
+North End,All homes,all,9632,matched by zipcode,635000.0,481700.0,984400.0,773.0,873.0,7877.0
+Roslindale,All homes,all,7605,assessor neighborhood,701400.0,564150.0,848325.0,1649.0,418.0,8702.0
+Roxbury,All homes,all,3570,assessor neighborhood,621100.0,445100.0,820800.0,1904.0,320.0,7718.0
+South Boston,All homes,all,11173,assessor neighborhood,832500.0,629775.0,1128800.0,1180.0,703.0,10323.0
+South Boston Waterfront,All homes,all,1426,assessor neighborhood,1435500.0,1002000.0,2298100.0,1224.0,1475.0,17800.0
+South End,All homes,all,16582,matched by zipcode,952913.0,695011.0,1609754.0,995.0,1035.0,11816.0
+West End,All homes,all,3463,matched by zipcode,676900.0,505650.0,1014825.0,802.0,997.0,8394.0
+West Roxbury,All homes,all,8932,assessor neighborhood,740250.0,604700.0,899750.0,1584.0,454.0,9179.0
