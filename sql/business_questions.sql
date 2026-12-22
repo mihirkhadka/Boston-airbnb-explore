@@ -152,53 +152,87 @@ ORDER BY home_value_rank;
 
 
 -- name: q5
--- title: Which property types generate the highest Airbnb prices and cleaning fees?
--- Ranked by median price because a few listings at $10,000/night distort
--- averages. Types with fewer than 10 listings are ranked separately.
+-- title: Which property types generate the highest Airbnb prices?
+-- Ranked by median price because a few very expensive listings distort
+-- averages. Types with fewer than 10 priced listings are ranked separately.
+-- (The original project also compared cleaning fees; Inside Airbnb stopped
+-- publishing them, so typical minimum stay is shown instead.)
 WITH type_stats AS (
     SELECT property_type,
            COUNT(*)                                              AS total_listings,
+           COUNT(price)                                          AS priced_listings,
            MEDIAN(price)                                         AS median_price,
            ROUND(AVG(price), 2)                                  AS average_price,
            QUANTILE_CONT(price, 0.9)                             AS p90_price,
-           MEDIAN(cleaning_fee)                                  AS median_cleaning_fee,
-           ROUND(100 * MEDIAN(cleaning_fee / NULLIF(price, 0)), 1) AS cleaning_fee_pct_of_price
+           MEDIAN(minimum_nights)                                AS median_min_nights,
+           ROUND(100 * AVG(CASE WHEN is_short_term THEN 1
+                                WHEN NOT is_short_term THEN 0 END), 1) AS pct_short_term
     FROM listings_v
     GROUP BY property_type
 )
 SELECT *,
-       total_listings < 10 AS small_sample,
-       RANK() OVER (PARTITION BY total_listings < 10
-                    ORDER BY median_price DESC)                  AS median_price_rank
+       priced_listings < 10 AS small_sample,
+       RANK() OVER (PARTITION BY priced_listings < 10
+                    ORDER BY median_price DESC NULLS LAST)       AS median_price_rank
 FROM type_stats
 ORDER BY small_sample, median_price_rank;
 
 
 -- name: q6
 -- title: Where does Airbnb revenue cover the most of a condo's value?
--- Gross yield = a year of revenue for a typical active entire-home listing
--- (median price x 365 x median estimated occupancy) / median condo value.
--- Before any costs, so it's an upper bound on the return. "Active" means
--- at least one review a month.
+-- Gross yield = a year of revenue for a typical active short-term entire-home
+-- listing (median price x median nights booked) / median condo value.
+-- Before any costs, so it's an upper bound on the return. "Active" = at
+-- least 12 reviews in the past year; "short-term" = minimum stay under 28
+-- nights. Nights booked is Inside Airbnb's estimate for the past 365 days.
 WITH active AS (
     SELECT neighborhood,
-           COUNT(*)              AS active_listings,
-           MEDIAN(price)         AS median_price,
-           MEDIAN(est_occupancy) AS median_occupancy
+           COUNT(*)                         AS active_listings,
+           MEDIAN(price)                    AS median_price,
+           MEDIAN(est_nights_booked_l365d)  AS median_nights_booked
     FROM listings_v
     WHERE room_type = 'Entire home/apt'
-      AND reviews_per_month >= 1
+      AND is_short_term
+      AND number_of_reviews_ltm >= 12
+      AND price IS NOT NULL
     GROUP BY neighborhood
 )
 SELECT a.neighborhood, a.active_listings, a.median_price,
-       ROUND(100 * a.median_occupancy, 1)                         AS occupancy_pct,
-       ROUND(a.median_price * 365 * a.median_occupancy)           AS est_annual_revenue,
+       a.median_nights_booked,
+       ROUND(100 * a.median_nights_booked / 365, 1)              AS occupancy_pct,
+       ROUND(a.median_price * a.median_nights_booked)            AS est_annual_revenue,
        n.median_condo_value,
-       ROUND(100 * a.median_price * 365 * a.median_occupancy
-                 / n.median_condo_value, 2)                       AS gross_yield_pct,
-       RANK() OVER (ORDER BY a.median_price * a.median_occupancy
-                             / n.median_condo_value DESC)         AS yield_rank
+       ROUND(100 * a.median_price * a.median_nights_booked
+                 / n.median_condo_value, 2)                      AS gross_yield_pct,
+       RANK() OVER (ORDER BY a.median_price * a.median_nights_booked
+                             / n.median_condo_value DESC)        AS yield_rank
 FROM active a
 JOIN neighborhood_stats n USING (neighborhood)
 WHERE a.active_listings >= 10
 ORDER BY yield_rank;
+
+
+-- name: q7
+-- title: How much of each neighborhood's Airbnb supply is really short-term, and registered?
+-- Monthly = minimum stay of 28+ nights (a monthly rental, not a nightly
+-- Airbnb). Registered = shows a City of Boston short-term rental number.
+-- unregistered_short_term counts short-term listings with no registration
+-- or exemption shown.
+SELECT neighborhood,
+       COUNT(*)                                                         AS total_listings,
+       COUNT(*) FILTER (WHERE is_short_term)                            AS short_term,
+       COUNT(*) FILTER (WHERE NOT is_short_term)                        AS monthly,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE NOT is_short_term)
+                   / COUNT(is_short_term), 1)                           AS pct_monthly,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE license_status = 'Registered')
+                   / COUNT(*), 1)                                       AS pct_registered,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE license_status = 'Exempt')
+                   / COUNT(*), 1)                                       AS pct_exempt,
+       COUNT(*) FILTER (WHERE is_short_term
+                          AND license_status = 'None listed')           AS unregistered_short_term,
+       RANK() OVER (ORDER BY COUNT(*) FILTER (WHERE NOT is_short_term) * 1.0
+                             / COUNT(is_short_term) DESC)               AS monthly_share_rank
+FROM listings_v
+GROUP BY neighborhood
+ORDER BY total_listings DESC;
+
