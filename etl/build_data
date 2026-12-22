@@ -1,0 +1,191 @@
+"""
+Build the cleaned, row-level data files the Streamlit app reads.
+
+Run once from the repo root:
+    python etl/build_data.py --listings raw/listings.csv.gz \
+                             --property raw/fy2026-property-assessment-data_12_23_2025.csv
+
+Inputs
+    listings.csv.gz       Inside Airbnb "Detailed Listings data" for Boston
+                          (scraped September 2026, CC BY 4.0)
+    property assessment   City of Boston FY2026 Property Assessment
+    etl/central_zip_shares.csv
+                          zipcode mix of each central neighborhood's listings
+                          (see "Central neighborhoods" below)
+
+Outputs (committed to the repo)
+    data/listings.csv     one row per Airbnb listing (cleaned)
+    data/homes.parquet    one row per home x neighborhood it is matched to (cleaned)
+
+This script only cleans and labels rows. Every statistic the app shows is computed
+in SQL (DuckDB) from these two files: see sql/app_views.sql and
+sql/business_questions.sql.
+
+Cleaning decisions
+------------------
+1. Each listing keeps its own `neighbourhood_cleansed` from Inside Airbnb.
+2. Listings with no price (unavailable when scraped) are kept for counts; SQL
+   aggregates skip their missing price.
+3. Listings requiring 28+ nights are flagged `is_short_term = False`: they're
+   monthly rentals, not nightly Airbnb stays, and the calculator excludes them.
+4. Occupancy and revenue are Inside Airbnb's own estimates for the past 365 days
+   (`estimated_occupancy_l365d`, `estimated_revenue_l365d`).
+5. Home values exclude parking spaces, land parcels and whole apartment
+   buildings (APT 4-6 / 7-30 units are valued per building, not per home).
+
+Central neighborhoods
+---------------------
+The assessor records central addresses only as "BOSTON". Those homes are matched
+to neighborhoods by zipcode, weighted by where each neighborhood's listings are.
+Inside Airbnb dropped the zipcode column, so the zipcode mix comes from an earlier
+Boston listings file that had it, saved in etl/central_zip_shares.csv.
+"""
+import argparse
+import re
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data"
+ZIP_SHARES = ROOT / "etl" / "central_zip_shares.csv"
+
+# Property CITY values that name a neighborhood directly
+CITY_TO_NBHD = {
+    "DORCHESTER": "Dorchester", "SOUTH BOSTON": "South Boston", "BRIGHTON": "Brighton",
+    "JAMAICA PLAIN": "Jamaica Plain", "WEST ROXBURY": "West Roxbury",
+    "EAST BOSTON": "East Boston", "ROSLINDALE": "Roslindale", "HYDE PARK": "Hyde Park",
+    "CHARLESTOWN": "Charlestown", "ROXBURY": "Roxbury", "MATTAPAN": "Mattapan",
+    "ALLSTON": "Allston", "ROXBURY CROSSING": "Mission Hill",
+}
+
+HOME_TYPES = {
+    "RESIDENTIAL CONDO": "Condo",
+    "SINGLE FAM DWELLING": "Single-family",
+    "TWO-FAM DWELLING": "Two-family",
+    "THREE-FAM DWELLING": "Three-family",
+}
+
+REVIEW_COLS = ["review_scores_rating", "review_scores_location", "review_scores_value",
+               "review_scores_cleanliness", "review_scores_checkin",
+               "review_scores_communication"]
+
+
+def zip5(z):
+    m = re.search(r"\d{4,5}", str(z))
+    return m.group().zfill(5) if m else None
+
+
+def money(s):
+    return pd.to_numeric(s.astype(str).str.replace(r"[\$,]", "", regex=True), errors="coerce")
+
+
+def parse_baths(text):
+    """'1.5 shared baths' -> 1.5, 'Half-bath' -> 0.5, missing -> None."""
+    if pd.isna(text):
+        return None
+    t = str(text).lower()
+    if "half" in t:
+        return 0.5
+    m = re.search(r"\d+(\.\d+)?", t)
+    return float(m.group()) if m else None
+
+
+def license_status(lic):
+    if pd.isna(lic):
+        return "None listed"
+    t = str(lic).strip().lower()
+    if t.startswith("str"):
+        return "Registered"
+    if t.startswith("exempt"):
+        return "Exempt"
+    return "Other"
+
+
+def build_listings(path):
+    a = pd.read_csv(path).drop_duplicates(subset="id")
+    out = pd.DataFrame({
+        "listing_id": a["id"],
+        "neighborhood": a["neighbourhood_cleansed"].str.strip(),
+        "lat": a["latitude"], "lon": a["longitude"],
+        "room_type": a["room_type"].str.strip(),
+        "property_type": a["property_type"].str.strip(),
+        "bedrooms": a["bedrooms"],
+        "bathrooms": a["bathrooms_text"].map(parse_baths),
+        "shared_bath": a["bathrooms_text"].str.contains("shared", case=False, na=False),
+        "accommodates": a["accommodates"],
+        "price": money(a["price"]),
+        "minimum_nights": a["minimum_nights"],
+        "number_of_reviews": a["number_of_reviews"],
+        "number_of_reviews_ltm": a["number_of_reviews_ltm"],
+        "reviews_per_month": a["reviews_per_month"],
+        "est_nights_booked_l365d": a["estimated_occupancy_l365d"],
+        "est_revenue_l365d": a["estimated_revenue_l365d"],
+        "license_status": a["license"].map(license_status),
+        "last_scraped": a["last_scraped"],
+        **{c: a[c] for c in REVIEW_COLS},
+    })
+    out.loc[out["price"] <= 0, "price"] = None
+    # unknown minimum stay stays unknown (NULL), not "monthly"
+    out["is_short_term"] = (out["minimum_nights"] < 28).where(out["minimum_nights"].notna())
+    out["est_occupancy"] = out["est_nights_booked_l365d"] / 365
+    return out.reset_index(drop=True)
+
+
+def build_properties(path):
+    p = pd.read_csv(path, low_memory=False)
+    p.columns = p.columns.str.strip()
+    p = p[p["LU_DESC"].isin(HOME_TYPES)].copy()
+    p["value"] = money(p["TOTAL_VALUE"])
+    p["tax"] = money(p["GROSS_TAX"])
+    p["living_area"] = money(p["LIVING_AREA"])
+    p["bedrooms"] = pd.to_numeric(p["BED_RMS"], errors="coerce")
+    p["year_built"] = pd.to_numeric(p["YR_BUILT"], errors="coerce")
+    # left as reported: a missing remodel year means no recorded remodel
+    p["year_remodel"] = pd.to_numeric(p["YR_REMODEL"], errors="coerce")
+    p["zipcode"] = p["ZIP_CODE"].map(zip5)
+    p["home_type"] = p["LU_DESC"].map(HOME_TYPES)
+    p = p[(p["value"] > 0) & (p["living_area"] > 0)]
+
+    # 1) neighborhoods the assessor names directly (Seaport zip 02210 is its own)
+    p["neighborhood"] = p["CITY"].map(CITY_TO_NBHD)
+    p.loc[p["zipcode"] == "02210", "neighborhood"] = "South Boston Waterfront"
+    p["weight"] = 1.0
+    direct = p[p["neighborhood"].notna()]
+
+    # 2) central neighborhoods, weighted by each neighborhood's zipcode mix
+    central_homes = p[(p["CITY"] == "BOSTON") & (p["zipcode"] != "02210")]
+    zip_share = pd.read_csv(ZIP_SHARES, dtype={"zipcode": str})[["neighborhood", "zipcode", "share"]]
+    zip_count = central_homes.groupby("zipcode").size().rename("n_zip")
+    mix = central_homes.drop(columns=["neighborhood", "weight"]).merge(zip_share, on="zipcode")
+    mix = mix.merge(zip_count, on="zipcode")
+    mix["weight"] = mix["share"] / mix["n_zip"]
+    homes = pd.concat([direct.assign(method="assessor neighborhood"),
+                       mix.assign(method="matched by zipcode")], ignore_index=True)
+    return homes[["neighborhood", "home_type", "bedrooms", "value", "living_area", "tax",
+                  "year_built", "year_remodel", "weight", "method"]].reset_index(drop=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--listings", required=True)
+    ap.add_argument("--property", required=True)
+    args = ap.parse_args()
+    OUT.mkdir(exist_ok=True)
+
+    listings = build_listings(args.listings)
+    homes = build_properties(args.property)
+
+    listings.to_csv(OUT / "listings.csv", index=False)
+    # DuckDB writes a compressed Parquet file (~1.5 MB instead of ~15 MB as CSV)
+    con = duckdb.connect()
+    con.register("homes_df", homes)
+    con.execute(f"COPY homes_df TO '{OUT / 'homes.parquet'}' (FORMAT parquet, COMPRESSION zstd)")
+    print(f"listings: {len(listings):,} ({listings['price'].notna().sum():,} priced, "
+          f"{listings['is_short_term'].sum():,} short-term)  home rows: {len(homes):,}  "
+          f"neighborhoods: {listings['neighborhood'].nunique()}")
+
+
+if __name__ == "__main__":
+    main()
