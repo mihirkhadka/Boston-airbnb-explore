@@ -61,6 +61,7 @@ METRICS = {
     "Share run by operators (5+ listings)": ("pct_operator_listings", lambda v: f"{v:.0f}%"),
     "Break-even nights (median condo ÷ median nightly price)": ("break_even_nights", lambda v: f"{v:,.0f}"),
 }
+METRICS = {k: v for k, v in METRICS.items() if v[0] in nb.columns}   # skip data not loaded
 metric_label = c1.selectbox("Color neighborhoods by", list(METRICS))
 show_dots = c3.toggle("Show individual listings", value=False)
 col, fmt = METRICS[metric_label]
