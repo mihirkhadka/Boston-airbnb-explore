@@ -7,16 +7,41 @@ import plotly.express as px
 import pydeck as pdk
 import streamlit as st
 
-from common import (BLUE, BLUE_RAMP, DATA, HIGHLIGHT, MUTED, BED_BUCKETS, BED_LABELS,
-                    chart_layout, load, pct, show_sql, usd)
+from common import (BLUE, BLUE_RAMP, DATA, HIGHLIGHT, MUTED, SQL, BED_BUCKETS, BED_LABELS,
+                    chart_layout, load, parse_sql_file, pct, usd)
 
 listings, prop, nb = load()
-
+NAMES = sorted(nb["neighborhood"])
 SMALL = 30  # neighborhoods with fewer listings are flagged
 
-st.title("Boston Neighborhood Explorer")
+# ---- selected neighborhood: the dropdown and map clicks share one value --------
+st.session_state.setdefault("nbhd", "Back Bay")
+
+
+def clicked_neighborhood():
+    """The neighborhood clicked on the map in the last interaction, if any.
+    Read from the map's widget state before anything is drawn, so the map,
+    the dropdown and the details all show the new pick in the same run."""
+    try:
+        objs = st.session_state["map"]["selection"]["objects"].get("nbhd", [])
+    except (KeyError, TypeError, AttributeError):
+        return None
+    if not objs:
+        return None
+    obj = objs[0]
+    return (obj.get("properties") or obj).get("neighbourhood")
+
+
+clicked = clicked_neighborhood()
+if clicked in NAMES and clicked != st.session_state.get("last_click"):
+    st.session_state["nbhd"] = clicked
+st.session_state["last_click"] = clicked
+selected = st.session_state["nbhd"]
+
+# ---- header and controls --------------------------------------------------------
+st.title("Neighborhood Explorer")
 st.caption("Inside Airbnb listings (September 2026) and FY2026 property assessments for "
-           "25 Boston neighborhoods. Hover over a neighborhood for its numbers.")
+           "25 Boston neighborhoods. Click a neighborhood on the map to see its numbers.")
 
 c1, c2, c3 = st.columns([2, 1, 1])
 stat = c2.radio("Statistic", ["Median", "Average"], horizontal=True,
@@ -33,13 +58,14 @@ METRICS = {
     "Share of entire-home listings": ("pct_entire_home", lambda v: f"{v:.0f}%"),
     "Share of monthly (28+ night) listings": ("pct_monthly_stays", lambda v: f"{v:.0f}%"),
     "Share registered with the city": ("pct_registered", lambda v: f"{v:.0f}%"),
+    "Share run by operators (5+ listings)": ("pct_operator_listings", lambda v: f"{v:.0f}%"),
     "Break-even nights (median condo ÷ median nightly price)": ("break_even_nights", lambda v: f"{v:,.0f}"),
 }
 metric_label = c1.selectbox("Color neighborhoods by", list(METRICS))
 show_dots = c3.toggle("Show individual listings", value=False)
 col, fmt = METRICS[metric_label]
 
-# ---- map ---------------------------------------------------------------
+
 @st.cache_data
 def boundaries():
     """Neighborhood shapes from Inside Airbnb (data/neighbourhoods.geojson)."""
@@ -48,148 +74,165 @@ def boundaries():
 
 
 m = nb.dropna(subset=[col]).copy()
-bins = pd.qcut(m[col].rank(method="first"), len(BLUE_RAMP), labels=False)
-m["bin"] = bins.values
+m["bin"] = pd.qcut(m[col].rank(method="first"), len(BLUE_RAMP), labels=False).values
 m["label"] = m[col].map(fmt)
 hex_to_rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
 
-# copy the shapes and attach each neighborhood's color and tooltip values
-shapes = copy.deepcopy(boundaries())
-by_name = m.set_index("neighborhood")
-for feat in shapes["features"]:
-    props = feat["properties"]
-    name = props["neighbourhood"]
-    if name in by_name.index:
-        r = by_name.loc[name]
-        small = r["n_listings"] < SMALL
-        props.update(
-            fill=hex_to_rgb(BLUE_RAMP[int(r["bin"])]) + [95 if small else 215],
-            line=[150, 150, 150] if small else [255, 255, 255],
-            value=r["label"] + (" (fewer than 30 listings)" if small else ""),
-            listings=f"{int(r['n_listings']):,}",
-        )
-    else:
-        n_here = int(nb.set_index("neighborhood")["n_listings"].get(name, 0))
-        props.update(fill=[215, 215, 215, 160], line=[255, 255, 255],
-                     value="no data", listings=f"{n_here:,}")
+left, right = st.columns([3, 2], gap="large")
 
-layers = [pdk.Layer("GeoJsonLayer", shapes, pickable=True, stroked=True, filled=True,
-                    get_fill_color="properties.fill", get_line_color="properties.line",
-                    line_width_min_pixels=1.5, auto_highlight=True,
-                    highlight_color=[244, 114, 48, 120])]
-if show_dots:
-    layers.append(pdk.Layer("ScatterplotLayer", listings, get_position=["lon", "lat"],
-                            get_radius=22, get_fill_color=[60, 60, 60, 110], pickable=False))
-st.pydeck_chart(pdk.Deck(
-    layers=layers,
-    initial_view_state=pdk.ViewState(latitude=42.32, longitude=-71.08, zoom=10.8),
-    tooltip={"html": f"<b>{{neighbourhood}}</b><br/>{metric_label}: {{value}}<br/>"
-                     "Listings: {listings}", "style": {"fontSize": "13px"}},
-    map_style=None,
-), height=520)
-
-# legend: one swatch per shade with the range of values it covers
-ranges = m.groupby("bin")[col].agg(["min", "max"])
-swatches = "".join(
-    f'<span style="display:inline-flex;align-items:center;margin-right:14px;white-space:nowrap">'
-    f'<span style="width:14px;height:14px;border-radius:3px;background:{BLUE_RAMP[b]};'
-    f'margin-right:5px;border:1px solid rgba(0,0,0,.1)"></span>{fmt(lo)}–{fmt(hi)}</span>'
-    for b, (lo, hi) in ranges.iterrows())
-st.markdown(f'<div style="font-size:0.8rem;line-height:1.9">{swatches}'
-            '<span style="display:inline-flex;align-items:center;white-space:nowrap">'
-            '<span style="width:14px;height:14px;border-radius:3px;background:#d7d7d7;'
-            'margin-right:5px"></span>no data</span></div>', unsafe_allow_html=True)
-st.caption("Darker blue = higher value. Seven equal-count steps, so each shade covers about "
-           f"the same number of neighborhoods. Faded shapes have fewer than {SMALL} listings. "
-           "Boundaries: Inside Airbnb.")
-
-# ---- ranking -----------------------------------------------------------
-st.subheader(f"Ranking: {metric_label.lower()}")
-selected = st.selectbox("Highlight a neighborhood", sorted(nb["neighborhood"]),
-                        index=sorted(nb["neighborhood"]).index("Back Bay"))
-r = m.sort_values(col)
-r["shade"] = np.where(r["neighborhood"] == selected, "selected", "other")
-r["note"] = np.where(r["n_listings"] < SMALL, " *", "")
-r["name"] = r["neighborhood"] + r["note"]
-fig = px.bar(r, x=col, y="name", orientation="h", color="shade",
-             color_discrete_map={"selected": HIGHLIGHT, "other": BLUE},
-             custom_data=["label", "n_listings"])
-fig.update_traces(hovertemplate="<b>%{y}</b><br>%{customdata[0]}<br>"
-                                "%{customdata[1]} listings<extra></extra>",
-                  marker_line_width=0)
-fig.update_layout(bargap=0.25, yaxis_title=None, xaxis_title=metric_label,
-                  yaxis=dict(categoryorder="array", categoryarray=list(r["name"])))
-st.plotly_chart(chart_layout(fig, height=620), width="stretch")
-st.caption(f"\\* Fewer than {SMALL} listings. Read with caution.")
-
-# ---- neighborhood detail -----------------------------------------------
-st.subheader(selected)
-row = nb.set_index("neighborhood").loc[selected]
-city = nb.median(numeric_only=True)
-if row["n_listings"] < SMALL:
-    st.warning(f"Only {row['n_listings']:.0f} listings here, so these numbers are fragile.")
-if p == "avg" and row["avg_price"] > 1.5 * row["median_price"]:
-    st.info(f"The average nightly price ({usd(row['avg_price'])}) is far above the median "
-            f"({usd(row['median_price'])}): a few very expensive listings are pulling it up.")
-
-k = st.columns(4)
-k[0].metric(f"{stat} nightly price", usd(row[f"{p}_price"]),
-            f"{(row[f'{p}_price'] / city[f'{p}_price'] - 1) * 100:+.0f}% vs typical neighborhood",
-            delta_color="off")
-k[1].metric(f"{stat} home value", usd(row[f"{p}_home_value"]),
-            f"{(row[f'{p}_home_value'] / city[f'{p}_home_value'] - 1) * 100:+.0f}% vs typical neighborhood",
-            delta_color="off")
-k[2].metric(f"{stat} value per sq ft", usd(row[f"{p}_value_per_sqft"]))
-k[3].metric("Avg review rating", f"{row['avg_rating']:.2f} / 5")
-k = st.columns(4)
-k[0].metric("Listings", f"{row['n_listings']:,.0f}")
-k[1].metric("Monthly (28+ night) stays", f"{row['pct_monthly_stays']:.0f}%",
-            help="Listings that require a stay of 28 nights or more: monthly rentals, "
-                 "not nightly Airbnb stays.")
-k[2].metric("Registered with the city", f"{row['pct_registered']:.0f}%",
-            help="Listings showing a City of Boston short-term rental registration number.")
-k[3].metric("Est. occupancy (median)", pct(row["median_est_occupancy"]),
-            help="Inside Airbnb's estimate of nights booked in the past year, across all "
-                 "listings in the neighborhood, including inactive ones.")
-
-left, right = st.columns(2)
-sub = listings[listings["neighborhood"] == selected]
+# ---- left: the map -----------------------------------------------------------------
 with left:
-    st.markdown(f"**{stat} nightly price by bedrooms** (entire homes)")
-    eh = sub[(sub.room_type == "Entire home/apt") & sub.bed_bucket.isin(BED_BUCKETS) & sub.price.notna()]
-    b = (eh.groupby("bed_bucket")["price"].agg(value="median" if p == "median" else "mean",
-                                                size="size")
-         .reindex(BED_BUCKETS).dropna().reset_index())
-    b["label"] = b["bed_bucket"].map(BED_LABELS)
-    if b.empty:
-        st.info("No entire-home listings.")
-    else:
-        f = px.bar(b, x="label", y="value", custom_data=["size"])
-        f.update_traces(marker_color=BLUE, marker_line_width=0,
-                        hovertemplate=f"%{{x}}<br>{stat} $%{{y:,.0f}}<br>%{{customdata[0]}} listings<extra></extra>")
-        f.update_layout(xaxis_title=None, yaxis_title=f"{stat} price ($/night)")
-        st.plotly_chart(chart_layout(f, 300), width="stretch")
+    shapes = copy.deepcopy(boundaries())
+    by_name = m.set_index("neighborhood")
+    for feat in shapes["features"]:
+        props = feat["properties"]
+        name = props["neighbourhood"]
+        chosen = name == selected
+        if name in by_name.index:
+            r = by_name.loc[name]
+            small = r["n_listings"] < SMALL
+            props.update(
+                fill=hex_to_rgb(BLUE_RAMP[int(r["bin"])]) + [95 if small else 215],
+                line=[150, 150, 150] if small else [255, 255, 255],
+                value=r["label"] + (" (fewer than 30 listings)" if small else ""),
+                listings=f"{int(r['n_listings']):,}",
+            )
+        else:
+            n_here = int(nb.set_index("neighborhood")["n_listings"].get(name, 0))
+            props.update(fill=[215, 215, 215, 160], line=[255, 255, 255],
+                         value="no data", listings=f"{n_here:,}")
+    # the selected neighborhood's orange outline, drawn as its own layer on top
+    outline = {"type": "FeatureCollection",
+               "features": [f for f in shapes["features"]
+                            if f["properties"]["neighbourhood"] == selected]}
+
+    layers = [pdk.Layer("GeoJsonLayer", shapes, id="nbhd", pickable=True, stroked=True,
+                        filled=True, get_fill_color="properties.fill",
+                        get_line_color="properties.line", line_width_min_pixels=1.5,
+                        auto_highlight=True, highlight_color=[244, 114, 48, 90]),
+              pdk.Layer("GeoJsonLayer", outline, id="selected", pickable=False, stroked=True,
+                        filled=False, get_line_color=hex_to_rgb(HIGHLIGHT),
+                        line_width_min_pixels=3.5)]
+    if show_dots:
+        layers.append(pdk.Layer("ScatterplotLayer", listings, id="dots",
+                                get_position=["lon", "lat"], get_radius=22,
+                                get_fill_color=[60, 60, 60, 110], pickable=False))
+    st.pydeck_chart(pdk.Deck(
+        layers=layers,
+        initial_view_state=pdk.ViewState(latitude=42.32, longitude=-71.08, zoom=10.6),
+        tooltip={"html": f"<b>{{neighbourhood}}</b><br/>{metric_label}: {{value}}<br/>"
+                         "Listings: {listings}", "style": {"fontSize": "13px"}},
+        map_style=None,
+    ), height=500, on_select="rerun", selection_mode="single-object", key="map")
+
+    ranges = m.groupby("bin")[col].agg(["min", "max"])
+    swatches = "".join(
+        f'<span style="display:inline-flex;align-items:center;margin-right:12px;white-space:nowrap">'
+        f'<span style="width:12px;height:12px;border-radius:3px;background:{BLUE_RAMP[b]};'
+        f'margin-right:5px;border:1px solid rgba(0,0,0,.1)"></span>{fmt(lo)}–{fmt(hi)}</span>'
+        for b, (lo, hi) in ranges.iterrows())
+    st.markdown(f'<div style="font-size:0.78rem;line-height:1.9">{swatches}'
+                '<span style="display:inline-flex;align-items:center;white-space:nowrap">'
+                '<span style="width:12px;height:12px;border-radius:3px;background:#d7d7d7;'
+                'margin-right:5px"></span>no data</span></div>', unsafe_allow_html=True)
+    st.caption(f"Darker blue = higher. Faded shapes have fewer than {SMALL} listings; the "
+               "orange outline marks the selected neighborhood.")
+
+# ---- right: the selected neighborhood -----------------------------------------
 with right:
-    st.markdown(f"**{stat} condo value by bedrooms**")
-    pc = prop[(prop.neighborhood == selected) & (prop.home_type == "Condo")
-              & prop.bed_bucket.isin(BED_BUCKETS)].copy()
-    pc["label"] = pc["bed_bucket"].map(BED_LABELS)
-    if pc.empty:
-        st.info("No condo records matched.")
-    else:
-        f = px.bar(pc, x="label", y=f"{p}_value", custom_data=["n_homes"])
-        f.update_traces(marker_color=BLUE, marker_line_width=0,
-                        hovertemplate=f"%{{x}}<br>{stat} $%{{y:,.0f}}<extra></extra>")
-        f.update_layout(xaxis_title=None, yaxis_title=f"{stat} value ($)")
-        st.plotly_chart(chart_layout(f, 300), width="stretch")
+    st.selectbox("Neighborhood", NAMES, key="nbhd",
+                 help="Or click a neighborhood on the map.")
+    row = nb.set_index("neighborhood").loc[selected]
+    city = nb.median(numeric_only=True)
+    st.subheader(selected)
+    if row["n_listings"] < SMALL:
+        st.warning(f"Only {row['n_listings']:.0f} listings here, so these numbers are fragile.")
+    if p == "avg" and row["avg_price"] > 1.5 * row["median_price"]:
+        st.info(f"The average nightly price ({usd(row['avg_price'])}) is far above the median "
+                f"({usd(row['median_price'])}): a few very expensive listings pull it up.")
 
-if row["property_match"] == "matched by zipcode":
-    st.caption("Home values for this neighborhood are matched by zipcode, because the assessor "
-               "records central Boston addresses only as \"BOSTON\". See About the data.")
+    def vs_city(c):
+        return f"{(row[c] / city[c] - 1) * 100:+.0f}% vs typical"
 
-show_sql("neighborhood_stats", "View the SQL that builds these neighborhood numbers")
+    a, b = st.columns(2)
+    a.metric(f"{stat} nightly price", usd(row[f"{p}_price"]), vs_city(f"{p}_price"),
+             delta_color="off", help="Compared with the median of all 25 neighborhoods.")
+    b.metric(f"{stat} home value", usd(row[f"{p}_home_value"]), vs_city(f"{p}_home_value"),
+             delta_color="off", help="Compared with the median of all 25 neighborhoods.")
+    a.metric(f"{stat} value per sq ft", usd(row[f"{p}_value_per_sqft"]))
+    b.metric("Avg review rating", f"{row['avg_rating']:.2f} / 5")
+    a.metric("Listings", f"{row['n_listings']:,.0f}")
+    b.metric("Monthly stays", f"{row['pct_monthly_stays']:.0f}%",
+             help="Share of listings that require a stay of 28 nights or more: monthly "
+                  "rentals, not nightly Airbnb stays.")
+    a.metric("Registered", f"{row['pct_registered']:.0f}%",
+             help="Share of listings showing a City of Boston short-term rental "
+                  "registration number.")
+    b.metric("Est. occupancy", pct(row["median_est_occupancy"]),
+             help="Median of Inside Airbnb's estimate of nights booked in the past year, across all "
+                  "listings in the neighborhood, including inactive ones.")
+    if row["property_match"] == "matched by zipcode":
+        st.caption("Home values here are matched by zipcode, because the assessor records "
+                   "central Boston addresses only as \"BOSTON\". See About the data.")
 
-with st.expander("Table view: all neighborhoods"):
+# ---- tabs: ranking, size breakdown, table, SQL ------------------------------------
+t_rank, t_size, t_table, t_sql = st.tabs(
+    ["Ranking", f"{selected} by bedrooms", "All neighborhoods", "SQL"])
+
+with t_rank:
+    r = m.sort_values(col)
+    r["shade"] = np.where(r["neighborhood"] == selected, "selected", "other")
+    r["name"] = r["neighborhood"] + np.where(r["n_listings"] < SMALL, " *", "")
+    fig = px.bar(r, x=col, y="name", orientation="h", color="shade",
+                 color_discrete_map={"selected": HIGHLIGHT, "other": MUTED},
+                 custom_data=["label", "n_listings"])
+    fig.update_traces(hovertemplate="<b>%{y}</b><br>%{customdata[0]}<br>"
+                                    "%{customdata[1]} listings<extra></extra>",
+                      marker_line_width=0)
+    fig.update_layout(bargap=0.25, yaxis_title=None, xaxis_title=metric_label,
+                      yaxis=dict(categoryorder="array", categoryarray=list(r["name"])))
+    st.plotly_chart(chart_layout(fig, height=560), width="stretch")
+    st.caption(f"{selected} in orange. \\* Fewer than {SMALL} listings: read with caution.")
+
+with t_size:
+    sub = listings[listings["neighborhood"] == selected]
+    l2, r2 = st.columns(2)
+    with l2:
+        st.markdown(f"**{stat} nightly price by bedrooms** (entire homes)")
+        eh = sub[(sub.room_type == "Entire home/apt") & sub.bed_bucket.isin(BED_BUCKETS)
+                 & sub.price.notna()]
+        bb = (eh.groupby("bed_bucket")["price"]
+              .agg(value="median" if p == "median" else "mean", size="size")
+              .reindex(BED_BUCKETS).dropna().reset_index())
+        bb["label"] = bb["bed_bucket"].map(BED_LABELS)
+        if bb.empty:
+            st.info("No entire-home listings.")
+        else:
+            f = px.bar(bb, x="label", y="value", custom_data=["size"])
+            f.update_traces(marker_color=BLUE, marker_line_width=0,
+                            hovertemplate=f"%{{x}}<br>{stat} $%{{y:,.0f}}<br>"
+                                          "%{customdata[0]} listings<extra></extra>")
+            f.update_layout(xaxis_title=None, yaxis_title=f"{stat} price ($/night)")
+            st.plotly_chart(chart_layout(f, 300), width="stretch")
+    with r2:
+        st.markdown(f"**{stat} condo value by bedrooms**")
+        pc = prop[(prop.neighborhood == selected) & (prop.home_type == "Condo")
+                  & prop.bed_bucket.isin(BED_BUCKETS)].copy()
+        pc["label"] = pc["bed_bucket"].map(BED_LABELS)
+        if pc.empty:
+            st.info("No condo records matched.")
+        else:
+            f = px.bar(pc, x="label", y=f"{p}_value")
+            f.update_traces(marker_color=BLUE, marker_line_width=0,
+                            hovertemplate=f"%{{x}}<br>{stat} $%{{y:,.0f}}<extra></extra>")
+            f.update_layout(xaxis_title=None, yaxis_title=f"{stat} value ($)")
+            st.plotly_chart(chart_layout(f, 300), width="stretch")
+
+with t_table:
     t = nb.drop(columns=["lat", "lon"]).sort_values("n_listings", ascending=False)
     st.dataframe(t, hide_index=True, width="stretch")
 
+with t_sql:
+    block = parse_sql_file(SQL / "app_views.sql")["neighborhood_stats"]
+    st.caption(block["description"])
+    st.code(block["sql"], language="sql")
