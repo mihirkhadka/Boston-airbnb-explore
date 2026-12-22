@@ -1,6 +1,7 @@
 # Boston Airbnb & Property Explorer
 
-An interactive Streamlit app that combines **3,842 Boston Airbnb listings** with the
+An interactive Streamlit app that combines **4,368 Boston Airbnb listings** (Inside Airbnb,
+September 2026) with the
 **City of Boston FY2026 property assessments** to answer two questions:
 
 1. **How do Boston's neighborhoods compare** on nightly prices, home values, value per
@@ -11,7 +12,8 @@ An interactive Streamlit app that combines **3,842 Boston Airbnb listings** with
 
 ## Features
 
-- **Neighborhood Explorer**: map of 25 neighborhoods colored by any metric, a ranking chart,
+- **Neighborhood Explorer**: map of 25 neighborhoods colored by any metric (as a median or
+  an average), a ranking chart,
   and a detail view with price and condo value by bedroom count.
 - **Is It Worth It? calculator**: choose a neighborhood, home type and bedroom count. It
   fills in the median home price, nightly rate, occupancy and property tax from the data,
@@ -24,14 +26,16 @@ An interactive Streamlit app that combines **3,842 Boston Airbnb listings** with
 
 ## Key findings
 
-- **Value per square foot predicts nightly price far better than total home value**
-  (r = 0.80 vs 0.54 across neighborhoods). Location drives Airbnb pricing more than house size.
-- **Expensive neighborhoods don't earn better reviews** (r = −0.62 between home value and rating).
-- **The best gross yields are outside the priciest areas.** Fenway, the North End and Allston
-  bring in the most Airbnb revenue per dollar of condo value (6–8% before costs).
-- **Boston condos are expensive relative to Airbnb rates.** Under the default assumptions, a
-  one-bedroom condo comes in under a 5% cap rate in all 25 neighborhoods. The best are Allston
-  (4.9%) and the North End (4.7%); the priciest areas, like Back Bay, are near 1%.
+- **Value per square foot predicts nightly price better than total home value**
+  (r = 0.70 vs 0.53 across neighborhoods). Location drives Airbnb pricing more than house size.
+- **Expensive neighborhoods don't earn better reviews** (r = −0.40 between home value and rating).
+- **42% of Boston "Airbnbs" are really monthly rentals** that require stays of 28+ nights;
+  in Chinatown and the West End it's over 80%.
+- **Short-term listings are almost all registered with the city.** Only 34 of 2,512 show no
+  registration or exemption; the unregistered listings are nearly all monthly rentals.
+- **Airbnb returns are highest outside the priciest areas.** For a one-bedroom condo under the
+  calculator's default costs, Allston (11.7%), the North End (9.8%) and South Boston (9.6%)
+  lead; Back Bay (2.8%) and Bay Village (1.6%) trail. Before financing, and occupancy is estimated.
 
 ## Background
 
@@ -43,9 +47,10 @@ and Tableau. While building the app I revisited the pipeline and fixed several i
 |---|---|
 | Location table kept one neighborhood per zipcode, mislabeling ~26% of listings and dropping South End, Chinatown and Bay Village | Each listing keeps its own neighborhood |
 | Neighborhood values were averages of zipcode averages (Back Bay overstated by 47%) | Statistics computed directly from rows |
-| Means distorted by outliers (several listings at $10,000/night) | Medians as headline numbers |
+| Means distorted by outliers | Medians as headline numbers, averages available |
 | Parking spaces and land counted as homes | Only condos and 1–3 family homes |
-| Missing cleaning fees filled with the city median | Left missing |
+| Older Kaggle snapshot, not from the same period as the FY2026 assessments | Inside Airbnb, September 2026 |
+| Monthly (28+ night) rentals mixed in with nightly Airbnbs | Flagged; excluded from the calculator |
 
 ## How it works
 
@@ -101,11 +106,12 @@ streamlit run app.py
 The `data/` folder is already built and the SQL runs automatically when the app starts. To rebuild it from the raw sources, download them into
 `raw/` (which is git-ignored, because the assessment file is ~80 MB):
 
-- Airbnb listings: https://www.kaggle.com/datasets/katerynaosadchuk/boston-airbnb-listings
+- Airbnb listings: https://insideairbnb.com/get-the-data/ (Boston, "Detailed Listings data",
+  `listings.csv.gz`; licensed CC BY 4.0, data © Inside Airbnb)
 - FY2026 property assessment: https://data.boston.gov/dataset/property-assessment
 
 ```bash
-python etl/build_data.py --listings raw/boston_listings.csv \
+python etl/build_data.py --listings raw/listings.csv.gz \
     --property raw/fy2026-property-assessment-data_12_23_2025.csv
 ```
 
@@ -114,16 +120,23 @@ python etl/build_data.py --listings raw/boston_listings.csv \
 - **Central neighborhoods.** The assessor records central addresses only as "BOSTON", so for
   Back Bay, Downtown, Beacon Hill, the North and South End, Fenway and five smaller areas,
   home values come from the zipcodes where each neighborhood's listings are, weighted by the
-  share of listings in each zipcode.
-- **Occupancy** is estimated with Inside Airbnb's review-based model: reviews per month × 12
-  ÷ 0.5 review rate × 3-night average stay, capped at 70%. The calculator's default uses
-  active listings (at least one review a month).
+  share of listings in each zipcode. Inside Airbnb no longer publishes zipcodes, so that mix is
+  saved from an earlier Boston listings file in `etl/central_zip_shares.csv`.
+- **Occupancy** is Inside Airbnb's own estimate of nights booked in the past 365 days
+  (`estimated_occupancy_l365d`), based on reviews and minimum stays and capped at 255 nights.
+  The calculator's default uses active short-term entire homes (minimum stay under 28 nights,
+  12+ reviews in the past year).
+- **Prices** are Inside Airbnb's quotes for specific upcoming dates (mostly fall 2026), after
+  any discounts. Listings with no quote are counted but left out of price statistics.
+- **Small neighborhoods in the calculator.** Where there are fewer than 5 same-size listings,
+  the price is the citywide median for that size, adjusted by how the neighborhood's listings
+  compare with same-size listings citywide. These are marked with an asterisk.
 - **Cap rate** assumes an all-cash purchase and ignores financing.
 
 ## Limitations
 
-The Airbnb snapshot and the FY2026 assessments come from different years; assessed value is
-not a sale price; occupancy is estimated, not observed. Boston restricts short-term rentals,
+Assessed value is not a sale price; occupancy is estimated, not observed; prices are fall
+quotes and don't capture seasonal swings; Inside Airbnb no longer publishes cleaning fees. Boston restricts short-term rentals,
 so the calculator is for exploring the data, not an investment recommendation.
 
 ## Tools
