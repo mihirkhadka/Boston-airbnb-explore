@@ -1,0 +1,37 @@
+neighborhood,zipcode,n_listings,share
+Back Bay,02110,2,0.0081
+Back Bay,02114,2,0.0081
+Back Bay,02115,99,0.4008
+Back Bay,02116,125,0.5061
+Back Bay,02118,1,0.004
+Back Bay,02199,5,0.0202
+Back Bay,02215,13,0.0526
+Bay Village,02116,68,1.0
+Beacon Hill,02108,26,0.1912
+Beacon Hill,02114,110,0.8088
+Chinatown,02110,1,0.0125
+Chinatown,02111,72,0.9
+Chinatown,02116,7,0.0875
+Downtown,02108,49,0.1314
+Downtown,02109,44,0.118
+Downtown,02110,30,0.0804
+Downtown,02111,89,0.2386
+Downtown,02114,23,0.0617
+Downtown,02116,131,0.3512
+Downtown,02210,7,0.0188
+Fenway,02115,17,0.0794
+Fenway,02215,195,0.9112
+Fenway,02446,2,0.0093
+Leather District,02111,3,1.0
+Longwood Medical Area,02115,3,0.4286
+Longwood Medical Area,02215,4,0.5714
+North End,02108,1,0.01
+North End,02109,20,0.2
+North End,02110,6,0.06
+North End,02113,72,0.72
+North End,02114,1,0.01
+South End,02114,1,0.0041
+South End,02116,63,0.2603
+South End,02118,178,0.7355
+West End,02114,82,0.988
+West End,33131,1,0.012
