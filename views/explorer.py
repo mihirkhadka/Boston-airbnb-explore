@@ -178,7 +178,7 @@ with right:
 
 # ---- tabs: ranking, size breakdown, table, SQL ------------------------------------
 t_rank, t_size, t_table, t_sql = st.tabs(
-    ["Ranking", f"{selected} by bedrooms", "All neighborhoods", "SQL"])
+    ["Ranking", "Price vs home value by size", "All neighborhoods", "SQL"])
 
 with t_rank:
     r = m.sort_values(col)
@@ -196,6 +196,9 @@ with t_rank:
     st.caption(f"{selected} in orange. \\* Fewer than {SMALL} listings: read with caution.")
 
 with t_size:
+    st.caption(f"{selected}: what each size of home earns per night as an Airbnb (left) and what "
+               "a home that size is worth (right). The Is It Worth It? calculator turns these "
+               "into a return.")
     sub = listings[listings["neighborhood"] == selected]
     l2, r2 = st.columns(2)
     with l2:
@@ -209,25 +212,44 @@ with t_size:
         if bb.empty:
             st.info("No entire-home listings.")
         else:
-            f = px.bar(bb, x="label", y="value", custom_data=["size"])
-            f.update_traces(marker_color=BLUE, marker_line_width=0,
-                            hovertemplate=f"%{{x}}<br>{stat} $%{{y:,.0f}}<br>"
+            f = px.bar(bb, x="label", y="value", custom_data=["size"],
+                       text=bb["value"].map(lambda v: f"${v:,.0f}"))
+            f.update_traces(marker_color=BLUE, marker_line_width=0, textposition="outside",
+                            cliponaxis=False,
+                            hovertemplate=f"%{{x}}<br>{stat} $%{{y:,.0f}}/night<br>"
                                           "%{customdata[0]} listings<extra></extra>")
-            f.update_layout(xaxis_title=None, yaxis_title=f"{stat} price ($/night)")
-            st.plotly_chart(chart_layout(f, 300), width="stretch")
+            f.update_layout(xaxis_title=None, yaxis=dict(visible=False))
+            st.plotly_chart(chart_layout(f, 320), width="stretch")
     with r2:
-        st.markdown(f"**{stat} condo value by bedrooms**")
-        pc = prop[(prop.neighborhood == selected) & (prop.home_type == "Condo")
-                  & prop.bed_bucket.isin(BED_BUCKETS)].copy()
-        pc["label"] = pc["bed_bucket"].map(BED_LABELS)
-        if pc.empty:
-            st.info("No condo records matched.")
+        st.markdown(f"**{stat} home value by bedrooms**")
+        # condos and single-family houses are one home each, so they compare with one
+        # listing; 2-3 family houses are valued per building and are left out here
+        hv = prop[(prop.neighborhood == selected)
+                  & prop.home_type.isin(["Condo", "Single-family"])
+                  & prop.bed_bucket.isin(BED_BUCKETS) & (prop.n_homes >= 5)].copy()
+        hv["label"] = hv["bed_bucket"].map(BED_LABELS)
+        hv["value"] = hv[f"{p}_value"]
+        if hv.empty:
+            st.info("Too few condo or single-family records here.")
         else:
-            f = px.bar(pc, x="label", y=f"{p}_value")
-            f.update_traces(marker_color=BLUE, marker_line_width=0,
-                            hovertemplate=f"%{{x}}<br>{stat} $%{{y:,.0f}}<extra></extra>")
-            f.update_layout(xaxis_title=None, yaxis_title=f"{stat} value ($)")
-            st.plotly_chart(chart_layout(f, 300), width="stretch")
+            f = px.bar(hv, x="label", y="value", color="home_type", barmode="group",
+                       category_orders={"label": [BED_LABELS[b] for b in BED_BUCKETS],
+                                        "home_type": ["Condo", "Single-family"]},
+                       color_discrete_map={"Condo": BLUE, "Single-family": "#00b894"},
+                       custom_data=["n_homes", "home_type"],
+                       text=hv["value"].map(lambda v: f"${v / 1e6:.1f}M" if v >= 1e6
+                                            else f"${v / 1e3:,.0f}K"))
+            f.update_traces(marker_line_width=0, textposition="outside", cliponaxis=False,
+                            textfont_size=11,
+                            hovertemplate=f"%{{customdata[1]}}, %{{x}}<br>{stat} $%{{y:,.0f}}"
+                                          "<br>%{customdata[0]:,} homes<extra></extra>")
+            f.update_layout(xaxis_title=None, yaxis=dict(visible=False), bargap=0.25,
+                            legend=dict(orientation="h", y=1.12, x=0, title=None))
+            chart_layout(f, 320).update_layout(showlegend=True)
+            st.plotly_chart(f, width="stretch")
+        st.caption("Condos and single-family houses only, with at least 5 homes per bar. "
+                   "Two- and three-family houses are valued per building, so they don't "
+                   "compare with a single listing.")
 
 with t_table:
     t = nb.drop(columns=["lat", "lon"]).sort_values("n_listings", ascending=False)
