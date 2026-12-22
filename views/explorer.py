@@ -4,11 +4,12 @@ import json
 import numpy as np
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import pydeck as pdk
 import streamlit as st
 
 from common import (BLUE, BLUE_RAMP, DATA, HIGHLIGHT, MUTED, SQL, BED_BUCKETS, BED_LABELS,
-                    chart_layout, load, parse_sql_file, pct, usd)
+                    chart_layout, load, parse_sql_file, pct, query, usd)
 
 listings, prop, nb = load()
 NAMES = sorted(nb["neighborhood"])
@@ -32,10 +33,23 @@ def clicked_neighborhood():
     return (obj.get("properties") or obj).get("neighbourhood")
 
 
+def clicked_dot():
+    """The neighborhood whose dot was clicked on the scatter plot, if any."""
+    try:
+        pts = st.session_state["scatter"]["selection"]["points"]
+    except (KeyError, TypeError, AttributeError):
+        return None
+    return pts[0]["customdata"][0] if pts else None
+
+
 clicked = clicked_neighborhood()
 if clicked in NAMES and clicked != st.session_state.get("last_click"):
     st.session_state["nbhd"] = clicked
 st.session_state["last_click"] = clicked
+dot = clicked_dot()
+if dot in NAMES and dot != st.session_state.get("last_dot"):
+    st.session_state["nbhd"] = dot
+st.session_state["last_dot"] = dot
 selected = st.session_state["nbhd"]
 
 # ---- header and controls --------------------------------------------------------
@@ -177,8 +191,8 @@ with right:
                    "central Boston addresses only as \"BOSTON\". See About the data.")
 
 # ---- tabs: ranking, size breakdown, table, SQL ------------------------------------
-t_rank, t_size, t_table, t_sql = st.tabs(
-    ["Ranking", "Price vs home value by size", "All neighborhoods", "SQL"])
+t_rank, t_scatter, t_size, t_table, t_sql = st.tabs(
+    ["Ranking", "Compare two measures", "Price vs home value by size", "All neighborhoods", "SQL"])
 
 with t_rank:
     r = m.sort_values(col)
@@ -194,6 +208,109 @@ with t_rank:
                       yaxis=dict(categoryorder="array", categoryarray=list(r["name"])))
     st.plotly_chart(chart_layout(fig, height=560), width="stretch")
     st.caption(f"{selected} in orange. \\* Fewer than {SMALL} listings: read with caution.")
+
+with t_scatter:
+    # label -> (column in neighborhood_stats, how to show it)
+    money = ("$", lambda v: f"${v:,.0f}")
+    share = ("%", lambda v: f"{v:.0f}%")
+    X_OPTS = {
+        f"{stat} home value per sq ft": (f"{p}_value_per_sqft", money),
+        f"{stat} home value": (f"{p}_home_value", money),
+        f"{stat} condo value": (f"{p}_condo_value", money),
+    }
+    Y_OPTS = {
+        f"{stat} nightly price": (f"{p}_price", money),
+        f"{stat} nightly price, entire homes": (f"{p}_price_entire_home", money),
+        "Median estimated revenue per year": ("median_est_revenue", money),
+        "Median estimated occupancy": ("median_est_occupancy", ("%", lambda v: f"{v * 100:.0f}%")),
+        "Average review rating (0-5)": ("avg_rating", ("", lambda v: f"{v:.2f}")),
+        "Share of monthly (28+ night) listings": ("pct_monthly_stays", share),
+    }
+    sx, sy = st.columns(2)
+    x_label = sx.selectbox("Horizontal axis: what homes are worth", list(X_OPTS), key="sc_x")
+    y_label = sy.selectbox("Vertical axis: how listings do", list(Y_OPTS), key="sc_y")
+    xc, (_, xfmt) = X_OPTS[x_label]
+    yc, (_, yfmt) = Y_OPTS[y_label]
+
+    # correlation and trend line computed in SQL; neighborhoods with fewer than
+    # SMALL listings are drawn but left out of the fit
+    FIT_SQL = f"""SELECT COUNT(*)                     AS n,
+       CORR({yc}, {xc})             AS r,
+       REGR_SLOPE({yc}, {xc})       AS slope,
+       REGR_INTERCEPT({yc}, {xc})   AS intercept
+FROM neighborhood_stats
+WHERE n_listings >= {SMALL}
+  AND {xc} IS NOT NULL AND {yc} IS NOT NULL"""
+    fit = query(FIT_SQL).iloc[0]
+
+    d = nb.dropna(subset=[xc, yc]).copy()
+    d["small"] = d["n_listings"] < SMALL
+    d["xs"] = d[xc].map(xfmt)
+    d["ys"] = d[yc].map(yfmt)
+
+    fig = go.Figure()
+    if pd.notna(fit["slope"]):
+        x0, x1 = d.loc[~d.small, xc].min(), d.loc[~d.small, xc].max()
+        fig.add_trace(go.Scatter(
+            x=[x0, x1], y=[fit["intercept"] + fit["slope"] * x0, fit["intercept"] + fit["slope"] * x1],
+            mode="lines", line=dict(color="rgba(128,128,128,0.6)", width=2, dash="dash"),
+            hoverinfo="skip"))
+    for small, part in d.groupby("small"):
+        is_sel = part["neighborhood"] == selected
+        fig.add_trace(go.Scatter(
+            x=part[xc], y=part[yc], mode="markers",
+            customdata=part[["neighborhood", "xs", "ys", "n_listings"]].values,
+            marker=dict(
+                size=part["n_listings"], sizemode="area", sizemin=7,
+                sizeref=2.0 * d["n_listings"].max() / 34 ** 2,
+                color=np.where(is_sel, HIGHLIGHT, BLUE),
+                opacity=0.45 if small else 0.85,
+                line=dict(width=np.where(is_sel, 2.5, 1.5),
+                          color=np.where(is_sel, HIGHLIGHT, "white"))),
+            hovertemplate="<b>%{customdata[0]}</b><br>" + x_label + ": %{customdata[1]}<br>"
+                          + y_label + ": %{customdata[2]}<br>%{customdata[3]:,} listings"
+                          + ("<br>Fewer than 30 listings" if small else "") + "<extra></extra>"))
+
+    # name the selected neighborhood and the ones furthest along each axis
+    to_name = dict.fromkeys([selected, d.loc[d[xc].idxmax(), "neighborhood"],
+                             d.loc[d[yc].idxmax(), "neighborhood"],
+                             d.loc[d[yc].idxmin(), "neighborhood"]])
+    for name in to_name:
+        row = d[d["neighborhood"] == name]
+        if row.empty:
+            continue
+        row = row.iloc[0]
+        radius = max(7, 34 * (row["n_listings"] / d["n_listings"].max()) ** 0.5) / 2
+        fig.add_annotation(x=row[xc], y=row[yc], text=name, showarrow=False,
+                           # low dots get their name underneath, away from the trend line
+                           yshift=(radius + 10) * (-1 if row[yc] < d[yc].median() else 1),
+                           font=dict(size=12, color=HIGHLIGHT if name == selected else None))
+
+    fig.update_layout(xaxis_title=x_label, yaxis_title=y_label, dragmode=False,
+                      clickmode="event+select")
+    fig.update_xaxes(tickformat="$,.0f" if xfmt is money[1] else None,
+                     gridcolor="rgba(128,128,128,0.15)", showgrid=True)
+    if yc == "median_est_occupancy":
+        fig.update_yaxes(tickformat=".0%")
+    elif yfmt is money[1]:
+        fig.update_yaxes(tickformat="$,.0f")
+    chart_layout(fig, 460).update_xaxes(showgrid=True)
+    st.plotly_chart(fig, width="stretch", key="scatter", on_select="rerun",
+                    selection_mode="points", config={"displayModeBar": False})
+
+    if pd.notna(fit["r"]):
+        r = fit["r"]
+        strength = ("strong" if abs(r) >= 0.7 else "moderate" if abs(r) >= 0.4
+                    else "weak" if abs(r) >= 0.2 else "little or no")
+        direction = "positive" if r > 0 else "negative"
+        link = f"a {strength} {direction} link" if strength != "little or no" else "little or no link"
+        st.markdown(f"**r = {r:.2f}** across {int(fit['n'])} neighborhoods: {link} between "
+                    f"{x_label.lower()} and {y_label.lower()}.")
+    st.caption(f"Each dot is a neighborhood, sized by its number of listings; {selected} in "
+               f"orange. Click a dot to select it. Faded dots have fewer than {SMALL} listings and "
+               "are left out of the dashed trend line and r.")
+    with st.expander("SQL for the trend line"):
+        st.code(FIT_SQL, language="sql")
 
 with t_size:
     st.caption(f"{selected}: what each size of home earns per night as an Airbnb (left) and what "
