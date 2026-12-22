@@ -9,25 +9,31 @@ from common import (BLUE, BLUE_RAMP, HIGHLIGHT, MUTED, BED_BUCKETS, BED_LABELS,
 
 listings, prop, nb = load()
 
-METRICS = {
-    "Median nightly price": ("median_price", usd),
-    "Median home value": ("median_home_value", usd),
-    "Median value per sq ft": ("median_value_per_sqft", usd),
-    "Median condo value": ("median_condo_value", usd),
-    "Average review rating": ("avg_rating", lambda v: f"{v:.1f}"),
-    "Number of listings": ("n_listings", lambda v: f"{v:,.0f}"),
-    "Share of entire-home listings": ("pct_entire_home", lambda v: f"{v:.0f}%"),
-    "Break-even nights (condo ÷ nightly price)": ("break_even_nights", lambda v: f"{v:,.0f}"),
-}
 SMALL = 30  # neighborhoods with fewer listings are flagged
 
 st.title("Boston Neighborhood Explorer")
-st.caption("Airbnb listings and FY2026 property assessments for 25 Boston neighborhoods. "
-           "Bubble size = number of listings.")
+st.caption("Inside Airbnb listings (September 2026) and FY2026 property assessments for "
+           "25 Boston neighborhoods. Bubble size = number of listings.")
 
-c1, c2 = st.columns([2, 1])
+c1, c2, c3 = st.columns([2, 1, 1])
+stat = c2.radio("Statistic", ["Median", "Average"], horizontal=True,
+                help="Median = the middle value, so a few extreme listings or mansions don't "
+                     "move it. Average = the mean, which outliers can pull up a lot.")
+p = "median" if stat == "Median" else "avg"     # column prefix in neighborhood_stats
+METRICS = {
+    f"{stat} nightly price": (f"{p}_price", usd),
+    f"{stat} home value": (f"{p}_home_value", usd),
+    f"{stat} value per sq ft": (f"{p}_value_per_sqft", usd),
+    f"{stat} condo value": (f"{p}_condo_value", usd),
+    "Average review rating (0-5)": ("avg_rating", lambda v: f"{v:.2f}"),
+    "Number of listings": ("n_listings", lambda v: f"{v:,.0f}"),
+    "Share of entire-home listings": ("pct_entire_home", lambda v: f"{v:.0f}%"),
+    "Share of monthly (28+ night) listings": ("pct_monthly_stays", lambda v: f"{v:.0f}%"),
+    "Share registered with the city": ("pct_registered", lambda v: f"{v:.0f}%"),
+    "Break-even nights (median condo ÷ median nightly price)": ("break_even_nights", lambda v: f"{v:,.0f}"),
+}
 metric_label = c1.selectbox("Color neighborhoods by", list(METRICS))
-show_dots = c2.toggle("Show individual listings", value=False)
+show_dots = c3.toggle("Show individual listings", value=False)
 col, fmt = METRICS[metric_label]
 
 # ---- map ---------------------------------------------------------------
@@ -80,51 +86,59 @@ row = nb.set_index("neighborhood").loc[selected]
 city = nb.median(numeric_only=True)
 if row["n_listings"] < SMALL:
     st.warning(f"Only {row['n_listings']:.0f} listings here, so these numbers are fragile.")
+if p == "avg" and row["avg_price"] > 1.5 * row["median_price"]:
+    st.info(f"The average nightly price ({usd(row['avg_price'])}) is far above the median "
+            f"({usd(row['median_price'])}): a few very expensive listings are pulling it up.")
 
 k = st.columns(4)
-k[0].metric("Median nightly price", usd(row["median_price"]),
-            f"{(row['median_price'] / city['median_price'] - 1) * 100:+.0f}% vs typical neighborhood",
+k[0].metric(f"{stat} nightly price", usd(row[f"{p}_price"]),
+            f"{(row[f'{p}_price'] / city[f'{p}_price'] - 1) * 100:+.0f}% vs typical neighborhood",
             delta_color="off")
-k[1].metric("Median home value", usd(row["median_home_value"]),
-            f"{(row['median_home_value'] / city['median_home_value'] - 1) * 100:+.0f}% vs typical neighborhood",
+k[1].metric(f"{stat} home value", usd(row[f"{p}_home_value"]),
+            f"{(row[f'{p}_home_value'] / city[f'{p}_home_value'] - 1) * 100:+.0f}% vs typical neighborhood",
             delta_color="off")
-k[2].metric("Value per sq ft", usd(row["median_value_per_sqft"]))
-k[3].metric("Avg review rating", f"{row['avg_rating']:.1f} / 100")
+k[2].metric(f"{stat} value per sq ft", usd(row[f"{p}_value_per_sqft"]))
+k[3].metric("Avg review rating", f"{row['avg_rating']:.2f} / 5")
 k = st.columns(4)
 k[0].metric("Listings", f"{row['n_listings']:,.0f}")
-k[1].metric("Entire-home share", f"{row['pct_entire_home']:.0f}%")
-k[2].metric("Median cleaning fee", usd(row["median_cleaning_fee"]))
+k[1].metric("Monthly (28+ night) stays", f"{row['pct_monthly_stays']:.0f}%",
+            help="Listings that require a stay of 28 nights or more: monthly rentals, "
+                 "not nightly Airbnb stays.")
+k[2].metric("Registered with the city", f"{row['pct_registered']:.0f}%",
+            help="Listings showing a City of Boston short-term rental registration number.")
 k[3].metric("Est. occupancy (median)", pct(row["median_est_occupancy"]),
-            help="Estimated from reviews per month (see About the data).")
+            help="Inside Airbnb's estimate of nights booked in the past year, across all "
+                 "listings in the neighborhood, including inactive ones.")
 
 left, right = st.columns(2)
 sub = listings[listings["neighborhood"] == selected]
 with left:
-    st.markdown("**Median nightly price by bedrooms** (entire homes)")
-    eh = sub[(sub.room_type == "Entire home/apt") & sub.bed_bucket.isin(BED_BUCKETS)]
-    b = (eh.groupby("bed_bucket")["price"].agg(["median", "size"])
+    st.markdown(f"**{stat} nightly price by bedrooms** (entire homes)")
+    eh = sub[(sub.room_type == "Entire home/apt") & sub.bed_bucket.isin(BED_BUCKETS) & sub.price.notna()]
+    b = (eh.groupby("bed_bucket")["price"].agg(value="median" if p == "median" else "mean",
+                                                size="size")
          .reindex(BED_BUCKETS).dropna().reset_index())
     b["label"] = b["bed_bucket"].map(BED_LABELS)
     if b.empty:
         st.info("No entire-home listings.")
     else:
-        f = px.bar(b, x="label", y="median", custom_data=["size"])
+        f = px.bar(b, x="label", y="value", custom_data=["size"])
         f.update_traces(marker_color=BLUE, marker_line_width=0,
-                        hovertemplate="%{x}<br>Median $%{y:,.0f}<br>%{customdata[0]} listings<extra></extra>")
-        f.update_layout(xaxis_title=None, yaxis_title="Median price ($/night)")
+                        hovertemplate=f"%{{x}}<br>{stat} $%{{y:,.0f}}<br>%{{customdata[0]}} listings<extra></extra>")
+        f.update_layout(xaxis_title=None, yaxis_title=f"{stat} price ($/night)")
         st.plotly_chart(chart_layout(f, 300), width="stretch")
 with right:
-    st.markdown("**Median condo value by bedrooms**")
+    st.markdown(f"**{stat} condo value by bedrooms**")
     pc = prop[(prop.neighborhood == selected) & (prop.home_type == "Condo")
               & prop.bed_bucket.isin(BED_BUCKETS)].copy()
     pc["label"] = pc["bed_bucket"].map(BED_LABELS)
     if pc.empty:
         st.info("No condo records matched.")
     else:
-        f = px.bar(pc, x="label", y="median_value", custom_data=["n_homes"])
+        f = px.bar(pc, x="label", y=f"{p}_value", custom_data=["n_homes"])
         f.update_traces(marker_color=BLUE, marker_line_width=0,
-                        hovertemplate="%{x}<br>Median $%{y:,.0f}<extra></extra>")
-        f.update_layout(xaxis_title=None, yaxis_title="Median value ($)")
+                        hovertemplate=f"%{{x}}<br>{stat} $%{{y:,.0f}}<extra></extra>")
+        f.update_layout(xaxis_title=None, yaxis_title=f"{stat} value ($)")
         st.plotly_chart(chart_layout(f, 300), width="stretch")
 
 if row["property_match"] == "matched by zipcode":
