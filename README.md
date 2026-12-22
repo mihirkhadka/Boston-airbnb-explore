@@ -12,14 +12,19 @@ September 2026) with the
 
 ## Features
 
-- **Neighborhood Explorer**: map of 25 neighborhoods colored by any metric (as a median or
-  an average), a ranking chart,
-  and a detail view with price and condo value by bedroom count.
+- **Home**: what the app is, four headline numbers, a card for each page, and the key findings.
+- **Neighborhood Explorer**: a map of Boston's 25 neighborhoods shaded by their real boundaries
+  for any metric (as a median or an average). Click a neighborhood to see its numbers beside
+  the map; tabs hold the ranking, prices and condo values by bedroom count, the full table and
+  the SQL.
 - **Is It Worth It? calculator**: choose a neighborhood, home type and bedroom count. It
   fills in the median home price, nightly rate, occupancy and property tax from the data,
   then estimates revenue, net operating income, cap rate, and the occupancy needed to hit
   your target return. Every input can be changed. It also compares all neighborhoods under
   the same costs.
+- **Who Runs the Listings**: groups hosts by how many Boston listings their account runs and
+  compares single-listing hosts with operators: share of supply, prices, monthly rentals,
+  registration and ratings, by neighborhood. Large accounts are ranked, not named.
 - **SQL Explorer**: the project's business questions as SQL queries that run live, with the
   query and results side by side, plus a read-only box for writing your own SQL.
 - **About the data**: sources, method, findings and limitations.
@@ -33,6 +38,9 @@ September 2026) with the
   in Chinatown and the West End it's over 80%.
 - **Short-term listings are almost all registered with the city.** Only 34 of 2,512 show no
   registration or exemption; the unregistered listings are nearly all monthly rentals.
+- **A few accounts run most of the listings.** Hosts with 5+ Boston listings are 12% of hosts
+  but run 60% of listings. Large operators' listings are less often registered (45% vs 72%) and
+  rated lower (4.67 vs 4.86) than single-listing hosts'.
 - **Airbnb returns are highest outside the priciest areas.** For a one-bedroom condo under the
   calculator's default costs, Allston (11.7%), the North End (9.8%) and South Boston (9.6%)
   lead; Back Bay (2.8%) and Bay Village (1.6%) trail. Before financing, and occupancy is estimated.
@@ -79,17 +87,20 @@ disabled, so they can't change the data or read files on the server.
 ## Project structure
 
 ```
-app.py                       entry point and navigation
+app.py                       entry point, navigation and footer
+views/home.py                Home page
 common.py                    builds the DuckDB database, runs queries, formatting, colors
 views/explorer.py            Neighborhood Explorer page
 views/calculator.py          Is It Worth It? page
+views/hosts.py               Who Runs the Listings page
 views/sql_explorer.py        SQL Explorer page
 views/about.py               About the data page
 etl/build_data.py            cleans the raw CSVs into the files in data/
 sql/app_views.sql            DuckDB SQL that builds every table the app uses
-sql/business_questions.sql   the project's business questions (run live in the app)
+sql/business_questions.sql   the project's business questions Q1-Q9 (run live in the app)
+sql/hosts.sql                largest operator accounts (Hosts page)
 sql/warehouse.sql            the original PostgreSQL warehouse: SCD loads and analytical queries
-data/                        cleaned row-level data (~2 MB)
+data/                        cleaned row-level data and neighborhood boundaries (~3 MB)
 ```
 
 ## Run it locally
@@ -142,3 +153,4 @@ so the calculator is for exploring the data, not an investment recommendation.
 ## Tools
 
 Python · SQL (DuckDB, PostgreSQL) · pandas · Streamlit · Plotly · pydeck
+
