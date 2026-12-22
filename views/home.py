@@ -45,8 +45,6 @@ PAGES = [
      "Compare neighborhoods on a map: prices, values, ratings."),
     ("views/calculator.py", "Is It Worth It?", "🧮",
      "Estimate what a home would earn as an Airbnb."),
-    ("views/hosts.py", "Who Runs the Listings", "🏢",
-     "Single hosts vs operators: who controls the supply."),
     ("views/sql_explorer.py", "SQL Explorer", "🗄️",
      "Run the SQL behind every number, or your own."),
 ]
