@@ -1,10 +1,13 @@
+import copy
+import json
+
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import pydeck as pdk
 import streamlit as st
 
-from common import (BLUE, BLUE_RAMP, HIGHLIGHT, MUTED, BED_BUCKETS, BED_LABELS,
+from common import (BLUE, BLUE_RAMP, DATA, HIGHLIGHT, MUTED, BED_BUCKETS, BED_LABELS,
                     chart_layout, load, pct, show_sql, usd)
 
 listings, prop, nb = load()
@@ -13,7 +16,7 @@ SMALL = 30  # neighborhoods with fewer listings are flagged
 
 st.title("Boston Neighborhood Explorer")
 st.caption("Inside Airbnb listings (September 2026) and FY2026 property assessments for "
-           "25 Boston neighborhoods. Bubble size = number of listings.")
+           "25 Boston neighborhoods. Hover over a neighborhood for its numbers.")
 
 c1, c2, c3 = st.columns([2, 1, 1])
 stat = c2.radio("Statistic", ["Median", "Average"], horizontal=True,
@@ -37,29 +40,68 @@ show_dots = c3.toggle("Show individual listings", value=False)
 col, fmt = METRICS[metric_label]
 
 # ---- map ---------------------------------------------------------------
+@st.cache_data
+def boundaries():
+    """Neighborhood shapes from Inside Airbnb (data/neighbourhoods.geojson)."""
+    with open(DATA / "neighbourhoods.geojson") as f:
+        return json.load(f)
+
+
 m = nb.dropna(subset=[col]).copy()
 bins = pd.qcut(m[col].rank(method="first"), len(BLUE_RAMP), labels=False)
-hex_to_rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
-m["color"] = [hex_to_rgb(BLUE_RAMP[b]) + [215] for b in bins]
-m["radius"] = 120 + np.sqrt(m["n_listings"]) * 32
+m["bin"] = bins.values
 m["label"] = m[col].map(fmt)
+hex_to_rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
 
-layers = []
+# copy the shapes and attach each neighborhood's color and tooltip values
+shapes = copy.deepcopy(boundaries())
+by_name = m.set_index("neighborhood")
+for feat in shapes["features"]:
+    props = feat["properties"]
+    name = props["neighbourhood"]
+    if name in by_name.index:
+        r = by_name.loc[name]
+        small = r["n_listings"] < SMALL
+        props.update(
+            fill=hex_to_rgb(BLUE_RAMP[int(r["bin"])]) + [95 if small else 215],
+            line=[150, 150, 150] if small else [255, 255, 255],
+            value=r["label"] + (" (fewer than 30 listings)" if small else ""),
+            listings=f"{int(r['n_listings']):,}",
+        )
+    else:
+        n_here = int(nb.set_index("neighborhood")["n_listings"].get(name, 0))
+        props.update(fill=[215, 215, 215, 160], line=[255, 255, 255],
+                     value="no data", listings=f"{n_here:,}")
+
+layers = [pdk.Layer("GeoJsonLayer", shapes, pickable=True, stroked=True, filled=True,
+                    get_fill_color="properties.fill", get_line_color="properties.line",
+                    line_width_min_pixels=1.5, auto_highlight=True,
+                    highlight_color=[244, 114, 48, 120])]
 if show_dots:
     layers.append(pdk.Layer("ScatterplotLayer", listings, get_position=["lon", "lat"],
-                            get_radius=22, get_fill_color=[110, 110, 110, 90], pickable=False))
-layers.append(pdk.Layer("ScatterplotLayer", m, get_position=["lon", "lat"], get_radius="radius",
-                        get_fill_color="color", get_line_color=[255, 255, 255],
-                        line_width_min_pixels=2, stroked=True, pickable=True))
+                            get_radius=22, get_fill_color=[60, 60, 60, 110], pickable=False))
 st.pydeck_chart(pdk.Deck(
     layers=layers,
-    initial_view_state=pdk.ViewState(latitude=42.325, longitude=-71.083, zoom=11.2),
-    tooltip={"html": f"<b>{{neighborhood}}</b><br/>{metric_label}: {{label}}<br/>"
-                     "Listings: {n_listings}", "style": {"fontSize": "13px"}},
+    initial_view_state=pdk.ViewState(latitude=42.32, longitude=-71.08, zoom=10.8),
+    tooltip={"html": f"<b>{{neighbourhood}}</b><br/>{metric_label}: {{value}}<br/>"
+                     "Listings: {listings}", "style": {"fontSize": "13px"}},
     map_style=None,
-), height=480)
-st.caption("Darker blue = higher value. Seven equal-count steps, so each shade covers "
-           "about the same number of neighborhoods.")
+), height=520)
+
+# legend: one swatch per shade with the range of values it covers
+ranges = m.groupby("bin")[col].agg(["min", "max"])
+swatches = "".join(
+    f'<span style="display:inline-flex;align-items:center;margin-right:14px;white-space:nowrap">'
+    f'<span style="width:14px;height:14px;border-radius:3px;background:{BLUE_RAMP[b]};'
+    f'margin-right:5px;border:1px solid rgba(0,0,0,.1)"></span>{fmt(lo)}–{fmt(hi)}</span>'
+    for b, (lo, hi) in ranges.iterrows())
+st.markdown(f'<div style="font-size:0.8rem;line-height:1.9">{swatches}'
+            '<span style="display:inline-flex;align-items:center;white-space:nowrap">'
+            '<span style="width:14px;height:14px;border-radius:3px;background:#d7d7d7;'
+            'margin-right:5px"></span>no data</span></div>', unsafe_allow_html=True)
+st.caption("Darker blue = higher value. Seven equal-count steps, so each shade covers about "
+           f"the same number of neighborhoods. Faded shapes have fewer than {SMALL} listings. "
+           "Boundaries: Inside Airbnb.")
 
 # ---- ranking -----------------------------------------------------------
 st.subheader(f"Ranking: {metric_label.lower()}")
@@ -150,3 +192,4 @@ show_sql("neighborhood_stats", "View the SQL that builds these neighborhood numb
 with st.expander("Table view: all neighborhoods"):
     t = nb.drop(columns=["lat", "lon"]).sort_values("n_listings", ascending=False)
     st.dataframe(t, hide_index=True, width="stretch")
+
