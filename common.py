@@ -28,6 +28,13 @@ BLUE = "#257de0"
 HIGHLIGHT = "#f47230"
 MUTED = "#b6d5f8"
 
+# Your links: fill these in and they appear on the home page and in the footer.
+# Leave a value empty ("") to hide it.
+LINKS = {
+    "GitHub": "",      # e.g. "https://github.com/<your-username>/<your-repo>"
+    "LinkedIn": "",    # e.g. "https://www.linkedin.com/in/<your-profile>"
+}
+
 ROOM_TYPES = ["Entire home/apt", "Private room", "Shared room", "Hotel room"]
 BED_BUCKETS = ["0", "1", "2", "3", "4+"]
 BED_LABELS = {"0": "Studio", "1": "1 bedroom", "2": "2 bedrooms", "3": "3 bedrooms", "4+": "4+ bedrooms"}
@@ -113,3 +120,12 @@ def chart_layout(fig, height=360):
     fig.update_xaxes(showgrid=False)
     fig.update_yaxes(gridcolor="rgba(128,128,128,0.15)")
     return fig
+
+
+def footer():
+    """Data credit and author line at the bottom of every page."""
+    links = " · ".join(f"[{name}]({url})" for name, url in LINKS.items() if url)
+    st.divider()
+    st.caption("Data: [Inside Airbnb](https://insideairbnb.com/get-the-data/) Boston listings, "
+               "September 2026 (CC BY 4.0) · City of Boston FY2026 Property Assessment · "
+               "Built by Mihir Khadka" + (f" · {links}" if links else ""))
