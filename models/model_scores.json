@@ -1,0 +1,4038 @@
+{
+ "typical_inputs": {
+  "minimum_nights": 1.0,
+  "number_of_reviews": 47.0,
+  "review_scores_rating": 4.83,
+  "by_bedrooms": {
+   "0": {
+    "bathrooms": 1.0,
+    "accommodates": 2
+   },
+   "1": {
+    "bathrooms": 1.0,
+    "accommodates": 2
+   },
+   "2": {
+    "bathrooms": 1.0,
+    "accommodates": 4
+   },
+   "3": {
+    "bathrooms": 1.5,
+    "accommodates": 7
+   },
+   "4": {
+    "bathrooms": 2.0,
+    "accommodates": 10
+   }
+  }
+ },
+ "best_model": "Gradient boosting",
+ "lowest_error_model": "Random forest",
+ "sklearn_version": "1.9.1",
+ "n_listings": 2329,
+ "n_used": 2286,
+ "n_train": 1828,
+ "n_test": 458,
+ "price_range": [
+  79.0,
+  1480.8835999999928
+ ],
+ "results": [
+  {
+   "method": "City median",
+   "kind": "baseline",
+   "mae": 153.2333,
+   "mape": 53.7764,
+   "within_20": 27.5109,
+   "r2": -0.0321,
+   "cv_mae": null
+  },
+  {
+   "method": "Neighborhood + bedrooms median",
+   "kind": "baseline",
+   "mae": 106.6544,
+   "mape": 33.6228,
+   "within_20": 39.9563,
+   "r2": 0.4731,
+   "cv_mae": null
+  },
+  {
+   "method": "Linear regression",
+   "kind": "model",
+   "mae": 91.013,
+   "mape": 26.6086,
+   "within_20": 46.5066,
+   "r2": 0.5941,
+   "cv_mae": 101.2317
+  },
+  {
+   "method": "Random forest",
+   "kind": "model",
+   "mae": 77.5221,
+   "mape": 21.8575,
+   "within_20": 55.0218,
+   "r2": 0.6885,
+   "cv_mae": 87.3698
+  },
+  {
+   "method": "Gradient boosting",
+   "kind": "model",
+   "mae": 80.173,
+   "mape": 22.8887,
+   "within_20": 55.4585,
+   "r2": 0.679,
+   "cv_mae": 90.2907
+  }
+ ],
+ "by_neighborhood": [
+  {
+   "group": "Allston",
+   "n": 18,
+   "mae": 45.6,
+   "base_mae": 47.4,
+   "mape": 19.7
+  },
+  {
+   "group": "Back Bay",
+   "n": 39,
+   "mae": 92.9,
+   "base_mae": 109.0,
+   "mape": 23.3
+  },
+  {
+   "group": "Bay Village",
+   "n": 8,
+   "mae": 148.8,
+   "base_mae": 135.0,
+   "mape": 22.9
+  },
+  {
+   "group": "Beacon Hill",
+   "n": 18,
+   "mae": 137.3,
+   "base_mae": 163.5,
+   "mape": 32.1
+  },
+  {
+   "group": "Brighton",
+   "n": 24,
+   "mae": 60.1,
+   "base_mae": 104.2,
+   "mape": 24.8
+  },
+  {
+   "group": "Charlestown",
+   "n": 7,
+   "mae": 38.3,
+   "base_mae": 82.9,
+   "mape": 23.7
+  },
+  {
+   "group": "Chinatown",
+   "n": 1,
+   "mae": 9.0,
+   "base_mae": 149.2,
+   "mape": 2.9
+  },
+  {
+   "group": "Dorchester",
+   "n": 72,
+   "mae": 65.1,
+   "base_mae": 84.2,
+   "mape": 21.0
+  },
+  {
+   "group": "Downtown",
+   "n": 46,
+   "mae": 99.8,
+   "base_mae": 145.2,
+   "mape": 24.5
+  },
+  {
+   "group": "East Boston",
+   "n": 32,
+   "mae": 61.7,
+   "base_mae": 88.4,
+   "mape": 21.3
+  },
+  {
+   "group": "Fenway",
+   "n": 24,
+   "mae": 92.5,
+   "base_mae": 107.3,
+   "mape": 24.6
+  },
+  {
+   "group": "Hyde Park",
+   "n": 2,
+   "mae": 168.3,
+   "base_mae": 140.5,
+   "mape": 34.9
+  },
+  {
+   "group": "Jamaica Plain",
+   "n": 22,
+   "mae": 48.0,
+   "base_mae": 70.9,
+   "mape": 15.9
+  },
+  {
+   "group": "Longwood Medical Area",
+   "n": 2,
+   "mae": 144.1,
+   "base_mae": 337.1,
+   "mape": 17.7
+  },
+  {
+   "group": "Mattapan",
+   "n": 6,
+   "mae": 134.5,
+   "base_mae": 157.5,
+   "mape": 25.9
+  },
+  {
+   "group": "Mission Hill",
+   "n": 9,
+   "mae": 34.1,
+   "base_mae": 42.3,
+   "mape": 15.1
+  },
+  {
+   "group": "North End",
+   "n": 13,
+   "mae": 102.2,
+   "base_mae": 130.4,
+   "mape": 31.5
+  },
+  {
+   "group": "Roslindale",
+   "n": 12,
+   "mae": 45.3,
+   "base_mae": 53.2,
+   "mape": 19.6
+  },
+  {
+   "group": "Roxbury",
+   "n": 32,
+   "mae": 69.0,
+   "base_mae": 85.5,
+   "mape": 20.2
+  },
+  {
+   "group": "South Boston",
+   "n": 22,
+   "mae": 70.9,
+   "base_mae": 106.2,
+   "mape": 16.5
+  },
+  {
+   "group": "South Boston Waterfront",
+   "n": 5,
+   "mae": 61.0,
+   "base_mae": 148.9,
+   "mape": 9.0
+  },
+  {
+   "group": "South End",
+   "n": 36,
+   "mae": 103.6,
+   "base_mae": 147.7,
+   "mape": 29.9
+  },
+  {
+   "group": "West Roxbury",
+   "n": 8,
+   "mae": 119.0,
+   "base_mae": 129.4,
+   "mape": 32.5
+  }
+ ],
+ "by_bedrooms": [
+  {
+   "group": "1",
+   "n": 219,
+   "mae": 57.7,
+   "base_mae": 82.7,
+   "mape": 23.7
+  },
+  {
+   "group": "2",
+   "n": 93,
+   "mae": 90.6,
+   "base_mae": 123.8,
+   "mape": 21.9
+  },
+  {
+   "group": "3",
+   "n": 41,
+   "mae": 142.0,
+   "base_mae": 164.3,
+   "mape": 23.3
+  },
+  {
+   "group": "4+",
+   "n": 35,
+   "mae": 144.8,
+   "base_mae": 183.8,
+   "mape": 23.1
+  },
+  {
+   "group": "Studio",
+   "n": 70,
+   "mae": 67.9,
+   "base_mae": 86.6,
+   "mape": 21.2
+  }
+ ],
+ "by_price_band": [
+  {
+   "group": "Under $150",
+   "n": 52,
+   "mae": 28.8,
+   "base_mae": 71.7,
+   "mape": 26.0
+  },
+  {
+   "group": "$150-300",
+   "n": 186,
+   "mae": 55.5,
+   "base_mae": 69.1,
+   "mape": 24.7
+  },
+  {
+   "group": "$300-500",
+   "n": 133,
+   "mae": 73.2,
+   "base_mae": 91.0,
+   "mape": 19.2
+  },
+  {
+   "group": "$500+",
+   "n": 87,
+   "mae": 174.4,
+   "base_mae": 231.6,
+   "mape": 22.8
+  }
+ ],
+ "importance": [
+  {
+   "feature": "bathrooms",
+   "importance": 0.05346
+  },
+  {
+   "feature": "shared_bath",
+   "importance": 0.05145
+  },
+  {
+   "feature": "accommodates",
+   "importance": 0.04475
+  },
+  {
+   "feature": "neighborhood",
+   "importance": 0.03939
+  },
+  {
+   "feature": "bedrooms",
+   "importance": 0.0289
+  },
+  {
+   "feature": "lat",
+   "importance": 0.02695
+  },
+  {
+   "feature": "review_scores_rating",
+   "importance": 0.02368
+  },
+  {
+   "feature": "nbhd_value_per_sqft",
+   "importance": 0.01561
+  },
+  {
+   "feature": "room_type",
+   "importance": 0.01516
+  },
+  {
+   "feature": "lon",
+   "importance": 0.01303
+  },
+  {
+   "feature": "number_of_reviews",
+   "importance": 0.00913
+  },
+  {
+   "feature": "property_group",
+   "importance": 0.00731
+  },
+  {
+   "feature": "minimum_nights",
+   "importance": 0.00582
+  }
+ ],
+ "test_predictions": [
+  {
+   "listing_id": 1453753740860360444,
+   "neighborhood": "East Boston",
+   "bed_bucket": "2",
+   "price": 450.0,
+   "pred": 523.83,
+   "base": 350.76
+  },
+  {
+   "listing_id": 1202927432798024064,
+   "neighborhood": "East Boston",
+   "bed_bucket": "2",
+   "price": 229.0,
+   "pred": 295.62,
+   "base": 350.76
+  },
+  {
+   "listing_id": 1459850634790032942,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "2",
+   "price": 314.7,
+   "pred": 301.25,
+   "base": 315.0
+  },
+  {
+   "listing_id": 865491574396499608,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "1",
+   "price": 151.67,
+   "pred": 153.16,
+   "base": 215.67
+  },
+  {
+   "listing_id": 1721937271447089166,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 427.65,
+   "pred": 501.64,
+   "base": 527.8
+  },
+  {
+   "listing_id": 52389631,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 218.0,
+   "pred": 248.47,
+   "base": 149.0
+  },
+  {
+   "listing_id": 706378208295989224,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 557.45,
+   "pred": 597.88,
+   "base": 594.33
+  },
+  {
+   "listing_id": 1724918028088247243,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 262.0,
+   "pred": 362.53,
+   "base": 271.0
+  },
+  {
+   "listing_id": 1672797982235675031,
+   "neighborhood": "East Boston",
+   "bed_bucket": "3",
+   "price": 358.98,
+   "pred": 328.68,
+   "base": 369.0
+  },
+  {
+   "listing_id": 1640048968718573328,
+   "neighborhood": "Downtown",
+   "bed_bucket": "4+",
+   "price": 698.0,
+   "pred": 729.7,
+   "base": 758.55
+  },
+  {
+   "listing_id": 42384526,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "3",
+   "price": 1188.0,
+   "pred": 821.28,
+   "base": 842.42
+  },
+  {
+   "listing_id": 1502408605554806245,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 195.0,
+   "pred": 186.86,
+   "base": 187.5
+  },
+  {
+   "listing_id": 1360396771077104263,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 785.5,
+   "pred": 640.88,
+   "base": 527.8
+  },
+  {
+   "listing_id": 17559493,
+   "neighborhood": "Chinatown",
+   "bed_bucket": "2",
+   "price": 313.0,
+   "pred": 322.03,
+   "base": 462.16
+  },
+  {
+   "listing_id": 39893738,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 409.58,
+   "pred": 339.74,
+   "base": 294.24
+  },
+  {
+   "listing_id": 1420355670893666592,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 315.0,
+   "pred": 478.55,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1716661069290467608,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 86.67,
+   "pred": 129.38,
+   "base": 194.6
+  },
+  {
+   "listing_id": 1040690604432778871,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 553.6,
+   "pred": 446.3,
+   "base": 527.8
+  },
+  {
+   "listing_id": 1607378841660139930,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 731.0,
+   "pred": 394.27,
+   "base": 287.0
+  },
+  {
+   "listing_id": 1461577368098848830,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 206.05,
+   "pred": 310.83,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1653141750109968042,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 367.84,
+   "pred": 280.01,
+   "base": 294.24
+  },
+  {
+   "listing_id": 548433540428028477,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 460.0,
+   "pred": 459.74,
+   "base": 337.75
+  },
+  {
+   "listing_id": 778887634322331780,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 402.0,
+   "pred": 324.7,
+   "base": 294.24
+  },
+  {
+   "listing_id": 1500287588466469228,
+   "neighborhood": "Fenway",
+   "bed_bucket": "2",
+   "price": 363.8,
+   "pred": 400.33,
+   "base": 486.75
+  },
+  {
+   "listing_id": 1573210878970424307,
+   "neighborhood": "West Roxbury",
+   "bed_bucket": "1",
+   "price": 98.0,
+   "pred": 161.54,
+   "base": 150.0
+  },
+  {
+   "listing_id": 1275498,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 453.74,
+   "pred": 386.5,
+   "base": 327.0
+  },
+  {
+   "listing_id": 1534854428556084936,
+   "neighborhood": "North End",
+   "bed_bucket": "2",
+   "price": 289.0,
+   "pred": 362.22,
+   "base": 491.14
+  },
+  {
+   "listing_id": 16678094,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 120.0,
+   "pred": 163.82,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1642928818009757467,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 113.0,
+   "pred": 105.87,
+   "base": 149.0
+  },
+  {
+   "listing_id": 686859137338659695,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "3",
+   "price": 268.33,
+   "pred": 328.31,
+   "base": 366.5
+  },
+  {
+   "listing_id": 1398700904124556595,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 227.0,
+   "pred": 270.15,
+   "base": 294.24
+  },
+  {
+   "listing_id": 1732103926613099241,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 102.0,
+   "pred": 79.51,
+   "base": 194.6
+  },
+  {
+   "listing_id": 748360987335266464,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "1",
+   "price": 352.0,
+   "pred": 391.8,
+   "base": 215.67
+  },
+  {
+   "listing_id": 955310385881215222,
+   "neighborhood": "Bay Village",
+   "bed_bucket": "1",
+   "price": 233.56,
+   "pred": 211.92,
+   "base": 240.58
+  },
+  {
+   "listing_id": 1145924423957284971,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 104.0,
+   "pred": 122.77,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1014835004620996772,
+   "neighborhood": "South Boston",
+   "bed_bucket": "2",
+   "price": 575.0,
+   "pred": 557.7,
+   "base": 446.0
+  },
+  {
+   "listing_id": 1640023539619509408,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 418.0,
+   "pred": 547.23,
+   "base": 594.33
+  },
+  {
+   "listing_id": 1709716809375190339,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "1",
+   "price": 172.0,
+   "pred": 217.59,
+   "base": 187.6
+  },
+  {
+   "listing_id": 1716625360738756944,
+   "neighborhood": "Mattapan",
+   "bed_bucket": "3",
+   "price": 747.0,
+   "pred": 568.82,
+   "base": 432.75
+  },
+  {
+   "listing_id": 1633476775866822342,
+   "neighborhood": "Charlestown",
+   "bed_bucket": "1",
+   "price": 212.25,
+   "pred": 268.26,
+   "base": 350.0
+  },
+  {
+   "listing_id": 781057836995926888,
+   "neighborhood": "Fenway",
+   "bed_bucket": "Studio",
+   "price": 224.0,
+   "pred": 348.4,
+   "base": 388.0
+  },
+  {
+   "listing_id": 1508697951283975523,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 127.0,
+   "pred": 146.44,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1688584781893238547,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 233.0,
+   "pred": 282.22,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1274920765065575996,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "4+",
+   "price": 652.0,
+   "pred": 421.88,
+   "base": 521.5
+  },
+  {
+   "listing_id": 1597250439339782323,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 426.0,
+   "pred": 197.13,
+   "base": 258.75
+  },
+  {
+   "listing_id": 671063039866440797,
+   "neighborhood": "Mattapan",
+   "bed_bucket": "3",
+   "price": 555.2,
+   "pred": 375.42,
+   "base": 432.75
+  },
+  {
+   "listing_id": 27935696,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 178.0,
+   "pred": 203.51,
+   "base": 327.0
+  },
+  {
+   "listing_id": 1456161915343235524,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "3",
+   "price": 500.0,
+   "pred": 465.14,
+   "base": 321.5
+  },
+  {
+   "listing_id": 1697995430464457571,
+   "neighborhood": "Mattapan",
+   "bed_bucket": "2",
+   "price": 308.0,
+   "pred": 465.55,
+   "base": 389.5
+  },
+  {
+   "listing_id": 24186330,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "1",
+   "price": 189.0,
+   "pred": 149.44,
+   "base": 187.6
+  },
+  {
+   "listing_id": 1688443989229227455,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 286.98,
+   "pred": 309.76,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1690209725282456299,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 494.33,
+   "pred": 711.75,
+   "base": 594.33
+  },
+  {
+   "listing_id": 968895944857297752,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 325.0,
+   "pred": 296.79,
+   "base": 287.0
+  },
+  {
+   "listing_id": 1556608655631676097,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 406.5,
+   "pred": 351.07,
+   "base": 594.33
+  },
+  {
+   "listing_id": 4263736,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 173.0,
+   "pred": 186.3,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1767667865656069126,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 774.5,
+   "pred": 772.9,
+   "base": 594.33
+  },
+  {
+   "listing_id": 39971003,
+   "neighborhood": "Bay Village",
+   "bed_bucket": "1",
+   "price": 154.45,
+   "pred": 205.59,
+   "base": 240.58
+  },
+  {
+   "listing_id": 1234052879132369146,
+   "neighborhood": "West Roxbury",
+   "bed_bucket": "3",
+   "price": 515.0,
+   "pred": 385.68,
+   "base": 362.0
+  },
+  {
+   "listing_id": 1349470131506710443,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "3",
+   "price": 366.5,
+   "pred": 410.53,
+   "base": 321.5
+  },
+  {
+   "listing_id": 1380681912549561268,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "1",
+   "price": 293.5,
+   "pred": 255.99,
+   "base": 187.6
+  },
+  {
+   "listing_id": 584134090423125812,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 155.0,
+   "pred": 162.97,
+   "base": 258.75
+  },
+  {
+   "listing_id": 1479286339373968910,
+   "neighborhood": "South Boston",
+   "bed_bucket": "3",
+   "price": 601.19,
+   "pred": 672.68,
+   "base": 650.67
+  },
+  {
+   "listing_id": 1090665383118165783,
+   "neighborhood": "North End",
+   "bed_bucket": "1",
+   "price": 395.0,
+   "pred": 435.61,
+   "base": 371.0
+  },
+  {
+   "listing_id": 7475379,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 524.0,
+   "pred": 350.46,
+   "base": 271.0
+  },
+  {
+   "listing_id": 1200265943555917966,
+   "neighborhood": "South Boston",
+   "bed_bucket": "4+",
+   "price": 1346.0,
+   "pred": 737.07,
+   "base": 722.6
+  },
+  {
+   "listing_id": 1177130866076322419,
+   "neighborhood": "Brighton",
+   "bed_bucket": "Studio",
+   "price": 299.12,
+   "pred": 287.79,
+   "base": 477.0
+  },
+  {
+   "listing_id": 47487652,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 351.31,
+   "pred": 294.16,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1569571244622223072,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "1",
+   "price": 257.49,
+   "pred": 463.14,
+   "base": 440.4
+  },
+  {
+   "listing_id": 1339925684924936049,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 215.0,
+   "pred": 347.05,
+   "base": 337.75
+  },
+  {
+   "listing_id": 7474044,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 411.0,
+   "pred": 379.72,
+   "base": 271.0
+  },
+  {
+   "listing_id": 1500319781406687269,
+   "neighborhood": "Allston",
+   "bed_bucket": "4+",
+   "price": 359.8,
+   "pred": 471.64,
+   "base": 500.9
+  },
+  {
+   "listing_id": 1031483909607392893,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 121.65,
+   "pred": 184.8,
+   "base": 327.0
+  },
+  {
+   "listing_id": 1732688897714113332,
+   "neighborhood": "Allston",
+   "bed_bucket": "1",
+   "price": 79.0,
+   "pred": 103.21,
+   "base": 230.5
+  },
+  {
+   "listing_id": 47162783,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 97.0,
+   "pred": 111.81,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1432617914906276302,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 192.0,
+   "pred": 297.87,
+   "base": 308.0
+  },
+  {
+   "listing_id": 4662379,
+   "neighborhood": "Brighton",
+   "bed_bucket": "4+",
+   "price": 530.5,
+   "pred": 484.78,
+   "base": 425.0
+  },
+  {
+   "listing_id": 1467394350403748736,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 318.0,
+   "pred": 395.39,
+   "base": 294.24
+  },
+  {
+   "listing_id": 834817285518344005,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "2",
+   "price": 406.0,
+   "pred": 337.42,
+   "base": 315.0
+  },
+  {
+   "listing_id": 1088859041194448694,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 181.5,
+   "pred": 129.77,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1596521817393092192,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "4+",
+   "price": 375.15,
+   "pred": 518.24,
+   "base": 521.5
+  },
+  {
+   "listing_id": 783392236156546737,
+   "neighborhood": "Charlestown",
+   "bed_bucket": "1",
+   "price": 350.0,
+   "pred": 331.92,
+   "base": 350.0
+  },
+  {
+   "listing_id": 1462375944026987206,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 621.59,
+   "pred": 435.6,
+   "base": 277.5
+  },
+  {
+   "listing_id": 1768209099993555545,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 140.0,
+   "pred": 130.08,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1508297118134358694,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 308.0,
+   "pred": 332.96,
+   "base": 287.0
+  },
+  {
+   "listing_id": 1415512437586460957,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 251.33,
+   "pred": 278.87,
+   "base": 194.6
+  },
+  {
+   "listing_id": 1476288802020573063,
+   "neighborhood": "South Boston",
+   "bed_bucket": "2",
+   "price": 516.0,
+   "pred": 634.61,
+   "base": 446.0
+  },
+  {
+   "listing_id": 1342324991133167732,
+   "neighborhood": "Hyde Park",
+   "bed_bucket": "2",
+   "price": 275.0,
+   "pred": 324.98,
+   "base": 278.26
+  },
+  {
+   "listing_id": 1145905383131773804,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 135.0,
+   "pred": 135.62,
+   "base": 149.0
+  },
+  {
+   "listing_id": 689792415355732136,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 492.85,
+   "pred": 556.42,
+   "base": 594.33
+  },
+  {
+   "listing_id": 19727919,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 100.26,
+   "pred": 155.6,
+   "base": 187.5
+  },
+  {
+   "listing_id": 1709619319630688002,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 224.73,
+   "pred": 353.75,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1649489185884463056,
+   "neighborhood": "Allston",
+   "bed_bucket": "2",
+   "price": 229.0,
+   "pred": 322.06,
+   "base": 342.55
+  },
+  {
+   "listing_id": 1638403644442371252,
+   "neighborhood": "Allston",
+   "bed_bucket": "1",
+   "price": 323.66,
+   "pred": 379.59,
+   "base": 230.5
+  },
+  {
+   "listing_id": 51329008,
+   "neighborhood": "Allston",
+   "bed_bucket": "Studio",
+   "price": 205.0,
+   "pred": 235.35,
+   "base": 234.0
+  },
+  {
+   "listing_id": 1231240207435021877,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "2",
+   "price": 369.0,
+   "pred": 300.09,
+   "base": 258.41
+  },
+  {
+   "listing_id": 914597481157436053,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 423.44,
+   "pred": 281.27,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1642783912445766636,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 82.0,
+   "pred": 95.99,
+   "base": 149.0
+  },
+  {
+   "listing_id": 963259614875128380,
+   "neighborhood": "Fenway",
+   "bed_bucket": "2",
+   "price": 298.06,
+   "pred": 442.49,
+   "base": 486.75
+  },
+  {
+   "listing_id": 1140417514386380768,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 188.67,
+   "pred": 276.77,
+   "base": 294.24
+  },
+  {
+   "listing_id": 1145756854718157687,
+   "neighborhood": "Bay Village",
+   "bed_bucket": "1",
+   "price": 335.0,
+   "pred": 392.46,
+   "base": 240.58
+  },
+  {
+   "listing_id": 48905210,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 561.5,
+   "pred": 531.31,
+   "base": 527.8
+  },
+  {
+   "listing_id": 554364781966575409,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "1",
+   "price": 580.0,
+   "pred": 436.45,
+   "base": 440.4
+  },
+  {
+   "listing_id": 1035592065390102452,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 170.0,
+   "pred": 184.73,
+   "base": 149.0
+  },
+  {
+   "listing_id": 7694559,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 289.0,
+   "pred": 368.5,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1664554389217272135,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 323.75,
+   "pred": 390.43,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1542130514424571225,
+   "neighborhood": "Charlestown",
+   "bed_bucket": "1",
+   "price": 249.0,
+   "pred": 299.13,
+   "base": 350.0
+  },
+  {
+   "listing_id": 48093039,
+   "neighborhood": "Fenway",
+   "bed_bucket": "2",
+   "price": 624.9,
+   "pred": 501.66,
+   "base": 486.75
+  },
+  {
+   "listing_id": 1505848494449497819,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "1",
+   "price": 423.5,
+   "pred": 447.57,
+   "base": 440.4
+  },
+  {
+   "listing_id": 28915006,
+   "neighborhood": "East Boston",
+   "bed_bucket": "Studio",
+   "price": 109.75,
+   "pred": 138.41,
+   "base": 175.78
+  },
+  {
+   "listing_id": 20655696,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 747.5,
+   "pred": 600.19,
+   "base": 527.8
+  },
+  {
+   "listing_id": 1181795869552776440,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "1",
+   "price": 159.0,
+   "pred": 156.18,
+   "base": 187.6
+  },
+  {
+   "listing_id": 47384597,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 470.05,
+   "pred": 480.41,
+   "base": 594.33
+  },
+  {
+   "listing_id": 1701556133662903784,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 700.0,
+   "pred": 661.49,
+   "base": 594.33
+  },
+  {
+   "listing_id": 1716658555630282833,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 170.0,
+   "pred": 123.39,
+   "base": 194.6
+  },
+  {
+   "listing_id": 1708965253242331077,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 177.0,
+   "pred": 273.43,
+   "base": 149.0
+  },
+  {
+   "listing_id": 36037367,
+   "neighborhood": "Bay Village",
+   "bed_bucket": "1",
+   "price": 189.5,
+   "pred": 166.43,
+   "base": 240.58
+  },
+  {
+   "listing_id": 1650859628531826119,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 299.0,
+   "pred": 349.39,
+   "base": 287.0
+  },
+  {
+   "listing_id": 49484066,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 144.0,
+   "pred": 136.87,
+   "base": 194.6
+  },
+  {
+   "listing_id": 1770298248209885077,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "2",
+   "price": 435.0,
+   "pred": 353.19,
+   "base": 315.0
+  },
+  {
+   "listing_id": 577611339928669096,
+   "neighborhood": "South Boston Waterfront",
+   "bed_bucket": "1",
+   "price": 182.82,
+   "pred": 194.63,
+   "base": 491.0
+  },
+  {
+   "listing_id": 1688605394684522055,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 275.87,
+   "pred": 354.42,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1768160754598314167,
+   "neighborhood": "South Boston Waterfront",
+   "bed_bucket": "2",
+   "price": 949.0,
+   "pred": 782.75,
+   "base": 827.5
+  },
+  {
+   "listing_id": 660763432786377137,
+   "neighborhood": "West Roxbury",
+   "bed_bucket": "4+",
+   "price": 365.0,
+   "pred": 697.86,
+   "base": 682.28
+  },
+  {
+   "listing_id": 10787333,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 181.8,
+   "pred": 157.88,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1032705737424972566,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 164.85,
+   "pred": 187.11,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1598939550764651945,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 433.0,
+   "pred": 549.24,
+   "base": 277.5
+  },
+  {
+   "listing_id": 1238436869941666600,
+   "neighborhood": "South End",
+   "bed_bucket": "2",
+   "price": 802.0,
+   "pred": 714.57,
+   "base": 365.5
+  },
+  {
+   "listing_id": 1653103915669793749,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "3",
+   "price": 753.0,
+   "pred": 860.53,
+   "base": 842.42
+  },
+  {
+   "listing_id": 46237380,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 419.0,
+   "pred": 344.29,
+   "base": 319.35
+  },
+  {
+   "listing_id": 18790023,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "1",
+   "price": 177.5,
+   "pred": 151.78,
+   "base": 187.6
+  },
+  {
+   "listing_id": 49996009,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 350.0,
+   "pred": 191.01,
+   "base": 294.24
+  },
+  {
+   "listing_id": 1542163294558959675,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 210.55,
+   "pred": 224.38,
+   "base": 271.0
+  },
+  {
+   "listing_id": 28912741,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 343.41,
+   "pred": 306.74,
+   "base": 258.75
+  },
+  {
+   "listing_id": 578392527449087828,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 190.0,
+   "pred": 189.06,
+   "base": 258.75
+  },
+  {
+   "listing_id": 52615785,
+   "neighborhood": "Downtown",
+   "bed_bucket": "4+",
+   "price": 811.5,
+   "pred": 694.08,
+   "base": 758.55
+  },
+  {
+   "listing_id": 52468803,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 221.67,
+   "pred": 479.39,
+   "base": 327.0
+  },
+  {
+   "listing_id": 1413769268985927301,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "2",
+   "price": 752.0,
+   "pred": 763.6,
+   "base": 513.0
+  },
+  {
+   "listing_id": 1629066406489667355,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 487.39,
+   "pred": 254.47,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1353147697456314846,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 345.0,
+   "pred": 332.98,
+   "base": 294.24
+  },
+  {
+   "listing_id": 5974886,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 148.51,
+   "pred": 262.48,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1506005858089010602,
+   "neighborhood": "East Boston",
+   "bed_bucket": "4+",
+   "price": 290.0,
+   "pred": 296.25,
+   "base": 400.7
+  },
+  {
+   "listing_id": 1221778994137424716,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 296.0,
+   "pred": 269.04,
+   "base": 308.0
+  },
+  {
+   "listing_id": 555701180743803386,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "1",
+   "price": 500.0,
+   "pred": 463.21,
+   "base": 440.4
+  },
+  {
+   "listing_id": 1714000650741668942,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 108.5,
+   "pred": 113.92,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1176861035408746030,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 226.32,
+   "pred": 322.29,
+   "base": 194.6
+  },
+  {
+   "listing_id": 1247376125895588714,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 97.71,
+   "pred": 105.28,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1634103304494122968,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "2",
+   "price": 378.63,
+   "pred": 425.05,
+   "base": 316.0
+  },
+  {
+   "listing_id": 1765972918238406916,
+   "neighborhood": "Fenway",
+   "bed_bucket": "2",
+   "price": 413.0,
+   "pred": 373.61,
+   "base": 486.75
+  },
+  {
+   "listing_id": 47425133,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 284.41,
+   "pred": 282.19,
+   "base": 287.0
+  },
+  {
+   "listing_id": 23252361,
+   "neighborhood": "North End",
+   "bed_bucket": "1",
+   "price": 437.0,
+   "pred": 440.55,
+   "base": 371.0
+  },
+  {
+   "listing_id": 35576389,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 147.5,
+   "pred": 204.65,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1646670880211030288,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 103.0,
+   "pred": 144.41,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1349407430128665038,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 240.0,
+   "pred": 219.18,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1213135724492280326,
+   "neighborhood": "North End",
+   "bed_bucket": "3",
+   "price": 717.5,
+   "pred": 645.72,
+   "base": 522.0
+  },
+  {
+   "listing_id": 1548720158524566640,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 553.5,
+   "pred": 419.03,
+   "base": 527.8
+  },
+  {
+   "listing_id": 1701513665776687961,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 184.9,
+   "pred": 219.12,
+   "base": 271.0
+  },
+  {
+   "listing_id": 1684236520551608634,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 427.0,
+   "pred": 342.65,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1681571953610618090,
+   "neighborhood": "East Boston",
+   "bed_bucket": "2",
+   "price": 402.3,
+   "pred": 280.73,
+   "base": 350.76
+  },
+  {
+   "listing_id": 1078590286483218838,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 298.0,
+   "pred": 194.82,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1362548552994048904,
+   "neighborhood": "Brighton",
+   "bed_bucket": "3",
+   "price": 481.0,
+   "pred": 381.2,
+   "base": 367.0
+  },
+  {
+   "listing_id": 4555637,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 122.0,
+   "pred": 144.96,
+   "base": 175.0
+  },
+  {
+   "listing_id": 49051734,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 622.0,
+   "pred": 446.26,
+   "base": 527.8
+  },
+  {
+   "listing_id": 1595359017674410408,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 490.26,
+   "pred": 468.08,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1699304191873771401,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "Studio",
+   "price": 354.0,
+   "pred": 241.93,
+   "base": 254.38
+  },
+  {
+   "listing_id": 997853258342980032,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 299.0,
+   "pred": 319.76,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1732098184873482373,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 129.0,
+   "pred": 78.85,
+   "base": 194.6
+  },
+  {
+   "listing_id": 29739809,
+   "neighborhood": "Bay Village",
+   "bed_bucket": "2",
+   "price": 356.0,
+   "pred": 502.79,
+   "base": 669.0
+  },
+  {
+   "listing_id": 706409928494970624,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 646.0,
+   "pred": 519.57,
+   "base": 594.33
+  },
+  {
+   "listing_id": 1681130570675862728,
+   "neighborhood": "South Boston Waterfront",
+   "bed_bucket": "1",
+   "price": 636.0,
+   "pred": 573.27,
+   "base": 491.0
+  },
+  {
+   "listing_id": 1502564275661482159,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "3",
+   "price": 258.38,
+   "pred": 364.55,
+   "base": 397.0
+  },
+  {
+   "listing_id": 1703326572283921022,
+   "neighborhood": "West Roxbury",
+   "bed_bucket": "4+",
+   "price": 1130.0,
+   "pred": 779.29,
+   "base": 682.28
+  },
+  {
+   "listing_id": 1662491884371392277,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 1031.08,
+   "pred": 427.55,
+   "base": 277.5
+  },
+  {
+   "listing_id": 1667386394959273157,
+   "neighborhood": "Allston",
+   "bed_bucket": "1",
+   "price": 248.29,
+   "pred": 282.16,
+   "base": 230.5
+  },
+  {
+   "listing_id": 960243742276636916,
+   "neighborhood": "Fenway",
+   "bed_bucket": "Studio",
+   "price": 448.0,
+   "pred": 357.94,
+   "base": 388.0
+  },
+  {
+   "listing_id": 1262224972805355141,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "2",
+   "price": 337.38,
+   "pred": 280.4,
+   "base": 316.0
+  },
+  {
+   "listing_id": 52835378,
+   "neighborhood": "Mission Hill",
+   "bed_bucket": "Studio",
+   "price": 215.0,
+   "pred": 201.53,
+   "base": 200.0
+  },
+  {
+   "listing_id": 729597299173881827,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "3",
+   "price": 1209.0,
+   "pred": 792.64,
+   "base": 842.42
+  },
+  {
+   "listing_id": 1774065318884523372,
+   "neighborhood": "Allston",
+   "bed_bucket": "1",
+   "price": 233.0,
+   "pred": 474.03,
+   "base": 230.5
+  },
+  {
+   "listing_id": 33446838,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 174.8,
+   "pred": 201.79,
+   "base": 187.5
+  },
+  {
+   "listing_id": 1732696802795079977,
+   "neighborhood": "Allston",
+   "bed_bucket": "1",
+   "price": 103.0,
+   "pred": 100.43,
+   "base": 230.5
+  },
+  {
+   "listing_id": 52181213,
+   "neighborhood": "Charlestown",
+   "bed_bucket": "2",
+   "price": 507.5,
+   "pred": 485.1,
+   "base": 509.75
+  },
+  {
+   "listing_id": 1650777632116148794,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "1",
+   "price": 489.0,
+   "pred": 679.27,
+   "base": 440.4
+  },
+  {
+   "listing_id": 1622842458840316264,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 189.0,
+   "pred": 166.91,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1382917245459007958,
+   "neighborhood": "South End",
+   "bed_bucket": "2",
+   "price": 271.0,
+   "pred": 428.32,
+   "base": 365.5
+  },
+  {
+   "listing_id": 608658771570500261,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 845.7,
+   "pred": 675.61,
+   "base": 527.8
+  },
+  {
+   "listing_id": 5927267,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 87.6,
+   "pred": 114.54,
+   "base": 258.75
+  },
+  {
+   "listing_id": 1735863885918288833,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 341.0,
+   "pred": 180.02,
+   "base": 187.5
+  },
+  {
+   "listing_id": 24645479,
+   "neighborhood": "Mission Hill",
+   "bed_bucket": "1",
+   "price": 170.0,
+   "pred": 142.25,
+   "base": 240.5
+  },
+  {
+   "listing_id": 1396576968015878073,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 462.65,
+   "pred": 357.36,
+   "base": 187.5
+  },
+  {
+   "listing_id": 1179939389451658473,
+   "neighborhood": "West Roxbury",
+   "bed_bucket": "1",
+   "price": 131.0,
+   "pred": 141.82,
+   "base": 150.0
+  },
+  {
+   "listing_id": 1090675272507051761,
+   "neighborhood": "North End",
+   "bed_bucket": "3",
+   "price": 551.0,
+   "pred": 694.79,
+   "base": 522.0
+  },
+  {
+   "listing_id": 48173950,
+   "neighborhood": "Hyde Park",
+   "bed_bucket": "2",
+   "price": 556.0,
+   "pred": 269.35,
+   "base": 278.26
+  },
+  {
+   "listing_id": 1181310520406522158,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "Studio",
+   "price": 350.17,
+   "pred": 275.75,
+   "base": 254.38
+  },
+  {
+   "listing_id": 988349949154367761,
+   "neighborhood": "Brighton",
+   "bed_bucket": "2",
+   "price": 339.0,
+   "pred": 268.23,
+   "base": 268.53
+  },
+  {
+   "listing_id": 1642854186076473756,
+   "neighborhood": "Fenway",
+   "bed_bucket": "2",
+   "price": 405.1,
+   "pred": 547.63,
+   "base": 486.75
+  },
+  {
+   "listing_id": 1713244888570627249,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 215.0,
+   "pred": 335.52,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1502528964842004327,
+   "neighborhood": "Allston",
+   "bed_bucket": "Studio",
+   "price": 193.0,
+   "pred": 245.82,
+   "base": 234.0
+  },
+  {
+   "listing_id": 45652898,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "1",
+   "price": 362.0,
+   "pred": 260.58,
+   "base": 215.67
+  },
+  {
+   "listing_id": 1475547599790895587,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 184.0,
+   "pred": 161.79,
+   "base": 187.5
+  },
+  {
+   "listing_id": 1176190010322666921,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 196.0,
+   "pred": 298.33,
+   "base": 594.33
+  },
+  {
+   "listing_id": 19366533,
+   "neighborhood": "West Roxbury",
+   "bed_bucket": "1",
+   "price": 147.75,
+   "pred": 142.46,
+   "base": 150.0
+  },
+  {
+   "listing_id": 1367755872688548018,
+   "neighborhood": "Brighton",
+   "bed_bucket": "4+",
+   "price": 699.0,
+   "pred": 629.1,
+   "base": 425.0
+  },
+  {
+   "listing_id": 1467394362771572357,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 155.0,
+   "pred": 188.16,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1297834069283436302,
+   "neighborhood": "Fenway",
+   "bed_bucket": "Studio",
+   "price": 271.0,
+   "pred": 342.52,
+   "base": 388.0
+  },
+  {
+   "listing_id": 6763409,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 297.0,
+   "pred": 308.63,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1272463919760527125,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "2",
+   "price": 388.91,
+   "pred": 419.0,
+   "base": 316.0
+  },
+  {
+   "listing_id": 1526218516631125794,
+   "neighborhood": "East Boston",
+   "bed_bucket": "3",
+   "price": 517.0,
+   "pred": 456.46,
+   "base": 369.0
+  },
+  {
+   "listing_id": 970253349165956159,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 429.0,
+   "pred": 321.38,
+   "base": 287.0
+  },
+  {
+   "listing_id": 51035250,
+   "neighborhood": "Mission Hill",
+   "bed_bucket": "1",
+   "price": 222.0,
+   "pred": 213.55,
+   "base": 240.5
+  },
+  {
+   "listing_id": 6238463,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "1",
+   "price": 198.0,
+   "pred": 167.32,
+   "base": 215.67
+  },
+  {
+   "listing_id": 30017679,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "4+",
+   "price": 687.0,
+   "pred": 583.22,
+   "base": 574.76
+  },
+  {
+   "listing_id": 7635616,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "Studio",
+   "price": 401.0,
+   "pred": 385.82,
+   "base": 378.0
+  },
+  {
+   "listing_id": 1650859629269564281,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 299.0,
+   "pred": 309.77,
+   "base": 287.0
+  },
+  {
+   "listing_id": 711448738229382796,
+   "neighborhood": "Mission Hill",
+   "bed_bucket": "Studio",
+   "price": 160.0,
+   "pred": 228.82,
+   "base": 200.0
+  },
+  {
+   "listing_id": 51536008,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 169.0,
+   "pred": 159.5,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1640033688461358355,
+   "neighborhood": "Downtown",
+   "bed_bucket": "3",
+   "price": 534.0,
+   "pred": 812.03,
+   "base": 871.78
+  },
+  {
+   "listing_id": 935428048832345840,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 300.0,
+   "pred": 261.73,
+   "base": 337.75
+  },
+  {
+   "listing_id": 49364638,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 469.0,
+   "pred": 329.54,
+   "base": 287.0
+  },
+  {
+   "listing_id": 4461846,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 289.0,
+   "pred": 363.33,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1709611012800233973,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 282.8,
+   "pred": 344.8,
+   "base": 319.35
+  },
+  {
+   "listing_id": 48357656,
+   "neighborhood": "Charlestown",
+   "bed_bucket": "1",
+   "price": 330.5,
+   "pred": 339.37,
+   "base": 350.0
+  },
+  {
+   "listing_id": 1161890032588053863,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 551.0,
+   "pred": 355.5,
+   "base": 327.0
+  },
+  {
+   "listing_id": 1707552084241588897,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 165.77,
+   "pred": 288.13,
+   "base": 327.0
+  },
+  {
+   "listing_id": 831183455213858108,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 278.67,
+   "pred": 246.99,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1607462391825717975,
+   "neighborhood": "Fenway",
+   "bed_bucket": "2",
+   "price": 405.1,
+   "pred": 555.14,
+   "base": 486.75
+  },
+  {
+   "listing_id": 21238858,
+   "neighborhood": "Allston",
+   "bed_bucket": "1",
+   "price": 163.0,
+   "pred": 183.56,
+   "base": 230.5
+  },
+  {
+   "listing_id": 22327139,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 164.52,
+   "pred": 161.17,
+   "base": 187.5
+  },
+  {
+   "listing_id": 1503725199977234886,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 234.4,
+   "pred": 337.78,
+   "base": 277.5
+  },
+  {
+   "listing_id": 1738427642810543252,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 301.0,
+   "pred": 468.0,
+   "base": 337.75
+  },
+  {
+   "listing_id": 50721021,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 122.5,
+   "pred": 142.83,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1566831786113424986,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 296.1,
+   "pred": 282.11,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1351840700721834066,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 260.6,
+   "pred": 253.52,
+   "base": 194.6
+  },
+  {
+   "listing_id": 1611030798008563849,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 287.0,
+   "pred": 338.48,
+   "base": 258.75
+  },
+  {
+   "listing_id": 1440153513591203101,
+   "neighborhood": "Mattapan",
+   "bed_bucket": "1",
+   "price": 215.0,
+   "pred": 218.46,
+   "base": 157.76
+  },
+  {
+   "listing_id": 52422480,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 184.0,
+   "pred": 199.89,
+   "base": 337.75
+  },
+  {
+   "listing_id": 909739326283898244,
+   "neighborhood": "Bay Village",
+   "bed_bucket": "3",
+   "price": 1454.87,
+   "pred": 592.15,
+   "base": 979.0
+  },
+  {
+   "listing_id": 1702182580976786466,
+   "neighborhood": "Mission Hill",
+   "bed_bucket": "Studio",
+   "price": 307.0,
+   "pred": 236.3,
+   "base": 200.0
+  },
+  {
+   "listing_id": 1021753022081406253,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "2",
+   "price": 333.0,
+   "pred": 313.77,
+   "base": 316.0
+  },
+  {
+   "listing_id": 1722231081382196862,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "4+",
+   "price": 775.0,
+   "pred": 550.45,
+   "base": 521.5
+  },
+  {
+   "listing_id": 1164012463181519950,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "3",
+   "price": 747.0,
+   "pred": 529.71,
+   "base": 321.5
+  },
+  {
+   "listing_id": 24401790,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "1",
+   "price": 344.5,
+   "pred": 239.98,
+   "base": 215.67
+  },
+  {
+   "listing_id": 883863319226431674,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 247.2,
+   "pred": 267.42,
+   "base": 187.5
+  },
+  {
+   "listing_id": 1658056397218852005,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 322.75,
+   "pred": 375.22,
+   "base": 271.0
+  },
+  {
+   "listing_id": 692705212150139166,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 195.5,
+   "pred": 275.93,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1503229783048431160,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 173.0,
+   "pred": 138.44,
+   "base": 187.5
+  },
+  {
+   "listing_id": 750438,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "1",
+   "price": 129.0,
+   "pred": 152.61,
+   "base": 215.67
+  },
+  {
+   "listing_id": 1678302510559213200,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 262.0,
+   "pred": 321.42,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1212733465354664676,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 436.5,
+   "pred": 494.38,
+   "base": 327.0
+  },
+  {
+   "listing_id": 1512377946113889715,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "3",
+   "price": 396.5,
+   "pred": 313.05,
+   "base": 397.0
+  },
+  {
+   "listing_id": 51417227,
+   "neighborhood": "Allston",
+   "bed_bucket": "1",
+   "price": 231.7,
+   "pred": 258.38,
+   "base": 230.5
+  },
+  {
+   "listing_id": 584864243418353113,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 160.0,
+   "pred": 167.74,
+   "base": 258.75
+  },
+  {
+   "listing_id": 886281829949013984,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "3",
+   "price": 337.5,
+   "pred": 433.79,
+   "base": 366.5
+  },
+  {
+   "listing_id": 5825829,
+   "neighborhood": "Fenway",
+   "bed_bucket": "2",
+   "price": 520.25,
+   "pred": 592.98,
+   "base": 486.75
+  },
+  {
+   "listing_id": 1497264665121475612,
+   "neighborhood": "South Boston",
+   "bed_bucket": "2",
+   "price": 455.0,
+   "pred": 539.35,
+   "base": 446.0
+  },
+  {
+   "listing_id": 583390764682581251,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 155.0,
+   "pred": 164.37,
+   "base": 258.75
+  },
+  {
+   "listing_id": 1138377453380978562,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 118.0,
+   "pred": 114.83,
+   "base": 175.0
+  },
+  {
+   "listing_id": 6489209,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 87.2,
+   "pred": 119.76,
+   "base": 258.75
+  },
+  {
+   "listing_id": 1624166157258846187,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 114.67,
+   "pred": 124.12,
+   "base": 187.5
+  },
+  {
+   "listing_id": 1709870358318447720,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 371.5,
+   "pred": 353.66,
+   "base": 294.24
+  },
+  {
+   "listing_id": 689804165985101305,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 519.0,
+   "pred": 409.28,
+   "base": 277.5
+  },
+  {
+   "listing_id": 1024653749331420285,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 236.0,
+   "pred": 343.52,
+   "base": 319.35
+  },
+  {
+   "listing_id": 15148487,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "2",
+   "price": 462.0,
+   "pred": 479.17,
+   "base": 447.0
+  },
+  {
+   "listing_id": 51279945,
+   "neighborhood": "South End",
+   "bed_bucket": "2",
+   "price": 760.0,
+   "pred": 621.99,
+   "base": 365.5
+  },
+  {
+   "listing_id": 1648634963965467692,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 299.0,
+   "pred": 406.75,
+   "base": 287.0
+  },
+  {
+   "listing_id": 1642807440952419165,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 109.0,
+   "pred": 123.98,
+   "base": 149.0
+  },
+  {
+   "listing_id": 577559184783487910,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 191.0,
+   "pred": 191.41,
+   "base": 258.75
+  },
+  {
+   "listing_id": 1596024752644877127,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 430.0,
+   "pred": 528.67,
+   "base": 327.0
+  },
+  {
+   "listing_id": 1418284472565757077,
+   "neighborhood": "South Boston",
+   "bed_bucket": "2",
+   "price": 517.0,
+   "pred": 485.82,
+   "base": 446.0
+  },
+  {
+   "listing_id": 1137178955892624910,
+   "neighborhood": "Brighton",
+   "bed_bucket": "2",
+   "price": 230.69,
+   "pred": 249.35,
+   "base": 268.53
+  },
+  {
+   "listing_id": 1398849206625563354,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 818.0,
+   "pred": 549.84,
+   "base": 527.8
+  },
+  {
+   "listing_id": 1735020760594660756,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 407.0,
+   "pred": 255.35,
+   "base": 277.5
+  },
+  {
+   "listing_id": 1476397356828357471,
+   "neighborhood": "Allston",
+   "bed_bucket": "1",
+   "price": 221.72,
+   "pred": 220.47,
+   "base": 230.5
+  },
+  {
+   "listing_id": 712524834866658437,
+   "neighborhood": "East Boston",
+   "bed_bucket": "2",
+   "price": 242.85,
+   "pred": 386.48,
+   "base": 350.76
+  },
+  {
+   "listing_id": 1571086448479002776,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 181.0,
+   "pred": 235.57,
+   "base": 319.35
+  },
+  {
+   "listing_id": 21486679,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 411.0,
+   "pred": 335.37,
+   "base": 271.0
+  },
+  {
+   "listing_id": 11202183,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "Studio",
+   "price": 390.0,
+   "pred": 350.91,
+   "base": 378.0
+  },
+  {
+   "listing_id": 1071235,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "1",
+   "price": 246.0,
+   "pred": 222.88,
+   "base": 215.67
+  },
+  {
+   "listing_id": 49024263,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "1",
+   "price": 245.0,
+   "pred": 423.99,
+   "base": 440.4
+  },
+  {
+   "listing_id": 1040026800850553728,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 665.0,
+   "pred": 675.19,
+   "base": 527.8
+  },
+  {
+   "listing_id": 740400290363696561,
+   "neighborhood": "South End",
+   "bed_bucket": "2",
+   "price": 1166.67,
+   "pred": 733.12,
+   "base": 365.5
+  },
+  {
+   "listing_id": 1310418349859774264,
+   "neighborhood": "Mattapan",
+   "bed_bucket": "4+",
+   "price": 340.5,
+   "pred": 376.61,
+   "base": 548.33
+  },
+  {
+   "listing_id": 17962385,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 291.5,
+   "pred": 383.42,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1284113928583755359,
+   "neighborhood": "North End",
+   "bed_bucket": "3",
+   "price": 669.0,
+   "pred": 577.35,
+   "base": 522.0
+  },
+  {
+   "listing_id": 1623259699152654776,
+   "neighborhood": "East Boston",
+   "bed_bucket": "4+",
+   "price": 217.0,
+   "pred": 300.36,
+   "base": 400.7
+  },
+  {
+   "listing_id": 1218903578903953898,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 373.0,
+   "pred": 367.99,
+   "base": 271.0
+  },
+  {
+   "listing_id": 1703084534848493727,
+   "neighborhood": "Allston",
+   "bed_bucket": "Studio",
+   "price": 246.0,
+   "pred": 233.2,
+   "base": 234.0
+  },
+  {
+   "listing_id": 828386525464240771,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 228.0,
+   "pred": 316.61,
+   "base": 337.75
+  },
+  {
+   "listing_id": 9018434,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 749.0,
+   "pred": 324.44,
+   "base": 527.8
+  },
+  {
+   "listing_id": 47373862,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 265.55,
+   "pred": 291.48,
+   "base": 277.5
+  },
+  {
+   "listing_id": 21769647,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 189.67,
+   "pred": 183.04,
+   "base": 294.24
+  },
+  {
+   "listing_id": 48439840,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 525.0,
+   "pred": 373.91,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1715993428978478930,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 216.0,
+   "pred": 360.5,
+   "base": 271.0
+  },
+  {
+   "listing_id": 49959608,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 250.0,
+   "pred": 280.72,
+   "base": 294.24
+  },
+  {
+   "listing_id": 1400795665168382255,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 219.0,
+   "pred": 232.53,
+   "base": 319.35
+  },
+  {
+   "listing_id": 749957818849456669,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "2",
+   "price": 866.0,
+   "pred": 490.1,
+   "base": 513.0
+  },
+  {
+   "listing_id": 1078302888402400777,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 223.0,
+   "pred": 274.95,
+   "base": 258.75
+  },
+  {
+   "listing_id": 17075037,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "3",
+   "price": 702.5,
+   "pred": 345.78,
+   "base": 397.0
+  },
+  {
+   "listing_id": 849335827776494057,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 345.35,
+   "pred": 355.27,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1036342258423737388,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 593.0,
+   "pred": 454.9,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1341332615124058224,
+   "neighborhood": "North End",
+   "bed_bucket": "Studio",
+   "price": 209.0,
+   "pred": 213.16,
+   "base": 226.5
+  },
+  {
+   "listing_id": 29282726,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "1",
+   "price": 325.4,
+   "pred": 246.46,
+   "base": 215.67
+  },
+  {
+   "listing_id": 32330630,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 287.02,
+   "pred": 252.12,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1086474577114877443,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 510.0,
+   "pred": 311.45,
+   "base": 327.0
+  },
+  {
+   "listing_id": 1642784332227120770,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 164.0,
+   "pred": 123.72,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1681980191875217657,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "2",
+   "price": 643.5,
+   "pred": 758.76,
+   "base": 513.0
+  },
+  {
+   "listing_id": 1626208481517103327,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "1",
+   "price": 94.4,
+   "pred": 114.46,
+   "base": 187.6
+  },
+  {
+   "listing_id": 48971352,
+   "neighborhood": "Allston",
+   "bed_bucket": "2",
+   "price": 344.0,
+   "pred": 367.1,
+   "base": 342.55
+  },
+  {
+   "listing_id": 626281326137052031,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "Studio",
+   "price": 239.1,
+   "pred": 237.1,
+   "base": 197.8
+  },
+  {
+   "listing_id": 16517776,
+   "neighborhood": "Charlestown",
+   "bed_bucket": "1",
+   "price": 103.25,
+   "pred": 212.28,
+   "base": 350.0
+  },
+  {
+   "listing_id": 970254498756780127,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 291.34,
+   "pred": 280.87,
+   "base": 287.0
+  },
+  {
+   "listing_id": 806399242908056263,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 297.0,
+   "pred": 225.33,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1772017017879227256,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 535.0,
+   "pred": 436.25,
+   "base": 277.5
+  },
+  {
+   "listing_id": 1198522402224297139,
+   "neighborhood": "Longwood Medical Area",
+   "bed_bucket": "2",
+   "price": 788.0,
+   "pred": 619.69,
+   "base": 481.67
+  },
+  {
+   "listing_id": 47514943,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "4+",
+   "price": 343.8,
+   "pred": 393.95,
+   "base": 574.76
+  },
+  {
+   "listing_id": 48601985,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 620.0,
+   "pred": 472.38,
+   "base": 594.33
+  },
+  {
+   "listing_id": 1735021484571630986,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 211.0,
+   "pred": 323.26,
+   "base": 277.5
+  },
+  {
+   "listing_id": 1489820027674052750,
+   "neighborhood": "Allston",
+   "bed_bucket": "Studio",
+   "price": 248.0,
+   "pred": 243.21,
+   "base": 234.0
+  },
+  {
+   "listing_id": 1684248127422224797,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 259.15,
+   "pred": 269.85,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1699470393827551116,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 275.6,
+   "pred": 322.64,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1701275958478089201,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 259.33,
+   "pred": 351.85,
+   "base": 527.8
+  },
+  {
+   "listing_id": 1648906933277155721,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 170.0,
+   "pred": 348.49,
+   "base": 327.0
+  },
+  {
+   "listing_id": 49714366,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "3",
+   "price": 295.0,
+   "pred": 362.7,
+   "base": 321.5
+  },
+  {
+   "listing_id": 933361695796947206,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 173.6,
+   "pred": 246.81,
+   "base": 308.0
+  },
+  {
+   "listing_id": 51346962,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 248.0,
+   "pred": 276.28,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1658057925657569643,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 472.0,
+   "pred": 407.78,
+   "base": 337.75
+  },
+  {
+   "listing_id": 48103622,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 456.75,
+   "pred": 484.33,
+   "base": 594.33
+  },
+  {
+   "listing_id": 1653111962408099410,
+   "neighborhood": "East Boston",
+   "bed_bucket": "2",
+   "price": 282.0,
+   "pred": 290.35,
+   "base": 350.76
+  },
+  {
+   "listing_id": 565026020916948591,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "1",
+   "price": 225.0,
+   "pred": 435.93,
+   "base": 440.4
+  },
+  {
+   "listing_id": 47408174,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 358.65,
+   "pred": 268.28,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1198522663941913749,
+   "neighborhood": "Longwood Medical Area",
+   "bed_bucket": "2",
+   "price": 849.61,
+   "pred": 729.81,
+   "base": 481.67
+  },
+  {
+   "listing_id": 54012247,
+   "neighborhood": "Mattapan",
+   "bed_bucket": "4+",
+   "price": 710.0,
+   "pred": 457.9,
+   "base": 548.33
+  },
+  {
+   "listing_id": 16013285,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 290.0,
+   "pred": 324.86,
+   "base": 294.24
+  },
+  {
+   "listing_id": 1688476760034803456,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 296.39,
+   "pred": 361.38,
+   "base": 337.75
+  },
+  {
+   "listing_id": 8025718,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 399.0,
+   "pred": 281.22,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1761276304824370353,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 120.1,
+   "pred": 160.81,
+   "base": 187.5
+  },
+  {
+   "listing_id": 1164607570865561615,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 247.0,
+   "pred": 313.33,
+   "base": 294.24
+  },
+  {
+   "listing_id": 1050117306360743232,
+   "neighborhood": "South Boston",
+   "bed_bucket": "2",
+   "price": 494.75,
+   "pred": 449.48,
+   "base": 446.0
+  },
+  {
+   "listing_id": 1681130518084750837,
+   "neighborhood": "South Boston Waterfront",
+   "bed_bucket": "1",
+   "price": 546.0,
+   "pred": 573.27,
+   "base": 491.0
+  },
+  {
+   "listing_id": 1503651221831990289,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "Studio",
+   "price": 519.0,
+   "pred": 406.4,
+   "base": 378.0
+  },
+  {
+   "listing_id": 1542884706436627613,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 303.0,
+   "pred": 234.39,
+   "base": 308.0
+  },
+  {
+   "listing_id": 27203329,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 135.0,
+   "pred": 118.67,
+   "base": 187.5
+  },
+  {
+   "listing_id": 998693526229483614,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "1",
+   "price": 230.0,
+   "pred": 145.75,
+   "base": 187.6
+  },
+  {
+   "listing_id": 1503779299944362866,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "1",
+   "price": 351.0,
+   "pred": 463.9,
+   "base": 440.4
+  },
+  {
+   "listing_id": 1121260509804808938,
+   "neighborhood": "Brighton",
+   "bed_bucket": "2",
+   "price": 247.17,
+   "pred": 288.97,
+   "base": 268.53
+  },
+  {
+   "listing_id": 828414752318279232,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 349.66,
+   "pred": 393.32,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1756513955303139800,
+   "neighborhood": "Allston",
+   "bed_bucket": "2",
+   "price": 329.0,
+   "pred": 362.7,
+   "base": 342.55
+  },
+  {
+   "listing_id": 1497505550851767961,
+   "neighborhood": "Fenway",
+   "bed_bucket": "2",
+   "price": 367.15,
+   "pred": 379.94,
+   "base": 486.75
+  },
+  {
+   "listing_id": 1713283615443651855,
+   "neighborhood": "Fenway",
+   "bed_bucket": "2",
+   "price": 225.0,
+   "pred": 450.08,
+   "base": 486.75
+  },
+  {
+   "listing_id": 1265149191707383444,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "3",
+   "price": 229.0,
+   "pred": 295.05,
+   "base": 365.58
+  },
+  {
+   "listing_id": 1415159090047625479,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "3",
+   "price": 258.38,
+   "pred": 366.74,
+   "base": 397.0
+  },
+  {
+   "listing_id": 1245058111948240983,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "3",
+   "price": 404.0,
+   "pred": 345.66,
+   "base": 365.58
+  },
+  {
+   "listing_id": 1437767705126254186,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 240.0,
+   "pred": 258.72,
+   "base": 308.0
+  },
+  {
+   "listing_id": 1416614858597274376,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 486.78,
+   "pred": 430.91,
+   "base": 527.8
+  },
+  {
+   "listing_id": 1503678981772499828,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "Studio",
+   "price": 358.5,
+   "pred": 472.65,
+   "base": 378.0
+  },
+  {
+   "listing_id": 14950328,
+   "neighborhood": "Charlestown",
+   "bed_bucket": "1",
+   "price": 277.0,
+   "pred": 273.31,
+   "base": 350.0
+  },
+  {
+   "listing_id": 1752282871324851629,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 276.0,
+   "pred": 248.34,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1766087873207570145,
+   "neighborhood": "North End",
+   "bed_bucket": "1",
+   "price": 171.0,
+   "pred": 486.53,
+   "base": 371.0
+  },
+  {
+   "listing_id": 934013376805557008,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 110.0,
+   "pred": 215.16,
+   "base": 194.6
+  },
+  {
+   "listing_id": 1658895095513751452,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "2",
+   "price": 933.0,
+   "pred": 496.73,
+   "base": 447.0
+  },
+  {
+   "listing_id": 1511772742034138410,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 200.0,
+   "pred": 322.98,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1597367589054901332,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 211.0,
+   "pred": 179.49,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1650777632061391868,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "1",
+   "price": 1049.0,
+   "pred": 679.27,
+   "base": 440.4
+  },
+  {
+   "listing_id": 1345877517659431941,
+   "neighborhood": "Brighton",
+   "bed_bucket": "2",
+   "price": 379.73,
+   "pred": 234.3,
+   "base": 268.53
+  },
+  {
+   "listing_id": 39788966,
+   "neighborhood": "East Boston",
+   "bed_bucket": "3",
+   "price": 344.33,
+   "pred": 387.78,
+   "base": 369.0
+  },
+  {
+   "listing_id": 583490014198341479,
+   "neighborhood": "South Boston",
+   "bed_bucket": "1",
+   "price": 182.82,
+   "pred": 160.38,
+   "base": 258.75
+  },
+  {
+   "listing_id": 1476064484669652817,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 399.0,
+   "pred": 355.24,
+   "base": 327.0
+  },
+  {
+   "listing_id": 21350397,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 513.0,
+   "pred": 476.11,
+   "base": 327.0
+  },
+  {
+   "listing_id": 828416110846192220,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 224.0,
+   "pred": 299.13,
+   "base": 337.75
+  },
+  {
+   "listing_id": 49715280,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 254.0,
+   "pred": 248.59,
+   "base": 175.0
+  },
+  {
+   "listing_id": 1602404872428240096,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 597.0,
+   "pred": 464.7,
+   "base": 194.6
+  },
+  {
+   "listing_id": 50463949,
+   "neighborhood": "Mission Hill",
+   "bed_bucket": "2",
+   "price": 397.0,
+   "pred": 417.35,
+   "base": 333.33
+  },
+  {
+   "listing_id": 1728680097358714036,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "3",
+   "price": 316.85,
+   "pred": 356.93,
+   "base": 397.0
+  },
+  {
+   "listing_id": 32764882,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "3",
+   "price": 482.0,
+   "pred": 393.06,
+   "base": 1042.0
+  },
+  {
+   "listing_id": 47384208,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 336.8,
+   "pred": 301.3,
+   "base": 277.5
+  },
+  {
+   "listing_id": 1026605528170927879,
+   "neighborhood": "Bay Village",
+   "bed_bucket": "1",
+   "price": 248.68,
+   "pred": 222.21,
+   "base": 240.58
+  },
+  {
+   "listing_id": 1490700106210957423,
+   "neighborhood": "East Boston",
+   "bed_bucket": "3",
+   "price": 357.61,
+   "pred": 440.64,
+   "base": 369.0
+  },
+  {
+   "listing_id": 674465521265134935,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "2",
+   "price": 347.83,
+   "pred": 361.27,
+   "base": 316.0
+  },
+  {
+   "listing_id": 29281816,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "2",
+   "price": 287.33,
+   "pred": 331.83,
+   "base": 316.0
+  },
+  {
+   "listing_id": 1642807803137280216,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 82.0,
+   "pred": 112.91,
+   "base": 149.0
+  },
+  {
+   "listing_id": 22267104,
+   "neighborhood": "South Boston",
+   "bed_bucket": "Studio",
+   "price": 219.0,
+   "pred": 248.57,
+   "base": 237.5
+  },
+  {
+   "listing_id": 7475215,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 271.0,
+   "pred": 379.24,
+   "base": 271.0
+  },
+  {
+   "listing_id": 1361815630224289483,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 144.84,
+   "pred": 206.66,
+   "base": 175.0
+  },
+  {
+   "listing_id": 27927966,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "1",
+   "price": 189.2,
+   "pred": 150.23,
+   "base": 187.6
+  },
+  {
+   "listing_id": 36165607,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 106.0,
+   "pred": 94.75,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1450891839313669848,
+   "neighborhood": "Mission Hill",
+   "bed_bucket": "2",
+   "price": 381.64,
+   "pred": 333.01,
+   "base": 333.33
+  },
+  {
+   "listing_id": 1045978037009332079,
+   "neighborhood": "North End",
+   "bed_bucket": "Studio",
+   "price": 326.0,
+   "pred": 382.15,
+   "base": 226.5
+  },
+  {
+   "listing_id": 671271554310520439,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 271.74,
+   "pred": 275.81,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1548606569605106964,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "2",
+   "price": 378.4,
+   "pred": 558.1,
+   "base": 513.0
+  },
+  {
+   "listing_id": 1034985845805889041,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 150.0,
+   "pred": 161.39,
+   "base": 149.0
+  },
+  {
+   "listing_id": 48000343,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 230.0,
+   "pred": 289.47,
+   "base": 277.5
+  },
+  {
+   "listing_id": 1169582258754862208,
+   "neighborhood": "Brighton",
+   "bed_bucket": "2",
+   "price": 276.0,
+   "pred": 148.18,
+   "base": 268.53
+  },
+  {
+   "listing_id": 8483020,
+   "neighborhood": "West Roxbury",
+   "bed_bucket": "1",
+   "price": 181.75,
+   "pred": 170.8,
+   "base": 150.0
+  },
+  {
+   "listing_id": 1668178236113199075,
+   "neighborhood": "Downtown",
+   "bed_bucket": "Studio",
+   "price": 312.0,
+   "pred": 283.21,
+   "base": 277.5
+  },
+  {
+   "listing_id": 17523133,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 166.0,
+   "pred": 141.85,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1695723988930804700,
+   "neighborhood": "East Boston",
+   "bed_bucket": "2",
+   "price": 519.07,
+   "pred": 434.12,
+   "base": 350.76
+  },
+  {
+   "listing_id": 1502560477744552138,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "3",
+   "price": 340.63,
+   "pred": 366.54,
+   "base": 397.0
+  },
+  {
+   "listing_id": 1400167723113027028,
+   "neighborhood": "Bay Village",
+   "bed_bucket": "1",
+   "price": 196.35,
+   "pred": 195.44,
+   "base": 240.58
+  },
+  {
+   "listing_id": 50074878,
+   "neighborhood": "Downtown",
+   "bed_bucket": "1",
+   "price": 525.0,
+   "pred": 527.58,
+   "base": 319.35
+  },
+  {
+   "listing_id": 1675491722139340145,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 160.0,
+   "pred": 161.04,
+   "base": 187.5
+  },
+  {
+   "listing_id": 5781926,
+   "neighborhood": "South Boston",
+   "bed_bucket": "Studio",
+   "price": 344.33,
+   "pred": 312.75,
+   "base": 237.5
+  },
+  {
+   "listing_id": 1525441665136811090,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "Studio",
+   "price": 91.0,
+   "pred": 93.29,
+   "base": 356.0
+  },
+  {
+   "listing_id": 36114933,
+   "neighborhood": "Allston",
+   "bed_bucket": "1",
+   "price": 229.0,
+   "pred": 227.6,
+   "base": 230.5
+  },
+  {
+   "listing_id": 52234647,
+   "neighborhood": "Fenway",
+   "bed_bucket": "1",
+   "price": 513.08,
+   "pred": 358.89,
+   "base": 287.0
+  },
+  {
+   "listing_id": 1413782160392323820,
+   "neighborhood": "North End",
+   "bed_bucket": "3",
+   "price": 861.0,
+   "pred": 656.83,
+   "base": 522.0
+  },
+  {
+   "listing_id": 1718458838422243584,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "1",
+   "price": 334.0,
+   "pred": 485.54,
+   "base": 440.4
+  },
+  {
+   "listing_id": 1603298946190048083,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "3",
+   "price": 325.42,
+   "pred": 448.2,
+   "base": 397.0
+  },
+  {
+   "listing_id": 1129824239432772636,
+   "neighborhood": "North End",
+   "bed_bucket": "1",
+   "price": 245.99,
+   "pred": 317.13,
+   "base": 371.0
+  },
+  {
+   "listing_id": 4461901,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 297.0,
+   "pred": 330.77,
+   "base": 327.0
+  },
+  {
+   "listing_id": 1258780576616575930,
+   "neighborhood": "Mission Hill",
+   "bed_bucket": "Studio",
+   "price": 195.0,
+   "pred": 235.18,
+   "base": 200.0
+  },
+  {
+   "listing_id": 1467394314346670648,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 196.0,
+   "pred": 228.23,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1640133074994291603,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 851.33,
+   "pred": 577.84,
+   "base": 594.33
+  },
+  {
+   "listing_id": 1681130531584295754,
+   "neighborhood": "South Boston Waterfront",
+   "bed_bucket": "1",
+   "price": 606.0,
+   "pred": 643.1,
+   "base": 491.0
+  },
+  {
+   "listing_id": 20723594,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 169.0,
+   "pred": 152.14,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1022693760006872584,
+   "neighborhood": "North End",
+   "bed_bucket": "1",
+   "price": 274.0,
+   "pred": 412.64,
+   "base": 371.0
+  },
+  {
+   "listing_id": 1037760042810968275,
+   "neighborhood": "Mission Hill",
+   "bed_bucket": "Studio",
+   "price": 187.5,
+   "pred": 196.25,
+   "base": 200.0
+  },
+  {
+   "listing_id": 1703270498333563981,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "3",
+   "price": 357.13,
+   "pred": 393.17,
+   "base": 321.5
+  },
+  {
+   "listing_id": 962610,
+   "neighborhood": "West Roxbury",
+   "bed_bucket": "1",
+   "price": 162.0,
+   "pred": 210.19,
+   "base": 150.0
+  },
+  {
+   "listing_id": 897900710964345557,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 85.5,
+   "pred": 108.2,
+   "base": 175.0
+  },
+  {
+   "listing_id": 19969497,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "4+",
+   "price": 534.0,
+   "pred": 470.17,
+   "base": 521.5
+  },
+  {
+   "listing_id": 1289867379863101996,
+   "neighborhood": "East Boston",
+   "bed_bucket": "3",
+   "price": 333.0,
+   "pred": 410.0,
+   "base": 369.0
+  },
+  {
+   "listing_id": 1341367579830799180,
+   "neighborhood": "Downtown",
+   "bed_bucket": "2",
+   "price": 196.0,
+   "pred": 315.29,
+   "base": 594.33
+  },
+  {
+   "listing_id": 1699470341818966688,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 296.3,
+   "pred": 315.48,
+   "base": 308.0
+  },
+  {
+   "listing_id": 923065544622564210,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "1",
+   "price": 94.5,
+   "pred": 103.56,
+   "base": 175.0
+  },
+  {
+   "listing_id": 658713146354442625,
+   "neighborhood": "Fenway",
+   "bed_bucket": "2",
+   "price": 524.2,
+   "pred": 539.61,
+   "base": 486.75
+  },
+  {
+   "listing_id": 1732090366166131387,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 79.0,
+   "pred": 89.88,
+   "base": 194.6
+  },
+  {
+   "listing_id": 1386847265116116984,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 449.56,
+   "pred": 404.25,
+   "base": 527.8
+  },
+  {
+   "listing_id": 1602401785271014856,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 512.0,
+   "pred": 622.46,
+   "base": 194.6
+  },
+  {
+   "listing_id": 1178282031477218967,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "Studio",
+   "price": 212.5,
+   "pred": 219.92,
+   "base": 356.0
+  },
+  {
+   "listing_id": 1467394364135470099,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "2",
+   "price": 432.0,
+   "pred": 380.62,
+   "base": 294.24
+  },
+  {
+   "listing_id": 1702565251183207718,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 230.0,
+   "pred": 285.16,
+   "base": 194.6
+  },
+  {
+   "listing_id": 1066567991412914854,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "4+",
+   "price": 570.0,
+   "pred": 469.95,
+   "base": 521.5
+  },
+  {
+   "listing_id": 1348746812228516015,
+   "neighborhood": "South End",
+   "bed_bucket": "Studio",
+   "price": 252.0,
+   "pred": 301.34,
+   "base": 308.0
+  },
+  {
+   "listing_id": 37968399,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 107.0,
+   "pred": 108.57,
+   "base": 149.0
+  },
+  {
+   "listing_id": 966033303798491162,
+   "neighborhood": "Roslindale",
+   "bed_bucket": "2",
+   "price": 312.5,
+   "pred": 256.25,
+   "base": 258.41
+  },
+  {
+   "listing_id": 36106804,
+   "neighborhood": "Roxbury",
+   "bed_bucket": "3",
+   "price": 380.0,
+   "pred": 310.63,
+   "base": 321.5
+  },
+  {
+   "listing_id": 1297745612070993205,
+   "neighborhood": "East Boston",
+   "bed_bucket": "4+",
+   "price": 940.0,
+   "pred": 714.22,
+   "base": 400.7
+  },
+  {
+   "listing_id": 1654853171395862198,
+   "neighborhood": "South End",
+   "bed_bucket": "3",
+   "price": 1302.0,
+   "pred": 852.48,
+   "base": 538.66
+  },
+  {
+   "listing_id": 19484144,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "Studio",
+   "price": 149.0,
+   "pred": 223.94,
+   "base": 197.8
+  },
+  {
+   "listing_id": 1289981988868156380,
+   "neighborhood": "East Boston",
+   "bed_bucket": "3",
+   "price": 425.0,
+   "pred": 402.27,
+   "base": 369.0
+  },
+  {
+   "listing_id": 620904371533127502,
+   "neighborhood": "East Boston",
+   "bed_bucket": "1",
+   "price": 247.0,
+   "pred": 162.47,
+   "base": 187.5
+  },
+  {
+   "listing_id": 29390698,
+   "neighborhood": "South Boston",
+   "bed_bucket": "Studio",
+   "price": 205.0,
+   "pred": 249.22,
+   "base": 237.5
+  },
+  {
+   "listing_id": 29982429,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "1",
+   "price": 185.0,
+   "pred": 217.86,
+   "base": 337.75
+  },
+  {
+   "listing_id": 1388688180406434538,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 146.5,
+   "pred": 131.25,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1488069098435433494,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "4+",
+   "price": 367.28,
+   "pred": 366.84,
+   "base": 527.8
+  },
+  {
+   "listing_id": 1090694766738336567,
+   "neighborhood": "North End",
+   "bed_bucket": "3",
+   "price": 676.0,
+   "pred": 789.64,
+   "base": 522.0
+  },
+  {
+   "listing_id": 7911936,
+   "neighborhood": "Beacon Hill",
+   "bed_bucket": "Studio",
+   "price": 401.0,
+   "pred": 378.2,
+   "base": 378.0
+  },
+  {
+   "listing_id": 20740079,
+   "neighborhood": "East Boston",
+   "bed_bucket": "2",
+   "price": 271.0,
+   "pred": 437.43,
+   "base": 350.76
+  },
+  {
+   "listing_id": 51329497,
+   "neighborhood": "Allston",
+   "bed_bucket": "1",
+   "price": 213.7,
+   "pred": 264.21,
+   "base": 230.5
+  },
+  {
+   "listing_id": 1261994732079877932,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 306.5,
+   "pred": 261.4,
+   "base": 194.6
+  },
+  {
+   "listing_id": 619452432107274976,
+   "neighborhood": "Brighton",
+   "bed_bucket": "1",
+   "price": 176.0,
+   "pred": 123.17,
+   "base": 194.6
+  },
+  {
+   "listing_id": 22013980,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "2",
+   "price": 291.33,
+   "pred": 247.27,
+   "base": 316.0
+  },
+  {
+   "listing_id": 1038975292518190921,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 106.0,
+   "pred": 112.58,
+   "base": 149.0
+  },
+  {
+   "listing_id": 669596090655013207,
+   "neighborhood": "South End",
+   "bed_bucket": "1",
+   "price": 230.0,
+   "pred": 318.17,
+   "base": 327.0
+  },
+  {
+   "listing_id": 1454432054303847179,
+   "neighborhood": "Jamaica Plain",
+   "bed_bucket": "2",
+   "price": 295.0,
+   "pred": 284.49,
+   "base": 316.0
+  },
+  {
+   "listing_id": 1642928994330127632,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 82.0,
+   "pred": 109.65,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1257518652957335127,
+   "neighborhood": "East Boston",
+   "bed_bucket": "3",
+   "price": 398.5,
+   "pred": 458.09,
+   "base": 369.0
+  },
+  {
+   "listing_id": 1642784013949645792,
+   "neighborhood": "Dorchester",
+   "bed_bucket": "1",
+   "price": 82.0,
+   "pred": 116.36,
+   "base": 149.0
+  },
+  {
+   "listing_id": 1700153233863142244,
+   "neighborhood": "Back Bay",
+   "bed_bucket": "Studio",
+   "price": 215.68,
+   "pred": 226.83,
+   "base": 271.0
+  }
+ ],
+ "feature_sql": "SELECT l.listing_id,\n       l.neighborhood,\n       l.room_type,\n       CASE WHEN l.property_type ILIKE '%hotel%'                       THEN 'Hotel'\n            WHEN l.property_type ILIKE '%boat%'\n              OR l.property_type ILIKE '%houseboat%'                   THEN 'Boat or other'\n            WHEN l.property_type ILIKE '%guest suite%'                 THEN 'Guest suite'\n            WHEN l.property_type ILIKE '%home%'\n              OR l.property_type ILIKE '%townhouse%'\n              OR l.property_type ILIKE '%guesthouse%'\n              OR l.property_type ILIKE '%villa%'                       THEN 'House'\n            ELSE 'Apartment or condo'\n       END                                       AS property_group,\n       l.bedrooms, l.bathrooms,\n       CAST(l.shared_bath AS INTEGER)            AS shared_bath,\n       l.accommodates, l.minimum_nights,\n       l.number_of_reviews, l.review_scores_rating,\n       l.lat, l.lon,\n       n.median_value_per_sqft                   AS nbhd_value_per_sqft,\n       l.price\nFROM listings_v l\nJOIN neighborhood_stats n USING (neighborhood)\nWHERE l.is_short_term\n  AND l.price IS NOT NULL"
+}
