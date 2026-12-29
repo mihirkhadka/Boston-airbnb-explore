@@ -10,6 +10,7 @@ sql/app_views.sql          builds listings_v, homes_v, property_summary, neighbo
         ▼
 every page queries those tables; sql/business_questions.sql runs on the SQL Explorer page
 """
+import json
 import re
 import tempfile
 from pathlib import Path
@@ -21,6 +22,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 SQL = ROOT / "sql"
+MODELS = ROOT / "models"
 
 # Reference palette: one blue ramp for magnitude, orange to highlight a selection
 BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
@@ -92,6 +94,41 @@ def load():
     prop = query("SELECT * FROM property_summary")
     nb = query("SELECT * FROM neighborhood_stats")
     return listings, prop, nb
+
+
+@st.cache_resource
+def price_model():
+    """The saved nightly price model and its test results (etl/train_model.py).
+    Returns None if the model files or scikit-learn are missing, so every page
+    keeps working without the model."""
+    try:
+        import joblib
+        bundle = joblib.load(MODELS / "price_model.joblib")
+        bundle["scores"] = json.loads((MODELS / "model_scores.json").read_text())
+        return bundle
+    except Exception:
+        return None
+
+
+def property_group(home_type):
+    """Map an assessment home type to the model's listing property groups."""
+    return "House" if home_type == "Single-family" else "Apartment or condo"
+
+
+def predict_prices(rows):
+    """Predicted nightly prices (dollars) for a DataFrame of model inputs.
+    Missing inputs are filled with typical short-term listing values."""
+    import numpy as np
+    m = price_model()
+    X = pd.DataFrame(rows).copy()
+    typical = m["scores"]["typical_inputs"]
+    for col in ("minimum_nights", "number_of_reviews", "review_scores_rating"):
+        if col not in X:
+            X[col] = typical[col]
+    X["shared_bath"] = X.get("shared_bath", 0)
+    for c in m["categorical"]:
+        X[c] = pd.Categorical(X[c], categories=m["categories"][c])
+    return np.exp(m["model"].predict(X[m["features"]]))
 
 
 def show_sql(block_name, label="View the SQL behind this page"):
