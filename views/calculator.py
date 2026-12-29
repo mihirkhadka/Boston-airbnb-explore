@@ -3,9 +3,11 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from common import BLUE, HIGHLIGHT, BED_BUCKETS, BED_LABELS, chart_layout, load, pct, show_sql, usd
+from common import (BLUE, HIGHLIGHT, BED_BUCKETS, BED_LABELS, chart_layout, load, pct,
+                    predict_prices, price_model, property_group, show_sql, usd)
 
 listings, prop, nb = load()
+MODEL = price_model()   # None when the model files aren't uploaded: medians are used instead
 AVG_STAY = 3          # nights per booking, same assumption as the occupancy estimate
 HOST_FEE = 0.03       # Airbnb's standard host service fee
 MIN_LISTINGS = 5      # below this, fall back to all bedroom counts
@@ -26,8 +28,23 @@ def occupancy_default(use):
     return 0.25 if pd.isna(occ) else float(occ)
 
 
-def defaults(nbhd, home_type, beds):
-    """Data-driven starting values for one neighborhood / home type / bedroom count."""
+@st.cache_data
+def model_prices(home_type, beds, baths, guests):
+    """The price model's nightly price for this home in every neighborhood, as an
+    entire home with typical reviews and minimum stay. {neighborhood: price}"""
+    rows = pd.DataFrame({
+        "neighborhood": nb["neighborhood"], "lat": nb["lat"], "lon": nb["lon"],
+        "nbhd_value_per_sqft": nb["median_value_per_sqft"],
+        "room_type": "Entire home/apt", "property_group": property_group(home_type),
+        "bedrooms": 4 if beds == "4+" else int(beds),
+        "bathrooms": baths, "accommodates": guests})
+    return dict(zip(nb["neighborhood"], predict_prices(rows)))
+
+
+def defaults(nbhd, home_type, beds, baths=None, guests=None):
+    """Data-driven starting values for one neighborhood / home type / bedroom count.
+    With the price model loaded, the nightly price comes from the model; the median
+    of similar listings is kept for comparison."""
     # nightly Airbnb market only: entire homes, under 28-night minimum, with a price
     market = listings[(listings.room_type == "Entire home/apt")
                       & (listings.is_short_term == True) & listings.price.notna()]
@@ -55,8 +72,13 @@ def defaults(nbhd, home_type, beds):
     pv = (pb if len(pb) and pb["n_homes"].iloc[0] >= MIN_LISTINGS else p[p.bed_bucket == "all"])
     if pv.empty:
         return None
+    median_price = float(price)
+    model_price = None
+    if MODEL is not None and baths is not None:
+        model_price = float(model_prices(home_type, beds, baths, guests)[nbhd])
     return {
-        "price": float(price),
+        "price": model_price if model_price is not None else median_price,
+        "median_price": median_price, "model_price": model_price,
         "occupancy": occupancy,
         "cleaning": 0.0,   # Inside Airbnb no longer publishes cleaning fees
         "value": float(pv["median_value"].iloc[0]),
@@ -78,18 +100,44 @@ def economics(d, other_monthly, maint_pct, mgmt_pct):
 
 
 # ---- inputs --------------------------------------------------------------
-c = st.columns(3)
+c = st.columns(5 if MODEL else 3)
 nbhd = c[0].selectbox("Neighborhood", sorted(nb["neighborhood"]),
                       index=sorted(nb["neighborhood"]).index("South End"))
 home_type = c[1].selectbox("Home type", ["Condo", "Single-family", "Two-family", "Three-family"])
 beds = c[2].selectbox("Bedrooms", BED_BUCKETS, index=1, format_func=BED_LABELS.get)
+baths = guests = None
+if MODEL:
+    # start at the typical bathrooms and guests for this bedroom count
+    typ = MODEL["scores"]["typical_inputs"]["by_bedrooms"][beds.rstrip("+")]
+    baths = c[3].selectbox("Bathrooms", [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0],
+                           index=[1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0].index(min(typ["bathrooms"], 4.0)),
+                           format_func=lambda b: f"{b:g}", key=f"baths|{beds}",
+                           help="Used by the price model. Starts at the typical count for this size.")
+    guests = c[4].number_input("Sleeps (guests)", 1, 16, int(typ["accommodates"]), key=f"guests|{beds}",
+                               help="Used by the price model. Starts at the typical count for this size.")
 
-d0 = defaults(nbhd, home_type, beds)
+d0 = defaults(nbhd, home_type, beds, baths, guests)
 if d0 is None:
     st.error("Not enough data for that combination. Try another home type or neighborhood.")
     st.stop()
 
-key = f"{nbhd}|{home_type}|{beds}"   # new selection -> inputs reset to its data defaults
+key = f"{nbhd}|{home_type}|{beds}|{baths}|{guests}"   # new selection -> inputs reset to its defaults
+
+if d0["model_price"] is not None:
+    acc = MODEL["scores"]
+    mae = next(r["mae"] for r in acc["results"] if r["method"] == acc["best_model"])
+    with st.container(border=True):
+        m1, m2 = st.columns(2)
+        m1.metric("Suggested nightly price (price model)", usd(d0["model_price"]),
+                  f"typically within about {usd(mae)}", delta_color="off", delta_arrow="off",
+                  help="Predicted from bedrooms, bathrooms, guests, home type and location, using "
+                       "a model trained on short-term Boston listings. See the Price model page.")
+        m2.metric("Median of similar listings (old method)", usd(d0["median_price"]),
+                  (f"estimated, few {BED_LABELS[beds].lower()} listings here" if d0["fallback"]
+                   else f"based on {d0['n_listings']} {BED_LABELS[beds].lower()} entire-home listings"),
+                  delta_color="off", delta_arrow="off")
+        st.caption("The suggested price is used below unless you change it. The model covers "
+                   "short-term stays (under 28 nights) for an entire home.")
 st.markdown("#### Your assumptions")
 a = st.columns(4)
 d = dict(d0)
@@ -98,7 +146,9 @@ d["value"] = a[0].number_input("Home price ($)", min_value=50_000, step=25_000,
                                help="Default: median FY2026 assessed value for this home type.")
 d["price"] = a[1].number_input("Nightly price ($)", min_value=20, step=5,
                                value=int(round(d0["price"])), key="p" + key,
-                               help=("Default: estimated from the citywide price for this size (see note below)."
+                               help=("Default: the price model's suggestion (shown above)."
+                                     if d0["model_price"] is not None else
+                                     "Default: estimated from the citywide price for this size (see note below)."
                                      if d0["fallback"] else
                                      f"Default: median of {d0['n_listings']} short-term "
                                      f"{BED_LABELS[beds].lower()} entire-home listings."))
@@ -130,7 +180,11 @@ target /= 100
 res = economics(d, other, maint, mgmt)
 
 notes = []
-if d0["fallback"]:
+if d0["fallback"] and d0["model_price"] is not None:
+    notes.append(f"Fewer than {MIN_LISTINGS} short-term {BED_LABELS[beds].lower()} listings here, so "
+                 "occupancy uses all its short-term entire homes. The model's price still accounts "
+                 "for size, using similar homes across the city.")
+elif d0["fallback"]:
     notes.append(f"Fewer than {MIN_LISTINGS} short-term {BED_LABELS[beds].lower()} listings here. "
                  f"Price is the citywide median for {BED_LABELS[beds].lower()} listings, adjusted for how "
                  "this neighborhood's listings compare with same-size listings citywide; occupancy "
@@ -193,10 +247,11 @@ with right:
     st.markdown(f"**Every neighborhood, same costs** ({BED_LABELS[beds].lower()} {home_type.lower()})")
     rows = []
     for n in nb["neighborhood"]:
-        dn = defaults(n, home_type, beds)
+        dn = defaults(n, home_type, beds, baths, guests)
         if dn is None:
             continue
-        rows.append({"neighborhood": n + (" *" if dn["fallback"] else ""),
+        star = dn["fallback"] and dn["model_price"] is None
+        rows.append({"neighborhood": n + (" *" if star else ""),
                      "cap_rate": economics(dn, other, maint, mgmt)["cap_rate"],
                      "price": dn["price"], "value": dn["value"], "occ": dn["occupancy"]})
     comp = pd.DataFrame(rows).sort_values("cap_rate")
@@ -210,9 +265,13 @@ with right:
     f.add_vline(x=target, line_dash="dot", line_color="gray")
     f.update_layout(xaxis_tickformat=".0%", xaxis_title="Cap rate", yaxis_title=None, bargap=0.25)
     st.plotly_chart(chart_layout(f, 620), width="stretch")
-    st.caption("Each neighborhood uses its own median price, occupancy and home value. "
-               "Dotted line = your target. \\* Too few same-size listings, so the price is "
-               "estimated from the citywide price for this size.")
+    if MODEL:
+        st.caption("Each neighborhood uses the model's price for this same home, plus its own "
+                   "occupancy and home value. Dotted line = your target.")
+    else:
+        st.caption("Each neighborhood uses its own median price, occupancy and home value. "
+                   "Dotted line = your target. \\* Too few same-size listings, so the price is "
+                   "estimated from the citywide price for this size.")
 
 with st.expander("How this is calculated"):
     st.markdown(f"""
@@ -222,7 +281,10 @@ with st.expander("How this is calculated"):
   + cleaning (one fee per stay) + property tax + monthly costs × 12.
 - **Cap rate** = (revenue − costs) ÷ home price. It ignores mortgage interest, so it's the
   return on an all-cash purchase.
-- **Default price and occupancy** come from active short-term listings: entire homes with a
+- **Default nightly price** comes from the price model when it's loaded: a gradient boosting
+  model trained on short-term Boston listings (see the Price model page). The median of similar
+  listings is shown beside it.
+- **Default occupancy** (and the median price) come from active short-term listings: entire homes with a
   minimum stay under 28 nights and at least 12 reviews in the past year. Occupancy is Inside
   Airbnb's estimate of nights booked in the past 365 days, which is based on reviews, minimum
   stays and a 70% cap.
