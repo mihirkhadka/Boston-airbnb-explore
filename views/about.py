@@ -22,7 +22,9 @@ The app started as a CS689 data warehouse project (Python ETL → PostgreSQL sta
 with its neighborhood. Every statistic is then computed in SQL with DuckDB: `sql/app_views.sql`
 builds the summary tables when the app starts, and `sql/business_questions.sql` holds the
 project's business questions, which you can run on the **SQL Explorer** page. The original
-PostgreSQL warehouse script is in `sql/warehouse.sql`.
+PostgreSQL warehouse script is in `sql/warehouse.sql`. The calculator's suggested price comes
+from a gradient boosting model trained with scikit-learn (`etl/train_model.py`); its inputs are
+pulled with SQL, and the **Price model** page shows how accurate it is.
 """.format(n=len(listings)))
 
 st.markdown("### What I found")
@@ -53,6 +55,9 @@ st.markdown(f"""
 - **Short-term listings are almost all registered.** Only {unreg_st} of {n_st:,} short-term listings
   show no city registration or exemption. The unregistered listings are almost all monthly
   rentals, which don't need one.
+- **A few accounts run most listings.** Hosts with 5+ Boston listings are about 12% of hosts but
+  run 60% of listings; their listings are less often registered and rated lower (see Who Runs
+  the Listings).
 - Correlations use the {len(big)} neighborhoods with at least 30 listings.
 """)
 
